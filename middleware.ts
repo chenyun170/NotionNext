@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { checkStrIsNotionId, getLastPartOfUrl } from '@/lib/utils'
 import { idToUuid } from 'notion-utils'
 import BLOG from './blog.config'
+import { DUPLICATE_TAG_CATEGORY_NAMES } from './lib/utils/taxonomy'
 
 /**
  * ✅ 明确放行的静态/公共文件（避免被 i18n / rewrite / auth 误处理）
@@ -49,14 +50,6 @@ function getCustomsSkillSearchRedirect(req: NextRequest) {
   return NextResponse.redirect(redirectToUrl, 308)
 }
 
-// 与分类同名的标签页会和分类页争抢同一批关键词，统一 301 到分类页
-const DUPLICATE_TAG_CATEGORY_NAMES = new Set([
-  '海关数据',
-  '外贸获客',
-  'whatsapp找客户',
-  '顶易云',
-  '图灵搜'
-])
 
 function getTaxonomyRedirect(req: NextRequest) {
   const pathname = req.nextUrl.pathname

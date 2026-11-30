@@ -1,4 +1,5 @@
 import replaceSearchResult from '@/components/Mark'
+import { getTaxonomyHref } from '@/lib/utils/taxonomy'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import algoliasearch from 'algoliasearch'
@@ -360,7 +361,7 @@ function TagGroups() {
           <SmartLink
             passHref
             key={index}
-            href={`/tag/${encodeURIComponent(tag.name)}`}
+            href={getTaxonomyHref(tag.name)}
             className={'cursor-pointer inline-block whitespace-nowrap'}>
             <div
               className='flex items-center text-black dark:text-gray-300 hover:bg-amber-600 dark:hover:bg-amber-500 hover:scale-110 hover:text-white rounded-lg px-2 py-0.5 duration-150 transition-all'>

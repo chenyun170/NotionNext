@@ -1,5 +1,6 @@
 import SmartLink from '@/components/SmartLink'
 import { useGlobal } from '@/lib/global'
+import { getTaxonomyHref } from '@/lib/utils/taxonomy'
 
 const TagItem = ({ tag, selected }) => {
   const { locale } = useGlobal()
@@ -8,7 +9,7 @@ const TagItem = ({ tag, selected }) => {
   }
   return (
     <SmartLink
-      href={selected ? '/' : `/tag/${encodeURIComponent(tag.name)}`}
+      href={selected ? '/' : getTaxonomyHref(tag.name)}
       passHref
       legacyBehavior>
       <li

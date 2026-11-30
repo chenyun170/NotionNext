@@ -1,4 +1,5 @@
 import SmartLink from '@/components/SmartLink'
+import { getTaxonomyHref } from '@/lib/utils/taxonomy'
 
 /**
  * Fukasawa 瀑布流专用 - 极简质感标签组件 (已优化暗黑模式)
@@ -9,7 +10,7 @@ const TagItemMini = ({ tag, selected = false }) => {
   return (
     <SmartLink
       key={tag.name}
-      href={selected ? '/' : `/tag/${encodeURIComponent(tag.name)}`}
+      href={selected ? '/' : getTaxonomyHref(tag.name)}
       passHref
       className={`tag-item-mini group cursor-pointer inline-flex items-center transition-all duration-300
         mr-2 mb-2 rounded-md text-[12px] tracking-wide font-bold

@@ -166,7 +166,7 @@ const nextConfig = {
           },
           {
             source: '/article/turingsearch',
-            destination: '/article/google-map-ai-customer-development',
+            destination: '/article/turingsearch-intro',
             permanent: true
           },
           {

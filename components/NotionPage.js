@@ -6,6 +6,7 @@ import { isBrowser, loadExternalResource } from '@/lib/utils'
 import dynamic from 'next/dynamic'
 import { useEffect, useMemo, useRef } from 'react'
 import { NotionRenderer } from 'react-notion-x'
+import NotionLink from './NotionLink'
 
 /**
  * 整个站点的核心组件
@@ -154,6 +155,7 @@ const NotionPage = ({ post, className }) => {
           toProxiedImageUrl(withNotionWidth(mapImgUrl(url, block), 1080))
         }
         components={{
+          Link: NotionLink,
           Code,
           Collection,
           Equation,

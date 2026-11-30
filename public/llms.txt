@@ -115,6 +115,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 
 ## Articles
 
+- [客户汇款少到 45 美元，这笔钱该谁出](https://www.123170.xyz/article/remittance-shortfall-who-pays) — 客户付了足额，你少收 45 美元，差在中转行。OUR/SHA/BEN 怎么分、一年累加多少、确认函怎么写。
 - [客户装柜前 5 天改唛头，这票多花 4000 元](https://www.123170.xyz/article/shipping-mark-change-cost) — 唛头改的是收货人、箱号还是原产国标识，处理方式差三倍价钱。这单 4036 元的账、两套报价和可以直接改的回复邮件。
 - [木托盘少一个 IPPC 标识，这票货多花 1.8 万](https://www.123170.xyz/article/wood-pallet-ippc-mark-export) — 实木托盘、木箱、垫木出口要过 ISPM 15：处理加 IPPC 标识，缺一项就在目的港被拦。这篇复盘一票 20 托的货停了 9 天，把账算清。
 - [一票货退税 9 万，卡在 4 月 30 日](https://www.123170.xyz/article/export-tax-rebate-2026-forex-deadline) — 2026 年起出口退税按新办法执行：次年 4 月 30 日是收汇期限，之后申报要多交收汇材料。网上说的“申报期限 36 个月”是误读。

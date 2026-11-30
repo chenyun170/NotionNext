@@ -22,6 +22,24 @@ function isPublicFile(pathname: string) {
   )
 }
 
+// 裸域统一 308 到 www，避免两个主机名被当成两份内容
+const CANONICAL_HOST = 'www.123170.xyz'
+const APEX_HOST = '123170.xyz'
+
+function getHostRedirect(req: NextRequest) {
+  const rawHost = req.headers.get('host') || ''
+  const host = rawHost.replace(/:\d+$/, '').toLowerCase()
+  if (host !== APEX_HOST) {
+    return null
+  }
+
+  const url = req.nextUrl.clone()
+  url.protocol = 'https:'
+  url.host = CANONICAL_HOST
+  url.port = ''
+  return NextResponse.redirect(url, 308)
+}
+
 function getCustomsSkillSearchRedirect(req: NextRequest) {
   const pathname = req.nextUrl.pathname
 
@@ -133,6 +151,9 @@ const tenantAdminRole = (process.env.CLERK_ADMIN_ROLE || 'org:admin') as `org:${
  */
 // eslint-disable-next-line @typescript-eslint/require-await, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars
 const noAuthMiddleware = async (req: NextRequest, ev: any) => {
+  const hostRedirect = getHostRedirect(req)
+  if (hostRedirect) return hostRedirect
+
   // ✅ 再保险：公共文件直接放行
   if (isPublicFile(req.nextUrl.pathname)) return NextResponse.next()
 
@@ -173,6 +194,9 @@ const noAuthMiddleware = async (req: NextRequest, ev: any) => {
  */
 const authMiddleware = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
   ? clerkMiddleware(async (auth, req) => {
+      const hostRedirect = getHostRedirect(req)
+      if (hostRedirect) return hostRedirect
+
       // ✅ 再保险：公共文件直接放行
       if (isPublicFile(req.nextUrl.pathname)) return NextResponse.next()
 

@@ -1,6 +1,7 @@
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import { buildArticleFAQs } from '@/lib/utils/articleFAQ'
+import { NOINDEX_PAGE_SLUGS } from '@/lib/seo/noindex'
 import { loadExternalResource } from '@/lib/utils'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
@@ -395,7 +396,7 @@ const getBrandAwareName = name => {
 
 const buildTaxonomyDescription = (type, value, siteInfo) => {
   const name = `${value || ''}`.trim()
-  const siteTitle = siteInfo?.title || siteConfig('TITLE')
+  const siteTitle = getBrandAwareName(siteInfo?.title || siteConfig('TITLE'))
   const fallback =
     getBrandAwareDescription(siteInfo?.description) ||
     BRAND_DESCRIPTION
@@ -407,47 +408,47 @@ const buildTaxonomyDescription = (type, value, siteInfo) => {
   const topicDescriptions = [
     {
       pattern: /海关数据|进口数据|HS|hs|OraSkl|oraskl/i,
-      description: `${siteTitle} 的${name}专题，整理海关数据查询、美国进口数据、进口商筛选、供应商关系分析和外贸获客实战方法。`
+      description: `${siteTitle}的${name}专题，整理海关数据查询、美国进口数据、进口商筛选、供应商关系分析和外贸获客实战方法。`
     },
     {
       pattern: /外贸获客|客户开发|主动获客|找客户/i,
-      description: `${siteTitle} 的${name}专题，聚合外贸客户开发、主动获客、线索筛选、开发信和工具化增长的实战文章。`
+      description: `${siteTitle}的${name}专题，聚合外贸客户开发、主动获客、线索筛选、开发信和工具化增长的实战文章。`
     },
     {
       pattern: /LinkedIn|领英/i,
-      description: `${siteTitle} 的${name}专题，围绕 LinkedIn 外贸开发客户、买家调研、关系触达和内容获客整理实操方法。`
+      description: `${siteTitle}的${name}专题，围绕 LinkedIn 外贸开发客户、买家调研、关系触达和内容获客整理实操方法。`
     },
     {
       pattern: /AI|人工智能|自动化/i,
-      description: `${siteTitle} 的${name}专题，整理 AI 外贸助手、自动化调研、邮件生成、客户跟进和效率工具使用方法。`
+      description: `${siteTitle}的${name}专题，整理 AI 外贸助手、自动化调研、邮件生成、客户跟进和效率工具使用方法。`
     },
     {
       pattern: /^顶易$/i,
-      description: `${siteTitle} 的${name}专题，整理顶易品牌相关软件场景、海关数据验证和外贸客户开发流程。`
+      description: `${siteTitle}的${name}专题，整理顶易品牌相关软件场景、海关数据验证和外贸客户开发流程。`
     },
     {
       pattern: /图灵搜|顶易云/i,
-      description: `${siteTitle} 的${name}专题，整理外贸获客工具、数据工具、询盘转化和客户开发系统的使用经验。`
+      description: `${siteTitle}的${name}专题，整理外贸获客工具、数据工具、询盘转化和客户开发系统的使用经验。`
     },
     {
       pattern: /WhatsApp|whatsapp/i,
-      description: `${siteTitle} 的${name}专题，整理 WhatsApp 外贸客户触达、话术、跟进节奏和成交转化经验。`
+      description: `${siteTitle}的${name}专题，整理 WhatsApp 外贸客户触达、话术、跟进节奏和成交转化经验。`
     },
     {
       pattern: /Facebook|facebook/i,
-      description: `${siteTitle} 的${name}专题，整理 Facebook 外贸找客户、社媒线索开发、账号运营和私域跟进方法。`
+      description: `${siteTitle}的${name}专题，整理 Facebook 外贸找客户、社媒线索开发、账号运营和私域跟进方法。`
     },
     {
       pattern: /话术|邮件|开发信/i,
-      description: `${siteTitle} 的${name}专题，整理外贸沟通话术、开发信模板、客户回复和询盘跟进方法。`
+      description: `${siteTitle}的${name}专题，整理外贸沟通话术、开发信模板、客户回复和询盘跟进方法。`
     },
     {
       pattern: /报价|谈判|收款|付款/i,
-      description: `${siteTitle} 的${name}专题，整理报价核算、成本漏项、砍价应对、付款条款和收款风险处理的实战经验。`
+      description: `${siteTitle}的${name}专题，整理报价核算、成本漏项、砍价应对、付款条款和收款风险处理的实战经验。`
     },
     {
       pattern: /广交会|展会/i,
-      description: `${siteTitle} 的${name}专题，整理广交会采购商名录的选购判断、名单筛选和展后客户跟进方法。`
+      description: `${siteTitle}的${name}专题，整理广交会采购商名录的选购判断、名单筛选和展后客户跟进方法。`
     }
   ]
 
@@ -457,11 +458,11 @@ const buildTaxonomyDescription = (type, value, siteInfo) => {
   }
 
   const label = type === 'tag' ? '标签' : '分类'
-  return `${siteTitle} 的${name}${label}内容，整理${name}相关的外贸获客、客户开发、工具使用和实战案例。`
+  return `${siteTitle}的${name}${label}页，收录外贸获客、客户开发、工具使用和实战案例，按主题归集相关长尾内容。`
 }
 
 const buildSearchDescription = (keyword, siteInfo) => {
-  const siteTitle = siteInfo?.title || siteConfig('TITLE')
+  const siteTitle = getBrandAwareName(siteInfo?.title || siteConfig('TITLE'))
   const query = `${keyword || ''}`.trim()
   if (!query) {
     return `${siteTitle} 站内搜索，查找外贸获客、海关数据、客户开发、AI 外贸工具和实战文章。`
@@ -854,6 +855,9 @@ const getSEOMeta = (props, router, locale) => {
           : `${siteName} | loading`,
         description: post?.summary || siteDescription,
         type: post?.type,
+        noindex: NOINDEX_PAGE_SLUGS.has(
+          String(post?.slug || '').toLowerCase()
+        ),
         slug: post?.slug,
         image: resolveCoverImage(post?.pageCoverThumbnail),
         category: Array.isArray(post?.category) ? post?.category?.[0] : post?.category,

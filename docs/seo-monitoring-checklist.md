@@ -1,6 +1,6 @@
 # SEO / GEO 监控清单
 
-更新日期：2026-08-31
+更新日期：2026-12-01
 
 ## 每次部署后先检查
 
@@ -98,3 +98,20 @@ D:\node\node.exe scripts\seo-health-check.js
 - `scripts/deploy-check.js`
 - `scripts/validate-seo-jsonld.js` 覆盖的页面列表
 - 站内入口或相关文章内链
+
+## 百度主动推送
+
+仓库里的 `.github/workflows/pushUrl.yml` 从未成功运行过（GitHub Actions 在该仓库为 0 次运行），
+百度侧一直只能靠被动发现，收录会非常慢。改为本地在每次发布后用脚本推送：
+
+```bash
+# 首次：把百度搜索资源平台 → 普通收录 → 主动推送 里接口地址的 token 写进 .env.local
+# BAIDU_PUSH_TOKEN=xxxxxxxx
+
+npm run baidu:push -- --dry-run     # 预演，确认要推的网址
+npm run baidu:push                  # 只推当天更新的文章
+npm run baidu:push -- --all         # 推 sitemap 全部网址（受百度配额截断）
+```
+
+返回 JSON 里的 `remain` 是当天剩余配额，新站通常只有个位数到几十条，
+所以日常只推当天新文章，全量推送只在站点结构大改后做一次。

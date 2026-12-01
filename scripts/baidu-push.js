@@ -92,7 +92,11 @@ async function main() {
     process.exit(1)
   }
 
-  const endpoint = `${ENDPOINT}?site=${encodeURIComponent(SITE_URL)}&token=${encodeURIComponent(token)}`
+  // 百度接口的 site 参数只接受主机名（不带协议）。
+  // 传 https://www.xxx 会返回 400 site init fail，传 www.xxx 才正常。
+  // 这里从 SITE_URL 里取 host，避免以后改域名时漏改两处。
+  const siteHost = new URL(SITE_URL).host
+  const endpoint = `${ENDPOINT}?site=${encodeURIComponent(siteHost)}&token=${encodeURIComponent(token)}`
 
   if (dryRun) {
     console.log('[baidu] dry-run，将推送', urls.length, '条')

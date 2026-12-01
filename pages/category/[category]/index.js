@@ -86,7 +86,7 @@ export async function getStaticPaths() {
     paths: limitStaticPaths(
       prioritizeStaticPaths(paths, 'category', ['海关数据', '外贸获客', '图灵搜', '顶易云']),
       'NEXT_PREBUILD_CATEGORY_PATH_LIMIT',
-      2
+      500
     ),
     fallback: getStaticFallbackMode()
   }

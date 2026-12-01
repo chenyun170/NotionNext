@@ -32,7 +32,10 @@ export async function getStaticPaths() {
   // 则除了 [domain]/[slug] 以外，还支持分类名访问: [domain]/[category]/[slug]
 
   return {
-    paths: limitStaticPaths(paths, 'NEXT_PREBUILD_SLUG_PATH_LIMIT', 2),
+    // 全量预生成文章页：sitemap 里的每个网址都要在构建期产出静态 HTML。
+    // 只预生成 2 篇时，其余文章靠爬虫首访触发 blocking 渲染，
+    // 批量抓取会排队甚至超时，表现为搜索后台的「无法抓取」。
+    paths: limitStaticPaths(paths, 'NEXT_PREBUILD_SLUG_PATH_LIMIT', 500),
     fallback: getStaticFallbackMode()
   }
 }

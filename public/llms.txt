@@ -177,9 +177,9 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 - [开发俄罗斯市场的新机遇与策略](https://www.123170.xyz/article/russia-market-opportunities) — 1. 利用Yandex精准推广 网站：www.yandex.com Yandex是俄罗斯的最大搜索引擎，类似于Google，但其内容和搜索结果更倾向于俄语。
 - [如何高效处理外贸样品需求？](https://www.123170.xyz/article/sample-request-handling) — 客户要样品，寄出去只是开始。这篇先把样品分成打样、现货样和参考样三类，再讲样品费按阶段怎么收、寄之前必须确认的三件事、寄出后怎么跟三次，最后说样品单转大货通常卡在哪一步。
 - [如何通过HS Code和产品描述优化外贸开发策略：以智能家居设备为例](https://www.123170.xyz/article/hs-code-smart-home-strategy) — Code和产品描述优化外贸开发策略：以智能家居设备为例 Published 在外贸开发过程中，准确掌握目标市场的海关编码（HS Code）和产品描述，是获取潜在客户的关键。
-- [分享批量抓取谷歌地图信息的工具](https://www.123170.xyz/article/google-map-scraping-tool) — 一些工具可以实现批量抓取谷歌地图信息，以下是两个推荐的工具： Instant Data Scraper： 这是一个用户友好的插件，适用于 Google。
+- [谷歌地图批量抓客户名单：两个工具能导出什么，有什么风险](https://www.123170.xyz/article/google-map-scraping-tool) — 谷歌地图能给公司名、电话和地址，给不了进口记录。两个工具的字段对比、六步操作、条款与个人信息红线，以及名单到手后怎么用海关数据筛。
 - [采购信息系统怎么用：从一堆采购线索里筛出能跟的客户](https://www.123170.xyz/article/global-procurement-system) — 采购信息系统给的是采购痕迹，不是现成客户。按品类找连续采购、查官网和 LinkedIn 验证、筛到 3-5 家再发邮件，这套流程比刷一百条信息有用。
-- [谷歌搜索语法指令：外贸精准信息检索技巧](https://www.123170.xyz/article/google-search-syntax-guide) — 以下是外贸人员可以使用的谷歌搜索语法指令，帮助精准查找客户信息： 谷歌搜索语法指令：外贸精准信息检索技巧 1. 引号搜索 "" 精确匹配搜索，可以帮助。
+- [谷歌搜索语法找客户：六个指令和一条能抄的组合式](https://www.123170.xyz/article/google-search-syntax-guide) — 精确匹配、site、intitle、inurl、filetype、减号排除，六个指令的写法和外贸场景，附一条可直接复制的组合搜索式，以及为什么搜到公司不等于找到客户。
 - [外贸谈判中的交货期：如何解决客户的期望与现实的矛盾](https://www.123170.xyz/article/delivery-date-negotiation) — 客户催 60 天交货，工厂实际要 90 天。这篇用一单 30 万美元机械设备的真实谈判过程，拆解交货期怎么谈：哪些日期可以承诺、哪些必须留缓冲、合同里怎么约定延期责任，以及客户天天…
 - [外贸的秘诀：从零开始，如何在产品、沟通与谈判中找到平衡](https://www.123170.xyz/article/foreign-trade-zero-balance) — 当提到外贸业务员的理想状态，很多人会说：理想的员工应当具备全面的能力——产品知识丰富，价格有竞争力，服务专业，谈判能力一流，且英语流利。这无疑是每个公。
 - [如何有效地跟进外贸客户：技巧与案例分享](https://www.123170.xyz/article/client-follow-up-cases) — 在外贸行业中，很多业务员都有这样的经历：客户在展会上表现得很感兴趣，但展会后无论怎么跟进都石沉大海；报价时客户积极回应，但价格报出后再无下文；甚至连P。

@@ -114,7 +114,7 @@ export async function getStaticPaths() {
     ?.filter(row => checkSlugHasNoSlash(row))
     .map(row => ({ params: { prefix: row.slug } }))
   return {
-    paths: limitStaticPaths(paths, 'NEXT_PREBUILD_TOP_LEVEL_PATH_LIMIT', 6),
+    paths: limitStaticPaths(paths, 'NEXT_PREBUILD_TOP_LEVEL_PATH_LIMIT', 500),
     fallback: getStaticFallbackMode()
   }
 }

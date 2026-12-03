@@ -5,7 +5,7 @@
 - Site: https://www.123170.xyz
 - Author: 外贸获客情报局
 - Language: zh-CN
-- Updated: 2026-11-30
+- Updated: 2026-12-03
 - Sitemap: https://www.123170.xyz/sitemap.xml
 - Core sitemap: https://www.123170.xyz/sitemap-core.xml
 - RSS: https://www.123170.xyz/rss/feed.xml
@@ -115,6 +115,12 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 
 ## Articles
 
+- [客户让我把包装上的 MADE IN CHINA 去掉](https://www.123170.xyz/article/remove-made-in-china-packaging) — 客户要求把零售包装上的 MADE IN CHINA 去掉，说货代讲不需要。本文拆开美国原产地标记的法律义务、三种回法、贴标风险，并给出可直接发的英文回复和报价算法。
+- [德国包装新规 8 月生效，境外卖家的授权代表从自愿变强制](https://www.123170.xyz/article/germany-packaging-authorised-representative) — 2026 年 8 月 12 日起，欧盟 PPWR 和德国 VerpackDG 取代原包装法，三项基本义务没变，但境外卖家的授权代表从自愿改为强制，且必须在首次注册时填报。拆解 ma…
+- [客户给个 logo 就让打样，我为什么先查商标](https://www.123170.xyz/article/oem-logo-trademark-check) — 接了 OEM 单，照客户给的设计打上品牌出货，半年后收到律师函：那个品牌在德国已被别人注册，货被扣、赔偿接近货值两倍。拆解三处判断错误、四层代价，给出下单前四步核查和一张七项清单…
+- [客户要 DDP 报价，先把这四笔钱算清楚](https://www.123170.xyz/article/ddp-quotation-import-vat-cost) — DDP 多出来的不只是运费，是关税、进口 VAT、清关代理费和目的港杂费四笔钱。用一票 5 万美元的货逐项算一遍：垫付 14,774 美元，占货值 29.5%，其中 10,522 …
+- [试单 500 件，为什么报价看着赚钱、结账是亏的](https://www.123170.xyz/article/trial-order-costing-trap) — 500 件试单按大货价打 94 折，看着每件还有 0.7 美元毛利，结账倒亏 3900 美元。原因是一次性费用和单票固定费用被当成按件摊了。逐项摊价表、两笔容易漏掉的账、四条改法…
+- [客户说“发票金额写低点”，这话怎么回](https://www.123170.xyz/article/under-invoiced-value-request) — 客户要求 PI 3.2 万美元的货，发票只写 1.8 万。低报省的是他的进口税，赔的是你的退税、收汇和查验风险。三种回法的后果，一段可直接用的英文回复，以及四个不用低报也能降成本的…
 - [客户汇款少到 45 美元，这笔钱该谁出](https://www.123170.xyz/article/remittance-shortfall-who-pays) — 客户付了足额，你少收 45 美元，差在中转行。OUR/SHA/BEN 怎么分、一年累加多少、确认函怎么写。
 - [客户装柜前 5 天改唛头，这票多花 4000 元](https://www.123170.xyz/article/shipping-mark-change-cost) — 唛头改的是收货人、箱号还是原产国标识，处理方式差三倍价钱。这单 4036 元的账、两套报价和可以直接改的回复邮件。
 - [木托盘少一个 IPPC 标识，这票货多花 1.8 万](https://www.123170.xyz/article/wood-pallet-ippc-mark-export) — 实木托盘、木箱、垫木出口要过 ISPM 15：处理加 IPPC 标识，缺一项就在目的港被拦。这篇复盘一票 20 托的货停了 9 天，把账算清。

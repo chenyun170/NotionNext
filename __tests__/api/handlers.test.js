@@ -46,14 +46,16 @@ const upstreamResponse = ({
 
 const streamBody = chunks => {
   let index = 0
-  const cancel = jest.fn(async () => {})
+  const cancel = jest.fn(() => Promise.resolve())
   return {
     cancel,
     getReader: () => ({
-      read: jest.fn(async () =>
-        index < chunks.length
-          ? { done: false, value: chunks[index++] }
-          : { done: true }
+      read: jest.fn(() =>
+        Promise.resolve(
+          index < chunks.length
+            ? { done: false, value: chunks[index++] }
+            : { done: true }
+        )
       ),
       cancel,
       releaseLock: jest.fn()
@@ -147,9 +149,9 @@ test('cancels an oversized image without a content length', async () => {
 })
 
 test('chat sends streamed text and the completion marker', async () => {
-  const create = jest.fn(async () => [
-    { choices: [{ delta: { content: 'hello' } }] }
-  ])
+  const create = jest.fn(() =>
+    Promise.resolve([{ choices: [{ delta: { content: 'hello' } }] }])
+  )
   OpenAI.mockImplementation(() => ({ chat: { completions: { create } } }))
   const res = response()
   await chat(
@@ -193,11 +195,13 @@ test.each(['deadline', 'disconnect'])(
 
 test('diagnosis still times out while reading the upstream body', async () => {
   jest.useFakeTimers()
-  mockFetch.mockImplementation(async (_, { signal }) => ({
-    ok: true,
-    status: 200,
-    text: () => rejectOnAbort(signal)
-  }))
+  mockFetch.mockImplementation((_, { signal }) =>
+    Promise.resolve({
+      ok: true,
+      status: 200,
+      text: () => rejectOnAbort(signal)
+    })
+  )
   const res = response()
   const pending = diagnose(
     {

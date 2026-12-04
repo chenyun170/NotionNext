@@ -16,6 +16,7 @@ function isPublicFile(pathname: string) {
     pathname === '/sitemap-index.xml' ||
     pathname === '/sitemap.txt' ||
     pathname === '/llms.txt' ||
+    pathname === '/google-submit-urls.txt' ||
     pathname === '/redirect.json' ||
     pathname === '/favicon.ico' ||
     pathname.startsWith('/_next/')
@@ -68,16 +69,19 @@ function getCustomsSkillSearchRedirect(req: NextRequest) {
   return NextResponse.redirect(redirectToUrl, 308)
 }
 
-
 function getTaxonomyRedirect(req: NextRequest) {
-  const pathname = req.nextUrl.pathname
+  const pathname = req.nextUrl.pathname.replace(/\/+$/, '')
 
   if (!pathname.startsWith('/tag/')) {
     return null
   }
 
-  const rawTag = pathname.slice('/tag/'.length).replace(/\/+$/, '')
-  if (!rawTag || rawTag.includes('/')) {
+  const rest = pathname.slice('/tag/'.length)
+  const pagedMatch = rest.match(/^([^/]+)\/page\/(\d+)$/)
+  const rawTag = pagedMatch?.[1] ?? rest
+  const pageNum = pagedMatch?.[2] ? Number.parseInt(pagedMatch[2], 10) : null
+
+  if (!rawTag || (!pagedMatch && rawTag.includes('/'))) {
     return null
   }
 
@@ -94,7 +98,11 @@ function getTaxonomyRedirect(req: NextRequest) {
   }
 
   const redirectToUrl = req.nextUrl.clone()
-  redirectToUrl.pathname = `/category/${tag}`
+  const encodedTag = encodeURIComponent(tag)
+  redirectToUrl.pathname =
+    pageNum && pageNum > 1
+      ? `/category/${encodedTag}/page/${pageNum}`
+      : `/category/${encodedTag}`
   redirectToUrl.search = ''
   return NextResponse.redirect(redirectToUrl, 301)
 }
@@ -127,7 +135,7 @@ function getFirstPageRedirect(req: NextRequest) {
 export const config = {
   // ✅ 只对“页面路由”生效，排除 robots/sitemap 等公共文件
   matcher: [
-    '/((?!robots\\.txt|sitemap\\.xml|sitemap-core\\.xml|sitemap-index\\.xml|sitemap\\.txt|llms\\.txt|redirect\\.json|favicon\\.ico|_next/).*)'
+    '/((?!robots\\.txt|sitemap\\.xml|sitemap-core\\.xml|sitemap-index\\.xml|sitemap\\.txt|llms\\.txt|google-submit-urls\\.txt|redirect\\.json|favicon\\.ico|_next/).*)'
   ]
 }
 
@@ -146,11 +154,35 @@ const isTenantAdminRoute = createRouteMatcher([
 ])
 const tenantAdminRole = (process.env.CLERK_ADMIN_ROLE || 'org:admin') as `org:${string}`
 
-/**
- * 没有配置权限相关功能的返回
- */
-// eslint-disable-next-line @typescript-eslint/require-await, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars
-const noAuthMiddleware = async (req: NextRequest, ev: any) => {
+async function getUuidRedirect(req: NextRequest) {
+  if (!BLOG['UUID_REDIRECT']) {
+    return null
+  }
+
+  let redirectJson: Record<string, string> = {}
+  try {
+    const response = await fetch(`${req.nextUrl.origin}/redirect.json`)
+    if (response.ok) {
+      redirectJson = (await response.json()) as Record<string, string>
+    }
+  } catch (err) {
+    console.error('Error fetching static file:', err)
+  }
+
+  let lastPart = getLastPartOfUrl(req.nextUrl.pathname) as string
+  if (checkStrIsNotionId(lastPart)) {
+    lastPart = idToUuid(lastPart)
+  }
+  if (lastPart && redirectJson[lastPart]) {
+    const redirectToUrl = req.nextUrl.clone()
+    redirectToUrl.pathname = '/' + redirectJson[lastPart]
+    return NextResponse.redirect(redirectToUrl, 308)
+  }
+
+  return null
+}
+
+async function runPreAuthMiddleware(req: NextRequest) {
   const hostRedirect = getHostRedirect(req)
   if (hostRedirect) return hostRedirect
 
@@ -166,26 +198,17 @@ const noAuthMiddleware = async (req: NextRequest, ev: any) => {
   const firstPageRedirect = getFirstPageRedirect(req)
   if (firstPageRedirect) return firstPageRedirect
 
-  if (BLOG['UUID_REDIRECT']) {
-    let redirectJson: Record<string, string> = {}
-    try {
-      const response = await fetch(`${req.nextUrl.origin}/redirect.json`)
-      if (response.ok) {
-        redirectJson = (await response.json()) as Record<string, string>
-      }
-    } catch (err) {
-      console.error('Error fetching static file:', err)
-    }
-    let lastPart = getLastPartOfUrl(req.nextUrl.pathname) as string
-    if (checkStrIsNotionId(lastPart)) {
-      lastPart = idToUuid(lastPart)
-    }
-    if (lastPart && redirectJson[lastPart]) {
-      const redirectToUrl = req.nextUrl.clone()
-      redirectToUrl.pathname = '/' + redirectJson[lastPart]
-      return NextResponse.redirect(redirectToUrl, 308)
-    }
-  }
+  return getUuidRedirect(req)
+}
+
+/**
+ * 没有配置权限相关功能的返回
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars
+const noAuthMiddleware = async (req: NextRequest, ev: any) => {
+  const preAuthResponse = await runPreAuthMiddleware(req)
+  if (preAuthResponse) return preAuthResponse
+
   return NextResponse.next()
 }
 
@@ -194,20 +217,8 @@ const noAuthMiddleware = async (req: NextRequest, ev: any) => {
  */
 const authMiddleware = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
   ? clerkMiddleware(async (auth, req) => {
-      const hostRedirect = getHostRedirect(req)
-      if (hostRedirect) return hostRedirect
-
-      // ✅ 再保险：公共文件直接放行
-      if (isPublicFile(req.nextUrl.pathname)) return NextResponse.next()
-
-      const customsSkillRedirect = getCustomsSkillSearchRedirect(req)
-      if (customsSkillRedirect) return customsSkillRedirect
-
-      const taxonomyRedirect = getTaxonomyRedirect(req)
-      if (taxonomyRedirect) return taxonomyRedirect
-
-      const firstPageRedirect = getFirstPageRedirect(req)
-      if (firstPageRedirect) return firstPageRedirect
+      const preAuthResponse = await runPreAuthMiddleware(req)
+      if (preAuthResponse) return preAuthResponse
 
       const { userId, has } = await auth()
 

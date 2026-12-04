@@ -7,7 +7,7 @@ export type ID = string | number
 export type Timestamp = string | number | Date
 
 // 通用响应类型
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   success: boolean
   data?: T
   message?: string
@@ -41,7 +41,7 @@ export interface NotionPage {
   cover?: string
   icon?: string
   password?: string
-  content?: any[]
+  content?: unknown[]
 }
 
 export interface NotionPost extends NotionPage {
@@ -76,15 +76,15 @@ export interface SiteConfig {
   since: number
   analytics?: {
     provider: string
-    config: Record<string, any>
+    config: Record<string, unknown>
   }
   comment?: {
     provider: string
-    config: Record<string, any>
+    config: Record<string, unknown>
   }
   search?: {
     provider: string
-    config: Record<string, any>
+    config: Record<string, unknown>
   }
 }
 
@@ -95,7 +95,7 @@ export interface ThemeConfig {
   description?: string
   author?: string
   preview?: string
-  config?: Record<string, any>
+  config?: Record<string, unknown>
 }
 
 // 用户类型

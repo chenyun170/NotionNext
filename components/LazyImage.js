@@ -164,7 +164,7 @@ export default function LazyImage({
     // 性能优化属性
     loading: priority ? 'eager' : 'lazy',
     decoding: 'async',
-    ...(priority && { fetchPriority: 'high' }),
+    ...(priority && { fetchpriority: 'high' }),
     // 现代图片格式支持
     ...(siteConfig('WEBP_SUPPORT') && { 'data-webp': true }),
     ...(siteConfig('AVIF_SUPPORT') && { 'data-avif': true })

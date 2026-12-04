@@ -151,13 +151,13 @@ function buildSitemapIndex(slugs, siteUrl = SITE_URL, lastmod = UPDATED_AT) {
 
 function buildTextSitemap(pages, siteUrl = SITE_URL) {
   return getUniquePages(pages)
-    .map(page => (page.slug ? `${siteUrl}/${page.slug}` : siteUrl))
+    .map(page => (page.slug ? `${siteUrl}/${encodePath(page.slug)}` : siteUrl))
     .join('\n')
 }
 
 function buildSubmitUrlList(pages, siteUrl = SITE_URL) {
   const pageUrls = getUniquePages(pages).map(page =>
-    page.slug ? `${siteUrl}/${page.slug}` : siteUrl
+    page.slug ? `${siteUrl}/${encodePath(page.slug)}` : siteUrl
   )
   const sitemapUrls = SUBMIT_SITEMAP_FILES.map(slug => `${siteUrl}/${slug}`)
   return Array.from(new Set([siteUrl, ...sitemapUrls, ...pageUrls])).join('\n')

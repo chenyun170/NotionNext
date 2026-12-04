@@ -53,8 +53,17 @@ function readSitemapEntries() {
   }))
 }
 
+function getBeijingToday() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date())
+}
+
 function collectTodaysUrls() {
-  const today = new Date().toISOString().slice(0, 10)
+  const today = getBeijingToday()
   return readSitemapEntries()
     .filter(entry => entry.loc.includes('/article/') && entry.lastmod.startsWith(today))
     .map(entry => entry.loc)

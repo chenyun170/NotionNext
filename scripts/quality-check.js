@@ -128,7 +128,7 @@ function generateReport(results) {
   return report
 }
 
-async function main() {
+function main() {
   log('🚀 开始代码质量检查', 'magenta')
 
   const results = []

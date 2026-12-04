@@ -218,9 +218,10 @@ const SEO = props => {
   const robotsContent = meta?.noindex
     ? 'noindex,follow'
     : 'follow, index, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+  const resolvedFavicon = BLOG_FAVICON || favicon
   return (
     <Head>
-      <link rel='icon' href={favicon} />
+      {resolvedFavicon && <link rel='icon' href={resolvedFavicon} />}
       <title>{title}</title>
       <meta name='theme-color' content={BACKGROUND_DARK} />
       <meta
@@ -297,8 +298,6 @@ const SEO = props => {
       <meta name='twitter:image' content={image} />
       <meta name='twitter:image:alt' content={title} />
 
-      <link rel='icon' href={BLOG_FAVICON} />
-
       {COMMENT_WEBMENTION_ENABLE && (
         <>
           <link
@@ -334,7 +333,9 @@ const SEO = props => {
           {meta?.tags?.map(tag => (
             <meta key={tag} property='article:tag' content={tag} />
           ))}
-          <meta property='article:publisher' content={FACEBOOK_PAGE} />
+          {FACEBOOK_PAGE && (
+            <meta property='article:publisher' content={FACEBOOK_PAGE} />
+          )}
         </>
       )}
 

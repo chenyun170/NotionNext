@@ -115,6 +115,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 
 ## Articles
 
+- [客户说他有 CE 证书，让我直接印上去](https://www.123170.xyz/article/borrowed-ce-certificate-risk) — 客户拿来一份别家工厂的 CE 符合性声明，让直接印编号出货。拆开三处判断错误、抽查时的核对点、重测与压仓的成本，以及英国仍认可 CE 的现行规则。
 - [海运费降了 380 美元，这单少赚了 400 美元](https://www.123170.xyz/article/ocean-freight-drop-fx-loss) — 海运费从 2,850 降到 2,470 美元，报价却不能让 3 个点：运费只占货值 4.2%，汇率波动吃掉 764 美元，起运港费用还在涨。逐项算账、两句报价条款和让价判断。
 - [客户让我把包装上的 MADE IN CHINA 去掉](https://www.123170.xyz/article/remove-made-in-china-packaging) — 客户要求把零售包装上的 MADE IN CHINA 去掉，说货代讲不需要。本文拆开美国原产地标记的法律义务、三种回法、贴标风险，并给出可直接发的英文回复和报价算法。
 - [德国包装新规 8 月生效，境外卖家的授权代表从自愿变强制](https://www.123170.xyz/article/germany-packaging-authorised-representative) — 2026 年 8 月 12 日起，欧盟 PPWR 和德国 VerpackDG 取代原包装法，三项基本义务没变，但境外卖家的授权代表从自愿改为强制，且必须在首次注册时填报。拆解 ma…

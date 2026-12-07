@@ -69,10 +69,10 @@ async function main() {
   const allPages = [...corePages, ...dynamicPages]
   // 索引的 lastmod 取全站最新一页，否则新增文章后索引仍显示旧日期，
   // Google 会认为 sitemap 没变，降低重抓频率。
-  const latestLastmod = allPages.reduce(
-    (latest, page) => (page.lastmod && page.lastmod > latest ? page.lastmod : latest),
-    UPDATED_AT
-  )
+  const latestLastmod = allPages.reduce((latest, page) => {
+    const value = page.lastmod || page.updatedAt
+    return value && value > latest ? value : latest
+  }, UPDATED_AT)
 
   assertStaticHtmlPagesExist(allPages)
   writeFile('sitemap.xml', buildUrlset(allPages, siteUrl))

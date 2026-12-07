@@ -170,11 +170,11 @@ const ArticleNextActions = ({ post }) => {
 
       <div className='grid gap-5 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-center'>
         <div>
-          <h2
+          <p
             id='article-next-actions-title'
             className='text-2xl font-black leading-tight text-stone-950 dark:text-stone-50'>
             {focus.title}
-          </h2>
+          </p>
           <p className='mt-3 max-w-3xl text-sm leading-7 text-stone-600 dark:text-stone-300'>
             {focus.intro}
           </p>

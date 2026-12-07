@@ -47,6 +47,7 @@
     "test:ci": "jest --ci --coverage --watchAll=false",
     "health-check": "node scripts/health-check.js",
     "seo-check": "node scripts/seo-health-check.js",
+    "content:audit": "node scripts/audit-articles.js",
     "rss:generate": "node scripts/generate-static-rss.js",
     "seo:generate": "npm run sitemap:generate && npm run rss:generate && npm run llms:generate",
     "indexnow": "node scripts/indexnow-push.js",

@@ -163,6 +163,34 @@
     </section>
 
     <section class="container section">
+      <h2 class="section-title">一条原始记录长什么样</h2>
+      <p>海关数据导出的原始行通常很“脏”：同一家公司可能因为拼写、后缀或子公司名称出现三四种写法，产品描述是英文缩写，数量和金额单位也不统一。下面是一行的字段示意（已匿名，仅说明字段含义）。</p>
+      <div class="comparison-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>字段</th><th>原始值示例</th><th>处理动作</th></tr></thead>
+          <tbody>
+            <tr><td>Consignee</td><td>ABC LIGHTING LLC / ABC LIGHTING SOLUTIONS</td><td>按统一名称合并，标记同一主体</td></tr>
+            <tr><td>Supplier</td><td>NINGBO XX ELECTRIC CO LTD</td><td>记录供应商，判断替换空间</td></tr>
+            <tr><td>HS Code</td><td>9405.42</td><td>只作召回车牌，不单独作匹配依据</td></tr>
+            <tr><td>Description</td><td>LED PANEL LIGHT 36W 600X600</td><td>用 watt、尺寸、型号词确认是否同款</td></tr>
+            <tr><td>Arrival Date</td><td>2026-03-18</td><td>算最近活跃度与采购间隔</td></tr>
+            <tr><td>Quantity / Value</td><td>1,200 PCS / USD 8,400</td><td>换算单价，判断价格带是否可切入</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>600 条记录里，真正能进入开发名单的往往不到 5%。按一次匿名样本的实际分布：约 240 条是相邻品类或明显不相关产品，约 190 条来自同一批已合作买家，剩下约 170 条按进口商合并后得到 28 家公司，其中近期仍活跃、供应商可替换的只有 11 家。这个衰减比例比“查到多少条记录”更值得记住。</p>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">三个最常见的判断错误</h2>
+      <div class="grid">
+        <article class="card"><span class="tag">错误一</span><h3>把报关行当进口商</h3><p>有些记录里的收货方是清关代理，不是最终买家。名称里带 logistics、freight、customs broker 的，要回到官网核对。</p></article>
+        <article class="card"><span class="tag">错误二</span><h3>把一次大单当长期需求</h3><p>单次大批量可能是项目采购或促销备货。连续 3 次以上、间隔稳定的采购，才更能说明长期需求。</p></article>
+        <article class="card"><span class="tag">错误三</span><h3>忽略单位与币种</h3><p>同样是“1000”，可能是件、箱或公斤；金额也可能混用 FOB 与 CIF。换算前先统一口径，否则单价比较没有意义。</p></article>
+      </div>
+    </section>
+
+    <section class="container section">
       <h2 class="section-title">继续阅读</h2>
       <div class="link-list">
         <a href="/hs-code-lookup.html">HS 编码查询与海关数据联用指南 <span>基础方法</span></a>

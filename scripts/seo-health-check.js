@@ -76,11 +76,6 @@ const checks = [
     contains: ['HS 编码查进口商示例报告', '核心结论']
   },
   {
-    path: '/foreign-trade-lead-tools.html',
-    name: '外贸客户开发工具推荐',
-    contains: ['外贸客户开发工具推荐', '最小组合']
-  },
-  {
     path: '/turingsearch-vs-customs-data.html',
     name: '图灵搜和海关数据区别',
     contains: ['图灵搜和海关数据区别', '核心结论']
@@ -94,11 +89,6 @@ const checks = [
     path: '/dingyiyun-customs-data.html',
     name: '顶易云和海关数据配合',
     contains: ['顶易云和海关数据', '核心结论']
-  },
-  {
-    path: '/dingyiyun-foreign-trade-workflow.html',
-    name: '顶易云外贸工作流',
-    contains: ['顶易云外贸客户开发工作流', '核心结论']
   },
   {
     path: '/methodology.html',

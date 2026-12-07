@@ -25,7 +25,6 @@ const defaultPaths = [
   '/customs-data-importers.html',
   '/customs-data-leads.html',
   '/foreign-trade-tools.html',
-  '/foreign-trade-lead-tools.html',
   '/turingsearch-vs-customs-data.html',
   '/turingsearch-customs-data-lead-validation.html',
   '/dingyiyun-customs-data.html',

@@ -6,6 +6,16 @@
       "source": "/customs-data-find-buyers.html",
       "destination": "/customs-data-importers.html",
       "permanent": true
+    },
+    {
+      "source": "/dingyiyun-foreign-trade-workflow.html",
+      "destination": "/dingyiyun.html",
+      "permanent": true
+    },
+    {
+      "source": "/foreign-trade-lead-tools.html",
+      "destination": "/foreign-trade-tools.html",
+      "permanent": true
     }
   ],
   "headers": []

@@ -94,11 +94,6 @@ const urlChecks = [
     contains: ['外贸获客工具怎么选', '图灵搜', '顶易云', '海关数据', '最后更新', '核心结论']
   },
   {
-    path: '/foreign-trade-lead-tools.html',
-    name: '外贸客户开发工具推荐页面',
-    contains: ['外贸客户开发工具推荐', '最小组合', '核心结论']
-  },
-  {
     path: '/turingsearch-vs-customs-data.html',
     name: '图灵搜和海关数据区别页面',
     contains: ['图灵搜和海关数据区别', '核心结论', '免费查海关数据']
@@ -112,11 +107,6 @@ const urlChecks = [
     path: '/dingyiyun.html',
     name: '顶易云工具词页面',
     contains: ['顶易云外贸获客工具观察', '外贸获客情报局', '最后更新', '核心结论']
-  },
-  {
-    path: '/dingyiyun-foreign-trade-workflow.html',
-    name: '顶易云外贸工作流页面',
-    contains: ['顶易云外贸客户开发工作流', '核心结论', '工具工作流页']
   },
   {
     path: '/dingyiyun-customs-data.html',

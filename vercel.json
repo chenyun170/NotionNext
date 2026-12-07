@@ -1,5 +1,12 @@
 {
   "cleanUrls": false,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/customs-data-find-buyers.html",
+      "destination": "/customs-data-importers.html",
+      "permanent": true
+    }
+  ],
   "headers": []
 }

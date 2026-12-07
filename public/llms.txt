@@ -5,7 +5,7 @@
 - Site: https://www.123170.xyz
 - Author: 外贸获客情报局
 - Language: zh-CN
-- Updated: 2026-12-04
+- Updated: 2026-12-07
 - Sitemap: https://www.123170.xyz/sitemap.xml
 - Core sitemap: https://www.123170.xyz/sitemap-core.xml
 - RSS: https://www.123170.xyz/rss/feed.xml
@@ -30,7 +30,7 @@ Source: https://www.123170.xyz
 
 ### 海关数据怎么找国外采购商？
 先用产品英文关键词、HS 编码或供应商名称定位进口记录，再按进口商名称、交易时间、采购频率、产品匹配、供应商关系和近期活跃度筛选客户。高价值采购商通常有持续采购、近期交易、产品描述匹配和供应商可替换空间。
-Source: https://www.123170.xyz/customs-data-find-buyers.html
+Source: https://www.123170.xyz/customs-data-importers.html
 
 ### 图灵搜适合哪些外贸公司？
 图灵搜更适合需要扩展潜在客户池、按地图或关键词找企业、补决策人和触达入口，并且能继续用海关数据或人工调研验证客户质量的外贸团队。它不应单独替代采购行为验证和后续跟进。
@@ -60,7 +60,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 
 - 外贸获客情报局 (品牌导航): https://www.123170.xyz - 首页承接品牌实体、站点定位和核心专题入口。
 - 海关数据 (专题了解): https://www.123170.xyz/customs-data.html - 海关数据专题承接查询、进口商筛选、采购频率、供应商关系和获客流程。
-- 海关数据怎么找国外采购商 (操作方法): https://www.123170.xyz/customs-data-find-buyers.html - 长尾页承接从关键词、HS 编码到采购商优先级的操作路径。
+- 海关数据怎么找国外采购商 (操作方法): https://www.123170.xyz/customs-data-importers.html - 进口商查询指南承接从关键词、HS 编码到采购商优先级的操作路径。
 - 海关数据怎么查进口商 (操作方法): https://www.123170.xyz/customs-data-importers.html - 长尾页承接进口商字段、筛选标准和开发动作。
 - 免费海关数据查询 (工具入口): https://www.123170.xyz/customs-data-skill.html - Skill 页承接免费查询、AI 解读和后续升级需求。
 - 美国进口商查询 (国家场景): https://www.123170.xyz/us-importers.html - 国家长尾页承接美国进口数据和买家活跃度判断。
@@ -84,8 +84,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 - [海关数据专题](https://www.123170.xyz/customs-data.html) - 系统整理免费海关数据查询、美国进口数据、进口商筛选、供应商关系分析、采购频率和外贸获客实战路径。 Keywords: 海关数据, 海关数据查询, 免费海关数据.
 - [OraSkl 海关数据 Skill](https://www.123170.xyz/customs-data-skill.html) - 查询谁在进口你的产品，并由 AI 解读趋势、标出高价值客户和生成分析报告。 Keywords: OraSkl, 海关数据 Skill, 免费海关数据查询.
 - [海关数据怎么查进口商](https://www.123170.xyz/customs-data-importers.html) - 从产品关键词、HS 编码和供应商名称出发，筛选真实进口商并判断开发优先级。 Keywords: 海关数据怎么查进口商, 进口商查询, 国外采购商.
-- [海关数据怎么找国外采购商](https://www.123170.xyz/customs-data-find-buyers.html) - 把海关数据查询、买家筛选、采购频率判断和开发动作串成一套找国外采购商流程。 Keywords: 海关数据怎么找国外采购商, 国外采购商查询, 找进口商.
-- [海关数据获客流程](https://www.123170.xyz/customs-data-leads.html) - 从海关记录到线索筛选、联系人补全、开发信角度和跟进节奏的完整流程。 Keywords: 海关数据获客, 外贸客户开发流程.
+- [海关数据线索怎么管理和跟进](https://www.123170.xyz/customs-data-leads.html) - 把海关数据线索整理成可执行的跟进表：线索分级、字段、首封时机、跟进节奏和放弃标准。 Keywords: 海关数据线索, 外贸客户跟进, 客户线索管理.
 - [免费海关数据查询指南](https://www.123170.xyz/free-customs-data.html) - 用免费海关数据先验证产品需求、进口商活跃度和供应商关系，再决定是否深入开发。 Keywords: 免费海关数据, 免费海关数据查询.
 - [美国进口商查询指南](https://www.123170.xyz/us-importers.html) - 用美国进口数据筛选持续采购、近期活跃、产品匹配的真实进口商。 Keywords: 美国进口商查询, 美国进口数据.
 - [HS 编码查询与海关数据联用指南](https://www.123170.xyz/hs-code-lookup.html) - 把 HS 编码和产品关键词交叉使用，减少漏查、误判和产品描述偏差。 Keywords: HS 编码查询, 海关编码.

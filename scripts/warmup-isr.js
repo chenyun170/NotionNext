@@ -23,7 +23,7 @@ const defaultPaths = [
   '/tools.html',
   '/free-customs-data.html',
   '/customs-data-importers.html',
-  '/customs-data-find-buyers.html',
+  '/customs-data-leads.html',
   '/foreign-trade-tools.html',
   '/foreign-trade-lead-tools.html',
   '/turingsearch-vs-customs-data.html',

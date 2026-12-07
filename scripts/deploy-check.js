@@ -59,9 +59,9 @@ const urlChecks = [
     contains: ['海关数据怎么查进口商', '最后更新', 'HowTo', '核心结论']
   },
   {
-    path: '/customs-data-find-buyers.html',
-    name: '海关数据找国外采购商页面',
-    contains: ['海关数据怎么找国外采购商', '核心结论', '免费查海关数据']
+    path: '/customs-data-leads.html',
+    name: '海关数据线索管理页面',
+    contains: ['海关数据线索怎么管理和跟进', '核心结论', '免费查海关数据']
   },
   {
     path: '/customs-data-buyer-quality-example.html',
@@ -158,12 +158,12 @@ const urlChecks = [
   {
     path: '/sitemap-core.xml',
     name: '核心站点地图',
-    contains: ['<urlset', 'customs-data-find-buyers.html', 'foreign-trade-keyword-map.html', 'data-sources-limitations.html']
+    contains: ['<urlset', 'customs-data-importers.html', 'foreign-trade-keyword-map.html', 'data-sources-limitations.html']
   },
   {
     path: '/sitemap.txt',
     name: 'txt 站点地图',
-    contains: ['https://www.123170.xyz', 'customs-data-find-buyers.html', 'foreign-trade-keyword-map.html']
+    contains: ['https://www.123170.xyz', 'customs-data-leads.html', 'foreign-trade-keyword-map.html']
   },
   { path: '/llms.txt', name: 'LLMs 文件', contains: ['## Search Summary', 'Core Q&A', 'Keyword Intent Map'] },
   { path: '/rss/feed.xml', name: 'RSS 订阅文件', contains: ['<rss', '外贸获客情报局', 'article/'] },

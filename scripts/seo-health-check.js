@@ -24,7 +24,7 @@ const checks = [
   {
     path: '/sitemap.xml',
     name: '主 sitemap',
-    contains: ['<urlset', 'customs-data-find-buyers.html', 'foreign-trade-keyword-map.html']
+    contains: ['<urlset', 'customs-data-importers.html', 'foreign-trade-keyword-map.html']
   },
   {
     path: '/sitemap-core.xml',
@@ -34,7 +34,7 @@ const checks = [
   {
     path: '/sitemap.txt',
     name: 'txt sitemap',
-    contains: ['https://www.123170.xyz', 'customs-data-find-buyers.html', 'foreign-trade-keyword-map.html']
+    contains: ['https://www.123170.xyz', 'customs-data-leads.html', 'foreign-trade-keyword-map.html']
   },
   {
     path: '/llms.txt',
@@ -61,9 +61,9 @@ const checks = [
     contains: ['核心结论', '免费查海关数据']
   },
   {
-    path: '/customs-data-find-buyers.html',
-    name: '海关数据找国外采购商',
-    contains: ['海关数据怎么找国外采购商', '核心结论']
+    path: '/customs-data-leads.html',
+    name: '海关数据线索管理',
+    contains: ['海关数据线索怎么管理和跟进', '核心结论']
   },
   {
     path: '/customs-data-buyer-quality-example.html',

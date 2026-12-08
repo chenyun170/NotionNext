@@ -5,7 +5,7 @@
 - Site: https://www.123170.xyz
 - Author: 外贸获客情报局
 - Language: zh-CN
-- Updated: 2026-12-07
+- Updated: 2026-12-08
 - Sitemap: https://www.123170.xyz/sitemap.xml
 - Core sitemap: https://www.123170.xyz/sitemap-core.xml
 - RSS: https://www.123170.xyz/rss/feed.xml
@@ -111,6 +111,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 
 ## Articles
 
+- [海关查验滞港 7 天，这票货多花近 3 万：费用清单和降低查验率的 4 个动作](https://www.123170.xyz/article/customs-inspection-port-delay-cost) — 报关后被布控查验，40HQ 滞港 7 天：直接费用 8,400 元，客户扣款 3,000 美元，合计近 3 万。拆开三种查验方式、费用清单、四个高频触发点、被查后 72 小时动作…
 - [一年做了 320 万美元，净利只剩 41 万：年底该对五笔账](https://www.123170.xyz/article/year-end-profit-reconciliation) — 一年 320 万美元、净利只剩 41 万：把毛利、退税、物流、汇率、客户五笔账逐笔拆开，附一张合并损益表和年底三个可执行动作。核心不是多接单，是先把漏损堵住。
 - [运价综合涨 1%，美西线却跌 6%：12 月第一周怎么读](https://www.123170.xyz/article/shipping-rate-divergence-2026-12) — 12 月 4 日 SCFI 综合 3606.44（+1.03%），CCFI 1885.80（−1.1%），但美西 −6.1%、美东 −3.9%，地中海 +7.4%。同一周两个方向…
 - [客户说他有 CE 证书，让我直接印上去](https://www.123170.xyz/article/borrowed-ce-certificate-risk) — 客户拿来一份别家工厂的 CE 符合性声明，让直接印编号出货。拆开三处判断错误、抽查时的核对点、重测与压仓的成本，以及英国仍认可 CE 的现行规则。

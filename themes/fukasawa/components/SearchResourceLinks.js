@@ -35,7 +35,7 @@ const toolKeywordResources = [
   {
     title: '客户开发工具推荐',
     description: '按线索、验证、联系人、触达和 CRM 复盘搭建最小工具组合。',
-    href: '/foreign-trade-lead-tools.html',
+    href: '/tools.html',
     icon: 'fa-list-check'
   },
   {
@@ -81,12 +81,6 @@ const toolKeywordResources = [
     icon: 'fa-cloud'
   },
   {
-    title: '顶易云工作流',
-    description: '从线索入池、采购验证、联系人补全到跟进复盘。',
-    href: '/dingyiyun-foreign-trade-workflow.html',
-    icon: 'fa-route'
-  },
-  {
     title: '顶易品牌观察',
     description: '把顶易相关产品服务、顶易云、图灵搜和海关数据放到同一条获客链路里看。',
     href: '/dingyi.html',
@@ -100,12 +94,6 @@ const customsKeywordResources = [
     description: '从产品关键词、HS 编码和供应商名称出发，筛选真实进口商。',
     href: '/customs-data-importers.html',
     icon: 'fa-building-user'
-  },
-  {
-    title: '海关数据怎么找国外采购商',
-    description: '从查询词、进口商聚合、采购频率到开发动作的完整路径。',
-    href: '/customs-data-find-buyers.html',
-    icon: 'fa-user-magnifying-glass'
   },
   {
     title: '海关数据专题',

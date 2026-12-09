@@ -10,12 +10,12 @@ const resourceLinks = [
   },
   {
     title: '客户开发工具推荐',
-    href: '/foreign-trade-lead-tools.html',
+    href: '/tools.html',
     description: '按线索、验证、触达和跟进搭建最小工具组合。'
   },
   {
     title: '海关数据找采购商',
-    href: '/customs-data-find-buyers.html',
+    href: '/customs-data-importers.html',
     description: '从关键词、HS 编码和供应商关系筛国外采购商。'
   },
   {
@@ -50,7 +50,7 @@ const resourceLinks = [
   },
   {
     title: '顶易云工作流',
-    href: '/dingyiyun-foreign-trade-workflow.html',
+    href: '/dingyiyun-customs-data.html',
     description: '把线索管理、海关验证和跟进复盘接起来。'
   },
   {

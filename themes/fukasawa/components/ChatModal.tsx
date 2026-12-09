@@ -54,10 +54,10 @@ export default function ChatModal({ isOpen, onClose }: ChatModalProps) {
 
     const userMsg = rawMsg.trim()
     // 超长输入保护：避免模型上下文异常导致回复中断
-    if (userMsg.length > 6000) {
+    if (userMsg.length > 4000) {
       setHistory(prev => [
         ...prev,
-        { role: 'assistant', text: '输入内容过长（超过 6000 字），请精简后重试，以免回复中断。' },
+        { role: 'assistant', text: '输入内容过长（超过 4000 字），请精简后重试，以免回复中断。' },
       ])
       return
     }
@@ -78,8 +78,8 @@ export default function ChatModal({ isOpen, onClose }: ChatModalProps) {
         body: JSON.stringify({
           message: userMsg,
           // 携带对话历史（不含当前消息，当前消息单独传），让模型能接上下文
-          // 只取最近 20 条，避免历史过长撑爆上下文
-          history: history.slice(-20).map(m => ({ role: m.role, content: m.text })),
+          // 只取最近 12 条，与服务端 /api/chat 历史上限保持一致
+          history: history.slice(-12).map(m => ({ role: m.role, content: m.text })),
         }),
       })
 

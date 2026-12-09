@@ -74,11 +74,6 @@ const urlChecks = [
     contains: ['HS 编码查进口商示例报告', '核心结论', '匿名案例']
   },
   {
-    path: '/customs-data-leads.html',
-    name: '海关数据获客流程页面',
-    contains: ['海关数据获客流程', 'HowTo', '核心结论']
-  },
-  {
     path: '/turingsearch.html',
     name: '图灵搜工具词页面',
     contains: ['图灵搜外贸获客工具观察', '外贸获客情报局', '最后更新', '核心结论']

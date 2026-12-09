@@ -59,10 +59,15 @@
       font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       color: #1c1917;
       background: linear-gradient(180deg, #f7f5f1, #f5f5f4 48%, #ffffff);
-      padding: 48px 16px;
+      padding: 0;
     }
     a { color: inherit; text-decoration: none; }
     .wrap { max-width: 1080px; margin: 0 auto; }
+    main.wrap { padding: 12px 16px 32px; }
+    .nav { padding: 10px 16px !important; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: #1c1917; }
+    .brand-icon { display: inline-flex; align-items: center; justify-content: center; color: #fff; }
+    .site-footer { max-width: 1080px; margin: 32px auto 0; padding: 20px 16px 72px; border-top: 1px solid rgba(28, 25, 23, .1); color: #78716c; font-size: 13px; line-height: 1.7; }
     .card {
       overflow: hidden;
       border: 1px solid rgba(28, 25, 23, .12);
@@ -136,7 +141,7 @@
     .related span { margin-top: 8px; color: #78716c; font-size: 12px; }
     @media (max-width: 760px) { .related { grid-template-columns: 1fr; } }
     @media (max-width: 760px) {
-      body { padding: 24px 12px; }
+      main.wrap { padding: 8px 12px 24px; }
       .grid { grid-template-columns: 1fr; }
       .main, .aside { padding: 24px; }
       .aside { border-left: 0; border-top: 1px solid rgba(28, 25, 23, .1); }
@@ -175,6 +180,19 @@
   </script>
 </head>
 <body>
+  <header>
+    <nav class="wrap nav">
+      <a class="brand" href="/"><span class="brand-icon">情</span><span>外贸获客情报局</span></a>
+      <div class="nav-links">
+        <a href="/tools.html">工具导航</a>
+        <a href="/customs-data.html">海关数据专题</a>
+        <a href="/customs-data-skill.html">海关数据 Skill</a>
+        <a href="/turingsearch.html">图灵搜</a>
+        <a href="/dingyiyun.html">顶易云</a>
+        <a href="/oragent.html">OraAgent</a>
+      </div>
+    </nav>
+  </header>
   <main class="wrap">
 <nav class="crumbs" aria-label="面包屑"><a href="/">外贸获客情报局</a><span class="sep">/</span><a href="/customs-data.html">海关数据</a><span class="sep">/</span><span aria-current="page">OraSkl 使用边界</span></nav>
 
@@ -233,6 +251,10 @@
     </div>
   </section>
   </main>
+
+  <footer class="site-footer">
+    外贸获客情报局 · 数据理解、工具入口和实战文章持续更新。
+  </footer>
 
     <script>
       (function () {

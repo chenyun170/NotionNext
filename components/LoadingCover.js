@@ -1,4 +1,4 @@
-'user client'
+'use client'
 import { useGlobal } from '@/lib/global'
 import { useEffect, useState } from 'react'
 /**
@@ -30,8 +30,8 @@ export default function LoadingCover() {
     <div
       id='loading-cover'
       onClick={handleClick}
-      className={`dark:text-white text-black bg-white dark:bg-black animate__animated animate__faster ${
-        onLoading ? 'animate__fadeIn' : 'animate__fadeOut'
+      className={`dark:text-white text-black bg-white dark:bg-black transition-opacity duration-200 ${
+        onLoading ? 'opacity-100' : 'opacity-0 pointer-events-none'
       } flex flex-col justify-center z-50 w-full h-screen fixed top-0 left-0`}>
       <div className='mx-auto'>
         <style global>

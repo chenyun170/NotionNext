@@ -63,16 +63,21 @@ const SiteFooter = () => {
                   {section.title}
                 </div>
                 <ul className='space-y-2'>
-                  {section.links.map(link => (
-                    <li key={link.href}>
-                      <a
-                        href={link.href}
-                        className='block text-[13px] leading-5 text-stone-600 no-underline transition-colors hover:text-[#1c5a4a] dark:text-stone-400 dark:hover:text-[#6bc4a6]'
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
+                  {section.links.map(link => {
+                    const isSpaRoute =
+                      !link.href.endsWith('.html') && !link.href.endsWith('.xml')
+                    const LinkComp = isSpaRoute ? Link : 'a'
+                    return (
+                      <li key={link.href}>
+                        <LinkComp
+                          href={link.href}
+                          className='block text-[13px] leading-5 text-stone-600 no-underline transition-colors hover:text-[#1c5a4a] dark:text-stone-400 dark:hover:text-[#6bc4a6]'
+                        >
+                          {link.label}
+                        </LinkComp>
+                      </li>
+                    )
+                  })}
                 </ul>
               </div>
             ))}

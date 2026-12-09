@@ -6,7 +6,7 @@ import dynamic from 'next/dynamic'
 import SmartLink from '@/components/SmartLink'
 import { useGlobal } from '@/lib/global'
 import { CUSTOMS_DATA_SKILL } from '@/lib/utils/customsDataSkill'
-import { getActiveToolPromotions } from '@/lib/promo/toolPromotions'
+import useActiveToolPromotions from '@/hooks/useActiveToolPromotions'
 import {
   trackCustomsDataSkillClick,
   trackSiteInteraction,
@@ -41,7 +41,7 @@ const NAV_LINKS = [
  */
 const DesktopTopNav = props => {
   const { isDarkMode, toggleDarkMode } = useGlobal()
-  const [promoData, setPromoData] = useState(() => getActiveToolPromotions())
+  const promoData = useActiveToolPromotions()
   const [bannerDismissed, setBannerDismissed] = useState(false)
   const [toolsOpen, setToolsOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -60,10 +60,6 @@ const DesktopTopNav = props => {
     } catch {
       // ignore storage errors
     }
-
-    const syncPromos = () => setPromoData(getActiveToolPromotions())
-    const timer = setInterval(syncPromos, 60000)
-    return () => clearInterval(timer)
   }, [])
 
   // 点击外部关闭工具箱或搜索弹层；支持 Cmd/Ctrl+K 快速打开搜索

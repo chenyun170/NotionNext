@@ -33,29 +33,39 @@ export class RateLimiter {
 
   private async acquireLock() {
     if (!this.lockFilePath || this.lockDisabled) return false
-    // 如果锁文件存在且创建时间过久（比如 >5分钟），认为是陈旧锁，直接删除
-    try {
-      if (fs.existsSync(this.lockFilePath)) {
-        const stats = fs.statSync(this.lockFilePath)
-        const age = Date.now() - stats.ctimeMs
-        if (age > 30 * 1000) { // 30秒
-          fs.unlinkSync(this.lockFilePath)
-          console.warn('[限流] 删除陈旧锁文件:', this.lockFilePath)
+
+    const startedWait = Date.now()
+    while (true) {
+      // 如果锁文件存在且创建时间过久（>30秒），认为是陈旧锁，直接清理避免多进程死等
+      try {
+        if (fs.existsSync(this.lockFilePath)) {
+          const stats = fs.statSync(this.lockFilePath)
+          const age = Date.now() - stats.ctimeMs
+          if (age > 30 * 1000) {
+            fs.unlinkSync(this.lockFilePath)
+            console.warn('[限流] 删除陈旧锁文件:', this.lockFilePath)
+          }
+        }
+      } catch (err) {
+        const fileError = err as NodeJS.ErrnoException
+        if (fileError.code !== 'ENOENT') {
+          this.disableFileLock('Failed to inspect lock file', err)
+          return false
         }
       }
-    } catch (err) {
-      this.disableFileLock('Failed to inspect lock file', err)
-      return false
-    }
 
-    while (true) {
       try {
         fs.writeFileSync(this.lockFilePath, process.pid.toString(), { flag: 'wx' })
         return true
       } catch (err: unknown) {
         const fileError = err as NodeJS.ErrnoException
-        if (fileError.code === 'EEXIST') await new Promise(res => setTimeout(res, 100))
-        else {
+        if (fileError.code === 'EEXIST') {
+          if (Date.now() - startedWait > 45 * 1000) {
+            this.disableFileLock('Timed out waiting for lock file', err)
+            return false
+          }
+          await new Promise(res => setTimeout(res, 100))
+        } else {
           this.disableFileLock('Failed to create lock file', err)
           return false
         }

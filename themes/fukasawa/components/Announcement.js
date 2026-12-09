@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import dynamic from 'next/dynamic'
 import { useGlobal } from '@/lib/global'
-import { getActiveToolPromotions } from '@/lib/promo/toolPromotions'
+import useActiveToolPromotions from '@/hooks/useActiveToolPromotions'
 import {
   trackCustomsDataSkillClick,
   trackSiteInteraction,
@@ -22,7 +22,7 @@ const ANNOUNCEMENT_DISMISS_MS = 24 * 60 * 60 * 1000
  */
 const Announcement = ({ post, className = '' }) => {
   const { locale } = useGlobal()
-  const [promoData, setPromoData] = useState(() => getActiveToolPromotions())
+  const promoData = useActiveToolPromotions()
   const [dismissed, setDismissed] = useState(false)
 
   useEffect(() => {
@@ -36,11 +36,6 @@ const Announcement = ({ post, className = '' }) => {
     } catch {
       // ignore storage error
     }
-
-    const syncPromos = () => setPromoData(getActiveToolPromotions())
-    syncPromos()
-    const timer = setInterval(syncPromos, 60000)
-    return () => clearInterval(timer)
   }, [])
 
   const handleDismiss = () => {

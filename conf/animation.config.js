@@ -29,8 +29,12 @@ module.exports = {
   RIBBON: process.env.NEXT_PUBLIC_RIBBON || false, // 开关
   // 星空雨特效 黑夜模式才会生效
   STARRY_SKY: process.env.NEXT_PUBLIC_STARRY_SKY || false, // 开关
-  // ANIMATE.css 动画
+  // AOS 滚动动画开关（按需启用，避免全站加载 aos.js / aos.css）
+  ENABLE_AOS: process.env.NEXT_PUBLIC_ENABLE_AOS === 'true',
+  // ANIMATE.css 动画（按需配置，默认不阻塞加载外部 CDN）
   ANIMATE_CSS_URL:
     process.env.NEXT_PUBLIC_ANIMATE_CSS_URL ||
-    'https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css' // 动画CDN
+    (process.env.NEXT_PUBLIC_ENABLE_ANIMATE_CSS === 'true'
+      ? 'https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css'
+      : '')
 }

@@ -33,13 +33,14 @@ const MyApp = ({ Component, pageProps }) => {
   useAdjustStyle()
 
   const route = useRouter()
+  const notionTheme = pageProps?.NOTION_CONFIG?.THEME
   const theme = useMemo(() => {
     return (
       getQueryParam(route.asPath, 'theme') ||
-      pageProps?.NOTION_CONFIG?.THEME ||
+      notionTheme ||
       BLOG.THEME
     )
-  }, [route])
+  }, [route.asPath, notionTheme])
 
   // 整体布局
   const GLayout = useCallback(

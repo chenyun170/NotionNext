@@ -116,6 +116,7 @@ const fetchToken = async (code: string): Promise<NotionTokenResponse> => {
         redirect_uri: redirectUri
       },
       {
+        timeout: 15000,
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/json',

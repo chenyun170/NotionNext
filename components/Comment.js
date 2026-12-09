@@ -4,7 +4,8 @@ import { isBrowser, isSearchEngineBot } from '@/lib/utils'
 import dynamic from 'next/dynamic'
 import { useRouter } from 'next/router'
 import { useEffect, useRef, useState } from 'react'
-import Artalk from './Artalk'
+
+const Artalk = dynamic(() => import('./Artalk'), { ssr: false })
 
 /**
  * 评论组件
@@ -26,9 +27,24 @@ const Comment = ({ frontMatter, className }) => {
   const COMMENT_UTTERRANCES_REPO = siteConfig('COMMENT_UTTERRANCES_REPO')
   const COMMENT_GITALK_CLIENT_ID = siteConfig('COMMENT_GITALK_CLIENT_ID')
   const COMMENT_WEBMENTION_ENABLE = siteConfig('COMMENT_WEBMENTION_ENABLE')
+  const hasCommentProvider = Boolean(
+    COMMENT_ARTALK_SERVER ||
+      COMMENT_TWIKOO_ENV_ID ||
+      COMMENT_WALINE_SERVER_URL ||
+      COMMENT_VALINE_APP_ID ||
+      COMMENT_GISCUS_REPO ||
+      COMMENT_CUSDIS_APP_ID ||
+      COMMENT_UTTERRANCES_REPO ||
+      COMMENT_GITALK_CLIENT_ID ||
+      COMMENT_WEBMENTION_ENABLE
+  )
 
   useEffect(() => {
-    // Check if the component is visible in the viewport
+    if (!hasCommentProvider) return undefined
+
+    const target = commentRef.current
+    if (!target) return undefined
+
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -38,32 +54,36 @@ const Comment = ({ frontMatter, className }) => {
       })
     })
 
-    if (commentRef.current) {
-      observer.observe(commentRef.current)
-    }
+    observer.observe(target)
 
     return () => {
-      if (commentRef.current) {
-        observer.unobserve(commentRef.current)
-      }
+      observer.unobserve(target)
+      observer.disconnect()
     }
-  }, [frontMatter])
+  }, [frontMatter, hasCommentProvider])
 
   // 当连接中有特殊参数时跳转到评论区
-  if (
-    isBrowser &&
-    ('giscus' in router.query || router.query.target === 'comment')
-  ) {
-    setTimeout(() => {
+  useEffect(() => {
+    if (
+      !isBrowser ||
+      !hasCommentProvider ||
+      (!('giscus' in router.query) && router.query.target !== 'comment')
+    ) {
+      return undefined
+    }
+
+    const timer = setTimeout(() => {
       const url = router.asPath.replace('?target=comment', '')
       history.replaceState({}, '', url)
       document
         ?.getElementById('comment')
         ?.scrollIntoView({ block: 'start', behavior: 'smooth' })
     }, 1000)
-  }
 
-  if (!frontMatter) {
+    return () => clearTimeout(timer)
+  }, [router.asPath, router.query, hasCommentProvider])
+
+  if (!frontMatter || !hasCommentProvider) {
     return null
   }
 

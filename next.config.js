@@ -156,7 +156,7 @@ const nextConfig = {
           ...singleLocaleRedirects,
           {
             source: '/client-development.html',
-            destination: '/foreign-trade-lead-tools.html',
+            destination: '/foreign-trade-tools.html',
             permanent: true
           },
           {
@@ -416,7 +416,7 @@ const nextConfig = {
           },
           {
             source: '/customs-data-find-buyers',
-            destination: '/customs-data-find-buyers.html',
+            destination: '/customs-data-importers.html',
             permanent: true
           },
           {
@@ -446,7 +446,7 @@ const nextConfig = {
           },
           {
             source: '/dingyiyun-foreign-trade-workflow',
-            destination: '/dingyiyun-foreign-trade-workflow.html',
+            destination: '/dingyiyun.html',
             permanent: true
           },
           {
@@ -461,7 +461,7 @@ const nextConfig = {
           },
           {
             source: '/foreign-trade-lead-tools',
-            destination: '/foreign-trade-lead-tools.html',
+            destination: '/foreign-trade-tools.html',
             permanent: true
           },
           {
@@ -552,11 +552,12 @@ const nextConfig = {
             source: '/:path*{/}?',
             headers: [
               // 基础安全头，保持第三方插件兼容，仅启用低风险 CSP
-              { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-              { key: 'X-Content-Type-Options', value: 'nosniff' },
-              { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-              { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-              { key: 'Content-Security-Policy', value: SAFE_CONTENT_SECURITY_POLICY }
+              { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+              { key: 'X-Content-Type-Options', value: 'nosniff' },
+              { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+              { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+              { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+              { key: 'Content-Security-Policy', value: SAFE_CONTENT_SECURITY_POLICY }
             ]
           },
           {
@@ -567,7 +568,7 @@ const nextConfig = {
           }
         ]
       },
-  webpack: (config, { dev, isServer }) => {
+  webpack: (config, { dev, isServer, webpack }) => {
     // 动态主题：添加 resolve.alias 配置，将动态路径映射到实际路径
     config.resolve.alias['@'] = path.resolve(__dirname)
 
@@ -580,27 +581,61 @@ const nextConfig = {
       THEME
     )
 
-    // 性能优化配置：保留 Next.js 默认分包策略，并将 Notion 重型渲染库限定为异步分包
-    if (
-      !dev &&
-      !isServer &&
-      config.optimization?.splitChunks &&
-      typeof config.optimization.splitChunks === 'object'
-    ) {
-      config.optimization.splitChunks = {
-        ...config.optimization.splitChunks,
-        cacheGroups: {
-          ...config.optimization.splitChunks.cacheGroups,
-          notion: {
-            test: /[\\/]node_modules[\\/](react-notion-x|react-notion|notion-utils|notion-types|notion-client|katex|prismjs|js-yaml|react-lite-youtube-embed|medium-zoom|@waline)[\\/]/,
-            name: 'notion',
-            chunks: 'async',
-            priority: 30,
-            reuseExistingChunk: true
-          }
-        }
-      }
-    }
+    // 未开启运行时切换主题时，限制动态主题上下文只收录当前主题，避免把全部 21 套主题编入产物
+    const allowThemeSwitch =
+      process.env.NEXT_PUBLIC_THEME_SWITCH === 'true' || BLOG.THEME_SWITCH === true
+    if (!allowThemeSwitch) {
+      const escapedTheme = THEME.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      config.plugins.push(
+        new webpack.ContextReplacementPlugin(
+          /[/\\]themes$/,
+          new RegExp(`^\\./${escapedTheme}(/|$)`)
+        )
+      )
+    }
+
+    // 性能优化配置：保留 Next.js 默认分包策略，并将 Notion 核心库与公式/高亮/评论拆分为独立异步分包
+    if (
+      !dev &&
+      !isServer &&
+      config.optimization?.splitChunks &&
+      typeof config.optimization.splitChunks === 'object'
+    ) {
+      config.optimization.splitChunks = {
+        ...config.optimization.splitChunks,
+        cacheGroups: {
+          ...config.optimization.splitChunks.cacheGroups,
+          notion: {
+            test: /[\\/]node_modules[\\/](react-notion-x|react-notion|notion-utils|notion-types|notion-client|js-yaml|react-lite-youtube-embed|medium-zoom)[\\/]/,
+            name: 'notion',
+            chunks: 'async',
+            priority: 30,
+            reuseExistingChunk: true
+          },
+          katex: {
+            test: /[\\/]node_modules[\\/]katex[\\/]/,
+            name: 'katex',
+            chunks: 'async',
+            priority: 35,
+            reuseExistingChunk: true
+          },
+          prism: {
+            test: /[\\/]node_modules[\\/]prismjs[\\/]/,
+            name: 'prism',
+            chunks: 'async',
+            priority: 35,
+            reuseExistingChunk: true
+          },
+          waline: {
+            test: /[\\/]node_modules[\\/]@waline[\\/]/,
+            name: 'waline',
+            chunks: 'async',
+            priority: 35,
+            reuseExistingChunk: true
+          }
+        }
+      }
+    }
 
     // Enable source maps in development mode
     if (dev || process.env.NODE_ENV_API === 'development') {
@@ -617,15 +652,14 @@ const nextConfig = {
 
     return config
   },
-  experimental: {
-    scrollRestoration: true,
-    // 性能优化实验性功能
-    optimizePackageImports: ['@heroicons/react', 'lodash']
-  },
-  publicRuntimeConfig: {
-    // 这里的配置既可以服务端获取到，也可以在浏览器端获取到
-    THEMES: themes
-  }
+  experimental: {
+    scrollRestoration: true,
+    // 性能优化实验性功能
+    optimizePackageImports: ['@headlessui/react', 'react-share']
+  },
+  env: {
+    NEXT_PUBLIC_THEMES: JSON.stringify(themes)
+  }
 }
 
 module.exports = process.env.ANALYZE

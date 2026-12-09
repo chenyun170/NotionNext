@@ -1,6 +1,6 @@
 /** @jest-environment-options {"customExportConditions":["browser"]} */
 
-import { render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 jest.mock('@/lib/config', () => ({
   siteConfig: (key, defaultValue = null) => {
     const values = {
@@ -127,7 +127,7 @@ describe('LazyImage Component', () => {
     const image = screen.getByAltText('Test image')
     
     // Simulate image error
-    image.dispatchEvent(new Event('error'))
+    fireEvent.error(image)
     
     // Component should still be in the document
     expect(image).toBeInTheDocument()

@@ -11,7 +11,7 @@ import 'prismjs/plugins/line-numbers/prism-line-numbers.css'
 
 // mermaid图
 import { loadExternalResource } from '@/lib/utils'
-import { useRouter } from 'next/navigation'
+import { useRouter } from 'next/router'
 import { useGlobal } from '@/lib/global'
 import { siteConfig } from '@/lib/config'
 
@@ -50,17 +50,41 @@ const PrismMac = () => {
       prismThemeLightPath,
       prismThemePrefixPath
     )
+    let isCancelled = false
+    let cleanupLineObserver = null
+    const cleanupMermaidObserver = renderMermaid(mermaidCDN)
+
     // 折叠代码
-    loadExternalResource(prismjsAutoLoader, 'js').then(url => {
+    loadExternalResource(prismjsAutoLoader, 'js').then(() => {
+      if (isCancelled) return
       if (window?.Prism?.plugins?.autoloader) {
         window.Prism.plugins.autoloader.languages_path = prismjsPath
       }
 
-      renderPrismMac(codeLineNumbers)
-      renderMermaid(mermaidCDN)
+      cleanupLineObserver = renderPrismMac(codeLineNumbers)
       renderCollapseCode(codeCollapse, codeCollapseExpandDefault)
     })
-  }, [router, isDarkMode])
+
+    return () => {
+      isCancelled = true
+      cleanupMermaidObserver?.()
+      cleanupLineObserver?.()
+    }
+  }, [
+    router.asPath,
+    isDarkMode,
+    codeMacBar,
+    prismThemeSwitch,
+    prismThemeDarkPath,
+    prismThemeLightPath,
+    prismThemePrefixPath,
+    prismjsAutoLoader,
+    prismjsPath,
+    codeLineNumbers,
+    mermaidCDN,
+    codeCollapse,
+    codeCollapseExpandDefault
+  ])
 
   return <></>
 }
@@ -192,12 +216,14 @@ const renderMermaid = mermaidCDN => {
       }
     }
   })
-  if (document.querySelector('#notion-article')) {
-    observer.observe(document.querySelector('#notion-article'), {
+  const articleEl = document.querySelector('#notion-article')
+  if (articleEl) {
+    observer.observe(articleEl, {
       attributes: true,
       subtree: true
     })
   }
+  return () => observer.disconnect()
 }
 
 function renderPrismMac(codeLineNumbers) {
@@ -239,8 +265,9 @@ function renderPrismMac(codeLineNumbers) {
 
   // 折叠代码行号bug
   if (codeLineNumbers) {
-    fixCodeLineStyle()
+    return fixCodeLineStyle()
   }
+  return undefined
 }
 
 /**
@@ -248,6 +275,7 @@ function renderPrismMac(codeLineNumbers) {
  * 在此手动resize计算
  */
 const fixCodeLineStyle = () => {
+  const articleEl = document.querySelector('#notion-article')
   const observer = new MutationObserver(mutationsList => {
     for (const m of mutationsList) {
       if (m.target.nodeName === 'DETAILS') {
@@ -258,16 +286,22 @@ const fixCodeLineStyle = () => {
       }
     }
   })
-  observer.observe(document.querySelector('#notion-article'), {
-    attributes: true,
-    subtree: true
-  })
-  setTimeout(() => {
+  if (articleEl) {
+    observer.observe(articleEl, {
+      attributes: true,
+      subtree: true
+    })
+  }
+  const timer = setTimeout(() => {
     const preCodes = document.querySelectorAll('pre.notion-code')
     for (const preCode of preCodes) {
       Prism.plugins.lineNumbers.resize(preCode)
     }
   }, 10)
+  return () => {
+    clearTimeout(timer)
+    observer.disconnect()
+  }
 }
 
 export default PrismMac

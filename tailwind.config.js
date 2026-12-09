@@ -1,12 +1,17 @@
 const BLOG = require('./blog.config')
 const { fontFamilies } = require('./lib/utils/font')
 
+const enableThemeSwitch =
+  process.env.NEXT_PUBLIC_THEME_SWITCH === 'true' || BLOG.THEME_SWITCH === true
+const activeTheme = BLOG.THEME || 'fukasawa'
+
 module.exports = {
   content: [
     './pages/**/*.{js,jsx,ts,tsx}',
     './components/**/*.{js,jsx,ts,tsx}',
-    './layouts/**/*.{js,jsx,ts,tsx}',
-    './themes/**/*.{js,jsx,ts,tsx}'
+    enableThemeSwitch
+      ? './themes/**/*.{js,jsx,ts,tsx}'
+      : `./themes/${activeTheme}/**/*.{js,jsx,ts,tsx}`
   ],
   darkMode: BLOG.APPEARANCE === 'class' ? 'media' : 'class', // or 'media' or 'class'
   theme: {

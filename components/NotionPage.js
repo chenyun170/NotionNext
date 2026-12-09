@@ -26,6 +26,13 @@ const NotionPage = ({ post, className }) => {
   // 的文章整体上提一级：sub_header → h2，sub_sub_header → h3。
   // 只改渲染用的副本，不改 Notion 原始数据。
   const blockMap = useMemo(() => normalizeHeadingLevels(post?.blockMap), [post?.blockMap])
+  const hasCodeBlocks = useMemo(
+    () =>
+      Object.values(blockMap?.block || {}).some(
+        block => block?.value?.type === 'code'
+      ),
+    [blockMap]
+  )
   const zoomRef = useRef(null)
   const IMAGE_ZOOM_IN_WIDTH = siteConfig('IMAGE_ZOOM_IN_WIDTH', 1200)
   // 页面首次打开时执行的勾子
@@ -112,14 +119,15 @@ const NotionPage = ({ post, className }) => {
   useEffect(() => {
     // Spoiler文本功能
     if (SPOILER_TEXT_TAG) {
-      import('lodash/escapeRegExp').then(escapeRegExp => {
-        Promise.all([
-          loadExternalResource('/js/spoilerText.js', 'js'),
-          loadExternalResource('/css/spoiler-text.css', 'css')
-        ]).then(() => {
-          window.textToSpoiler &&
-            window.textToSpoiler(escapeRegExp.default(SPOILER_TEXT_TAG))
-        })
+      const escapedSpoilerTag = String(SPOILER_TEXT_TAG).replace(
+        /[.*+?^${}()|[\]\\]/g,
+        '\\$&'
+      )
+      Promise.all([
+        loadExternalResource('/js/spoilerText.js', 'js'),
+        loadExternalResource('/css/spoiler-text.css', 'css')
+      ]).then(() => {
+        window.textToSpoiler && window.textToSpoiler(escapedSpoilerTag)
       })
     }
 
@@ -166,7 +174,7 @@ const NotionPage = ({ post, className }) => {
       />
 
       <AdEmbed />
-      <PrismMac />
+      {hasCodeBlocks && <PrismMac />}
     </div>
   )
 }

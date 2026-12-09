@@ -1,7 +1,7 @@
 import { siteConfig } from '@/lib/config'
 import { toProxiedImageUrl, withNotionWidth } from '@/lib/utils/imageProxy'
 import Head from 'next/head'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 /**
  * 图片懒加载
@@ -35,31 +35,27 @@ export default function LazyImage({
   )
   // 真实请求地址（已带 width 档位），preload 与 img 必须一致，否则会下载两次
   const [resolvedSrc, setResolvedSrc] = useState(initialPrioritySrc)
+  const [isLoaded, setIsLoaded] = useState(Boolean(initialPrioritySrc))
 
   /**
    * 占位图加载成功
    */
   const handleThumbnailLoaded = () => {
     if (priority && currentSrc === initialPrioritySrc) {
-      if (imageRef.current) {
-        imageRef.current.classList.remove('lazy-image-placeholder')
-      }
+      setIsLoaded(true)
     }
   }
   // 原图加载完成
-  const handleImageLoaded = img => {
+  const handleImageLoaded = useCallback(() => {
     if (typeof onLoad === 'function') {
       onLoad() // 触发传递的onLoad回调函数
     }
-    // 移除占位符类名
-    if (imageRef.current) {
-      imageRef.current.classList.remove('lazy-image-placeholder')
-    }
-  }
+    setIsLoaded(true)
+  }, [onLoad])
   /**
    * 图片加载失败回调
    */
-  const handleImageError = () => {
+  const handleImageError = useCallback(() => {
     if (imageRef.current) {
       // 尝试加载 placeholderSrc，如果失败则加载 defaultPlaceholderSrc
       if (imageRef.current.src !== placeholderSrc && placeholderSrc) {
@@ -67,14 +63,23 @@ export default function LazyImage({
       } else {
         imageRef.current.src = defaultPlaceholderSrc
       }
-      // 移除占位符类名
-      if (imageRef.current) {
-        imageRef.current.classList.remove('lazy-image-placeholder')
-      }
+      setIsLoaded(true)
     }
-  }
+  }, [placeholderSrc, defaultPlaceholderSrc])
 
   useEffect(() => {
+    // priority 首屏图保持与 SSR / preload 完全一致的初始 URL，避免客户端测量宽度后按不同档位重复下载
+    if (priority && initialPrioritySrc) {
+      const img = new Image()
+      img.src = initialPrioritySrc
+      img.onload = () => {
+        setCurrentSrc(initialPrioritySrc)
+        handleImageLoaded()
+      }
+      img.onerror = handleImageError
+      return undefined
+    }
+
     // 按实际渲染宽度向 Notion 要图：卡片 400px 就只要 768 档，别拉原图
     const elementWidth = imageRef.current?.getBoundingClientRect?.().width || 0
     const adjustedImageSrc =
@@ -83,16 +88,16 @@ export default function LazyImage({
       ) || defaultPlaceholderSrc
     setResolvedSrc(adjustedImageSrc)
 
-    // 如果是优先级图片，直接加载
+    // 如果是优先级图片（无 initialPrioritySrc 兜底），直接加载
     if (priority) {
       const img = new Image()
       img.src = adjustedImageSrc
       img.onload = () => {
         setCurrentSrc(adjustedImageSrc)
-        handleImageLoaded(adjustedImageSrc)
+        handleImageLoaded()
       }
       img.onerror = handleImageError
-      return
+      return undefined
     }
 
     // 检查浏览器是否支持IntersectionObserver
@@ -102,10 +107,10 @@ export default function LazyImage({
       img.src = adjustedImageSrc
       img.onload = () => {
         setCurrentSrc(adjustedImageSrc)
-        handleImageLoaded(adjustedImageSrc)
+        handleImageLoaded()
       }
       img.onerror = handleImageError
-      return
+      return undefined
     }
 
     const observer = new IntersectionObserver(
@@ -121,7 +126,7 @@ export default function LazyImage({
             img.src = adjustedImageSrc
             img.onload = () => {
               setCurrentSrc(adjustedImageSrc)
-              handleImageLoaded(adjustedImageSrc)
+              handleImageLoaded()
             }
             img.onerror = handleImageError
 
@@ -145,7 +150,15 @@ export default function LazyImage({
         observer.unobserve(target)
       }
     }
-  }, [src, maxWidth, priority, defaultPlaceholderSrc])
+  }, [
+    src,
+    maxWidth,
+    priority,
+    defaultPlaceholderSrc,
+    initialPrioritySrc,
+    handleImageLoaded,
+    handleImageError
+  ])
 
   // 动态添加width、height和className属性，仅在它们为有效值时添加
   const imgProps = {
@@ -155,9 +168,9 @@ export default function LazyImage({
     alt: alt || 'Lazy loaded image',
     onLoad: handleThumbnailLoaded,
     onError: handleImageError,
-    className: `${className || ''} lazy-image-placeholder`,
+    className: `${className || ''}${isLoaded ? '' : ' lazy-image-placeholder'}`.trim(),
     style: {
-      backgroundColor: 'rgba(244, 244, 245, 0.85)',
+      backgroundColor: isLoaded ? undefined : 'rgba(244, 244, 245, 0.85)',
       ...style
     },
     onClick,
@@ -182,7 +195,7 @@ export default function LazyImage({
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img {...imgProps} />
+      <img {...imgProps} alt={imgProps.alt} />
       {/* 预加载 */}
       {priority && (
         <Head>

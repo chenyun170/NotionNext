@@ -1,18 +1,19 @@
 import BLOG from '@/blog.config'
+import dynamic from 'next/dynamic'
 import useNotification from '@/components/Notification'
-import OpenWrite from '@/components/OpenWrite'
 import { siteConfig } from '@/lib/config'
 import { fetchGlobalAllData, resolvePostProps } from '@/lib/db/SiteDataApi'
 import { useGlobal } from '@/lib/global'
 import { getPageTableOfContents } from '@/lib/db/notion/getPageTableOfContents'
 import { getPasswordQuery } from '@/lib/utils/password'
-import { checkSlugHasMorThanTwoSlash, checkSlugHasNoSlash, processPostData } from '@/lib/utils/post'
+import { checkSlugHasNoSlash } from '@/lib/utils/post'
 import { getStaticFallbackMode, limitStaticPaths } from '@/lib/utils/staticPaths'
 import { DynamicLayout } from '@/themes/theme'
 import md5 from 'js-md5'
 import { useRouter } from 'next/router'
-import { idToUuid } from 'notion-utils'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+
+const OpenWrite = dynamic(() => import('@/components/OpenWrite'), { ssr: false })
 
 /**
  * 根据notion的slug访问页面
@@ -34,20 +35,23 @@ const Slug = props => {
    * 验证文章密码
    * @param {*} passInput
    */
-  const validPassword = passInput => {
-    if (!post) {
+  const validPassword = useCallback(
+    passInput => {
+      if (!post) {
+        return false
+      }
+      const encrypt = md5(post?.slug + passInput)
+      if (passInput && encrypt === post?.password) {
+        setLock(false)
+        // 输入密码存入localStorage，下次自动提交
+        localStorage.setItem('password_' + router.asPath, passInput)
+        showNotification(locale?.COMMON?.ARTICLE_UNLOCK_TIPS) // 设置解锁成功提示显示
+        return true
+      }
       return false
-    }
-    const encrypt = md5(post?.slug + passInput)
-    if (passInput && encrypt === post?.password) {
-      setLock(false)
-      // 输入密码存入localStorage，下次自动提交
-      localStorage.setItem('password_' + router.asPath, passInput)
-      showNotification(locale.COMMON.ARTICLE_UNLOCK_TIPS) // 设置解锁成功提示显示
-      return true
-    }
-    return false
-  }
+    },
+    [post, router.asPath, showNotification, locale?.COMMON?.ARTICLE_UNLOCK_TIPS]
+  )
 
   // 文章加载
   useEffect(() => {
@@ -67,22 +71,22 @@ const Slug = props => {
         }
       }
     }
-  }, [post])
+  }, [post, router.asPath, validPassword])
 
-  // 文章加载
+  // 文章解锁后若缺少服务端预计算目录，则补算目录
   useEffect(() => {
     if (lock) {
       return
     }
-    // 文章解锁后生成目录与内容
-    if (post?.blockMap?.block) {
+    if (post?.blockMap?.block && !Array.isArray(post.toc)) {
       post.content = Object.keys(post.blockMap.block).filter(
         key => post.blockMap.block[key]?.value?.parent_id === post.id
       )
       post.toc = getPageTableOfContents(post, post.blockMap)
     }
-  }, [router, lock])
+  }, [post, lock])
 
+  const openWriteBlogId = siteConfig('OPEN_WRITE_BLOG_ID', null, props?.NOTION_CONFIG)
   props = { ...props, lock, validPassword }
   const theme =
     props?.NOTION_CONFIG?.THEME ||
@@ -94,8 +98,8 @@ const Slug = props => {
       <DynamicLayout theme={theme} layoutName='LayoutSlug' {...props} />
       {/* 解锁密码提示框 */}
       {post?.password && post?.password !== '' && !lock && <Notification />}
-      {/* 导流工具 */}
-      <OpenWrite />
+      {/* 导流工具：仅在配置了 OPEN_WRITE_BLOG_ID 时按需加载 */}
+      {openWriteBlogId && <OpenWrite />}
     </>
   )
 }

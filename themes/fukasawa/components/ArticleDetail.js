@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import LazyImage from '@/components/LazyImage'
 import NotionIcon from '@/components/NotionIcon'
@@ -6,7 +5,7 @@ import WWAds from '@/components/WWAds'
 import BLOG from '@/blog.config'
 import { useGlobal } from '@/lib/global'
 import { formatDateFmt } from '@/lib/utils/formatDate'
-import { getActiveToolPromotions } from '@/lib/promo/toolPromotions'
+import useActiveToolPromotions from '@/hooks/useActiveToolPromotions'
 import {
   trackCustomsDataSkillClick,
   trackToolOutboundClick
@@ -59,14 +58,7 @@ export default function ArticleDetail(props) {
   const showTitleIcon = parseConfigBoolean(
     getConfigValue(global, props?.NOTION_CONFIG, 'POST_TITLE_ICON', true)
   )
-  const [promoData, setPromoData] = useState(() => getActiveToolPromotions())
-
-  useEffect(() => {
-    const syncPromos = () => setPromoData(getActiveToolPromotions())
-    syncPromos()
-    const timer = setInterval(syncPromos, 60000)
-    return () => clearInterval(timer)
-  }, [])
+  const promoData = useActiveToolPromotions()
 
   if (!post) {
     return <></>

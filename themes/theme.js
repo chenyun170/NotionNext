@@ -1,13 +1,24 @@
 import BLOG, { LAYOUT_MAPPINGS } from '@/blog.config'
 import * as ThemeComponents from '@theme-components'
-import getConfig from 'next/config'
 import dynamic from 'next/dynamic'
 import { useRouter } from 'next/router'
 import { useEffect } from 'react'
 import { getQueryParam, getQueryVariable, isBrowser } from '../lib/utils'
 
-// 在next.config.js中扫描所有主题
-export const { THEMES = [] } = getConfig()?.publicRuntimeConfig || {}
+// 在next.config.js中扫描所有主题（避免使用已废弃的 next/config publicRuntimeConfig）
+export const THEMES = (() => {
+  try {
+    const parsed = process.env.NEXT_PUBLIC_THEMES
+      ? JSON.parse(process.env.NEXT_PUBLIC_THEMES)
+      : null
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : [BLOG.THEME]
+  } catch {
+    return [BLOG.THEME]
+  }
+})()
+
+const ENABLE_THEME_SWITCH =
+  process.env.NEXT_PUBLIC_THEME_SWITCH === 'true' || BLOG.THEME_SWITCH === true
 
 /**
  * 获取主题配置
@@ -16,7 +27,7 @@ export const { THEMES = [] } = getConfig()?.publicRuntimeConfig || {}
  */
 export const getThemeConfig = async themeQuery => {
   // 如果 themeQuery 存在且不等于默认主题，处理多主题情况
-  if (typeof themeQuery === 'string' && themeQuery.trim()) {
+  if (ENABLE_THEME_SWITCH && typeof themeQuery === 'string' && themeQuery.trim()) {
     // 取 themeQuery 中第一个主题（以逗号为分隔符）
     const themeName = themeQuery.split(',')[0].trim()
 
@@ -63,7 +74,7 @@ export const getThemeConfig = async themeQuery => {
  */
 export const getBaseLayoutByTheme = theme => {
   const LayoutBase = ThemeComponents['LayoutBase']
-  const isDefaultTheme = !theme || theme === BLOG.THEME
+  const isDefaultTheme = !ENABLE_THEME_SWITCH || !theme || theme === BLOG.THEME
   if (!isDefaultTheme) {
     return dynamic(
       () => import(`@/themes/${theme}`).then(m => m['LayoutBase']),
@@ -97,7 +108,8 @@ export const useLayoutByTheme = ({ layoutName, theme }) => {
 
   const router = useRouter()
   const themeQuery = getQueryParam(router?.asPath, 'theme') || theme
-  const isDefaultTheme = !themeQuery || themeQuery === BLOG.THEME
+  const isDefaultTheme =
+    !ENABLE_THEME_SWITCH || !themeQuery || themeQuery === BLOG.THEME
 
   useEffect(() => {
     const timer = setTimeout(fixThemeDOM, isDefaultTheme ? 100 : 500)

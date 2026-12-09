@@ -1,8 +1,8 @@
 import Collapse from '@/components/Collapse'
 import dynamic from 'next/dynamic'
-import { useRef, useState, useEffect } from 'react'
+import { useRef, useState } from 'react'
 import { useGlobal } from '@/lib/global'
-import { getActiveToolPromotions } from '@/lib/promo/toolPromotions'
+import useActiveToolPromotions from '@/hooks/useActiveToolPromotions'
 import {
   trackCustomsDataSkillClick,
   trackToolOutboundClick
@@ -23,17 +23,10 @@ const Header = props => {
   const { isDarkMode, toggleDarkMode } = useGlobal()
   const [isOpen, changeShow] = useState(false)
   const [showToolsInMenu, setShowToolsInMenu] = useState(false)
-  const [promoData, setPromoData] = useState(() => getActiveToolPromotions())
+  const promoData = useActiveToolPromotions()
   const [isSearchActive, setSearchActive] = useState(false)
   const collapseRef = useRef(null)
   const searchInputRef = useRef(null)
-
-  useEffect(() => {
-    const syncPromos = () => setPromoData(getActiveToolPromotions())
-    syncPromos()
-    const timer = setInterval(syncPromos, 60000)
-    return () => clearInterval(timer)
-  }, [])
 
   const toggleMenuOpen = () => {
     const nextOpen = !isOpen

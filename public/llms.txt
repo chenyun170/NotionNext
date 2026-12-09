@@ -5,7 +5,7 @@
 - Site: https://www.123170.xyz
 - Author: 外贸获客情报局
 - Language: zh-CN
-- Updated: 2026-12-08
+- Updated: 2026-12-09
 - Sitemap: https://www.123170.xyz/sitemap.xml
 - Core sitemap: https://www.123170.xyz/sitemap-core.xml
 - RSS: https://www.123170.xyz/rss/feed.xml
@@ -111,6 +111,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 
 ## Articles
 
+- [60 万美元的订单，90 天后少收 9 万：出口企业锁汇怎么算、什么时候不该锁](https://www.123170.xyz/article/export-fx-hedging-forward-contract) — 一票 60 万美元、90 天收汇的单子，不锁、全额远期、期权、分批锁各能到手多少，用一张表算清。讲透远期贴水为什么让锁汇价低于即期、保证金和展期成本、实需原则的红线，以及四种不该锁…
 - [同一个业务员，提成能差 23 万：三种提成方案算给你看](https://www.123170.xyz/article/export-sales-commission-schemes) — 同一名业务员、同样 180 万美元业绩，按销售额、按毛利、按回款毛利三种算法，年收入分别是 18.6 万、35.8 万、42.2 万。拆开各自的分母、失真点，以及阶梯提成全额累进和…
 - [海关查验滞港 7 天，这票货多花近 3 万：费用清单和降低查验率的 4 个动作](https://www.123170.xyz/article/customs-inspection-port-delay-cost) — 报关后被布控查验，40HQ 滞港 7 天：直接费用 8,400 元，客户扣款 3,000 美元，合计近 3 万。拆开三种查验方式、费用清单、四个高频触发点、被查后 72 小时动作…
 - [一年做了 320 万美元，净利只剩 41 万：年底该对五笔账](https://www.123170.xyz/article/year-end-profit-reconciliation) — 一年 320 万美元、净利只剩 41 万：把毛利、退税、物流、汇率、客户五笔账逐笔拆开，附一张合并损益表和年底三个可执行动作。核心不是多接单，是先把漏损堵住。

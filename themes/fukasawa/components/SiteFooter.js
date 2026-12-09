@@ -38,7 +38,7 @@ const SiteFooter = () => {
 
   return (
     <footer className='mt-16 w-full border-t border-stone-200/80 bg-[#f2efe9]/60 dark:border-stone-800/80 dark:bg-[#161412]'>
-      <div className='mx-auto w-full max-w-6xl px-4 pb-24 pt-12 sm:px-6 lg:pb-14'>
+      <div className='mx-auto w-full max-w-6xl px-4 pb-24 pt-12 sm:px-6'>
         <div className='flex flex-col gap-10 md:flex-row md:items-start md:justify-between'>
           <div className='max-w-xs'>
             <Link

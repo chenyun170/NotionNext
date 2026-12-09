@@ -57,7 +57,68 @@
       '.static-theme-toggle{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(28,25,23,.14);border-radius:8px;background:rgba(255,255,255,.86);padding:7px 11px;color:#57534e;font-size:12.5px;font-weight:600;cursor:pointer;line-height:1.2;transition:all .18s ease;white-space:nowrap;flex-shrink:0;}',
       '@media(max-width:960px){header .brand{font-size:15px !important;}header .nav-links{gap:2px !important;}header .nav-links a,header .back,header .back-link{padding:6px 8px !important;font-size:12.5px !important;}.static-theme-toggle{padding:6px 8px;font-size:12px;}}',
       '.static-theme-toggle:hover{border-color:#1c5a4a;color:#1c5a4a;}',
-      '.static-theme-toggle--floating{position:fixed;right:18px;bottom:18px;z-index:60;border-radius:999px;padding:8px 13px;box-shadow:0 10px 28px rgba(0,0,0,.18);}',
+      '.static-theme-toggle--floating{position:fixed;right:18px;bottom:76px;z-index:60;border-radius:999px;padding:8px 13px;box-shadow:0 10px 28px rgba(0,0,0,.18);}',
+      'footer{padding-bottom:72px !important;}',
+      '.static-float-dock{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:center;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans SC",sans-serif;}',
+      '@media(min-width:540px){.static-float-dock{right:24px;bottom:24px;}}',
+      '@media print{.static-float-dock,.static-ai-overlay,.static-ai-dialog{display:none !important;}}',
+      '.static-top-btn{position:relative;display:none;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:9999px;border:1px solid rgba(214,211,209,.9);background:rgba(255,255,255,.95);color:#57534e;box-shadow:0 4px 12px rgba(28,25,23,.1);backdrop-filter:blur(8px);cursor:pointer;transition:border-color .18s ease,color .18s ease,transform .18s ease;}',
+      '.static-top-btn.is-visible{display:inline-flex;}',
+      '.static-top-btn:hover{border-color:#a8a29e;color:#1c1917;transform:translateY(-1px);}',
+      '.static-top-btn svg.static-top-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none;}',
+      '.static-top-btn svg.static-top-arrow{position:relative;z-index:1;width:14px;height:14px;}',
+      '.static-ai-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:9999px;border:1px solid rgba(232,201,168,.85);background:linear-gradient(135deg,#d29a63,#b97a52);color:#fff;font-size:12px;font-weight:700;line-height:1;box-shadow:0 10px 22px rgba(185,122,82,.32);cursor:pointer;transition:transform .18s ease,filter .18s ease;}',
+      '.static-ai-btn:hover{transform:scale(1.03);filter:brightness(.97);}',
+      '.static-ai-btn:active{transform:scale(.96);}',
+      '.static-ai-btn svg{width:15px;height:15px;flex-shrink:0;}',
+      '.static-ai-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.58);backdrop-filter:blur(4px);display:none;}',
+      '.static-ai-dialog{position:fixed;inset:12px;z-index:10000;display:none;flex-direction:column;overflow:hidden;border-radius:16px;border:1px solid rgba(214,211,209,.7);background:#fff;color:#1c1917;box-shadow:0 24px 64px rgba(0,0,0,.28);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans SC",sans-serif;}',
+      '@media(min-width:960px){.static-ai-dialog{inset:auto 0 40px 0;margin:0 auto;width:min(780px,calc(100vw - 24px));height:min(760px,calc(100vh - 80px));}}',
+      '.static-ai-overlay.is-open{display:block;}',
+      '.static-ai-dialog.is-open{display:flex;}',
+      '.static-ai-header{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid rgba(231,229,228,.9);background:rgba(250,249,246,.95);flex-shrink:0;}',
+      '.static-ai-title-wrap{display:flex;align-items:center;gap:10px;}',
+      '.static-ai-avatar{width:32px;height:32px;border-radius:10px;background:#e8f0ec;color:#1c5a4a;display:flex;align-items:center;justify-content:center;flex-shrink:0;}',
+      '.static-ai-title{margin:0;font-size:14px;font-weight:700;line-height:1.25;color:#1c1917;}',
+      '.static-ai-subtitle{margin:2px 0 0;font-size:11px;line-height:1.25;color:#78716c;}',
+      '.static-ai-actions{display:flex;align-items:center;gap:6px;}',
+      '.static-ai-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:#78716c;cursor:pointer;transition:background-color .15s ease,color .15s ease;}',
+      '.static-ai-icon-btn:hover{background:#f5f5f4;color:#1c1917;}',
+      '.static-ai-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;}',
+      '.static-ai-empty{margin:auto;text-align:center;max-width:340px;padding:24px 8px;}',
+      '.static-ai-empty-badge{width:46px;height:46px;margin:0 auto 12px;border-radius:14px;background:#e8f0ec;color:#1c5a4a;display:flex;align-items:center;justify-content:center;}',
+      '.static-ai-empty h3{margin:0 0 6px;font-size:14px;font-weight:700;color:#1c1917;}',
+      '.static-ai-empty p{margin:0 0 14px;font-size:12px;line-height:1.6;color:#78716c;}',
+      '.static-ai-hints{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}',
+      '.static-ai-hint{border:1px solid #e7e5e4;border-radius:9999px;background:#faf9f6;color:#44403c;padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s ease;}',
+      '.static-ai-hint:hover{border-color:#1c5a4a;background:#f4f8f6;color:#1c5a4a;}',
+      '.static-ai-row{display:flex;width:100%;}',
+      '.static-ai-row--user{justify-content:flex-end;}',
+      '.static-ai-row--assistant{justify-content:flex-start;}',
+      '.static-ai-bubble{max-width:88%;border-radius:16px;padding:10px 14px;font-size:13.5px;line-height:1.65;word-break:break-word;white-space:pre-wrap;}',
+      '.static-ai-bubble--user{background:#1c5a4a;color:#fff;border-bottom-right-radius:4px;}',
+      '.static-ai-bubble--assistant{background:#f7f5f1;color:#292524;border:1px solid #e7e5e4;border-bottom-left-radius:4px;}',
+      '.static-ai-footer{flex-shrink:0;padding:12px 16px;border-top:1px solid rgba(231,229,228,.9);background:rgba(255,255,255,.96);}',
+      '.static-ai-form{display:flex;align-items:flex-end;gap:8px;}',
+      '.static-ai-input{flex:1;min-height:48px;max-height:140px;resize:none;border:1px solid #e7e5e4;border-radius:12px;background:#faf9f6;padding:9px 12px;font-size:13.5px;line-height:1.5;color:#1c1917;outline:none;font-family:inherit;}',
+      '.static-ai-input:focus{border-color:#1c5a4a;}',
+      '.static-ai-send{width:40px;height:40px;border:0;border-radius:12px;background:#1c5a4a;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:opacity .15s ease,transform .15s ease;}',
+      '.static-ai-send:disabled{background:#e7e5e4;color:#a8a29e;cursor:not-allowed;}',
+      '.static-ai-note{margin:6px 0 0;text-align:center;font-size:10.5px;color:#a8a29e;}',
+      'html.dark .static-top-btn{background:rgba(28,26,23,.95) !important;border-color:rgba(68,64,60,.9) !important;color:#d6d3d1 !important;}',
+      'html.dark .static-top-btn:hover{border-color:#6bc4a6 !important;color:#fff !important;}',
+      'html.dark .static-ai-dialog{background:#1c1a17 !important;border-color:rgba(68,64,60,.85) !important;color:#f5f5f4 !important;}',
+      'html.dark .static-ai-header{background:rgba(28,26,23,.96) !important;border-color:rgba(68,64,60,.8) !important;}',
+      'html.dark .static-ai-avatar,html.dark .static-ai-empty-badge{background:rgba(28,90,74,.3) !important;color:#6bc4a6 !important;}',
+      'html.dark .static-ai-title,html.dark .static-ai-empty h3{color:#f5f5f4 !important;}',
+      'html.dark .static-ai-subtitle,html.dark .static-ai-empty p,html.dark .static-ai-note{color:#a8a29e !important;}',
+      'html.dark .static-ai-icon-btn:hover{background:#292524 !important;color:#f5f5f4 !important;}',
+      'html.dark .static-ai-hint{background:#292524 !important;border-color:#44403c !important;color:#d6d3d1 !important;}',
+      'html.dark .static-ai-hint:hover{border-color:#6bc4a6 !important;color:#6bc4a6 !important;}',
+      'html.dark .static-ai-bubble--assistant{background:#292524 !important;border-color:#44403c !important;color:#f5f5f4 !important;}',
+      'html.dark .static-ai-footer{background:rgba(28,26,23,.96) !important;border-color:rgba(68,64,60,.8) !important;}',
+      'html.dark .static-ai-input{background:#292524 !important;border-color:#44403c !important;color:#f5f5f4 !important;}',
+      'html.dark .static-ai-send:disabled{background:#292524 !important;color:#57534e !important;}',
       'html.dark{color-scheme:dark;}',
       'html.dark body{background:#131210 !important;color:#e7e5e4 !important;}',
       'html.dark .static-theme-toggle{background:#1c1a17 !important;border-color:rgba(255,255,255,.14) !important;color:#d6d3d1 !important;}',
@@ -139,15 +200,510 @@
     applyStaticDarkMode(initialDark)
   }
 
+  function createSvgIcon(viewBox, pathsMarkup, className) {
+    var wrapper = document.createElement('span')
+    wrapper.style.display = 'inline-flex'
+    wrapper.style.alignItems = 'center'
+    wrapper.style.justifyContent = 'center'
+    wrapper.innerHTML =
+      '<svg' +
+      (className ? ' class="' + className + '"' : '') +
+      ' viewBox="' +
+      viewBox +
+      '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      pathsMarkup +
+      '</svg>'
+    return wrapper.firstChild
+  }
+
+  function mountStaticFloatDock() {
+    if (!document.body || document.getElementById('static-float-dock')) return
+
+    var dock = document.createElement('div')
+    dock.id = 'static-float-dock'
+    dock.className = 'static-float-dock'
+
+    var topBtn = document.createElement('button')
+    topBtn.type = 'button'
+    topBtn.className = 'static-top-btn'
+    topBtn.setAttribute('aria-label', '返回顶部')
+
+    var radius = 16
+    var circumference = 2 * Math.PI * radius
+    var ringWrap = document.createElement('span')
+    ringWrap.innerHTML =
+      '<svg class="static-top-ring" viewBox="0 0 40 40" aria-hidden="true">' +
+      '<circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="2"></circle>' +
+      '<circle class="static-top-progress" cx="20" cy="20" r="16" fill="none" stroke="#1c5a4a" stroke-width="2" stroke-linecap="round" stroke-dasharray="' +
+      circumference +
+      '" stroke-dashoffset="' +
+      circumference +
+      '"></circle></svg>'
+    var ringSvg = ringWrap.firstChild
+    var progressCircle = ringSvg.querySelector('.static-top-progress')
+    topBtn.appendChild(ringSvg)
+    topBtn.appendChild(
+      createSvgIcon(
+        '0 0 24 24',
+        '<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>',
+        'static-top-arrow'
+      )
+    )
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    })
+
+    var aiBtn = document.createElement('button')
+    aiBtn.type = 'button'
+    aiBtn.className = 'static-ai-btn'
+    aiBtn.setAttribute('aria-label', '打开 AI 参谋')
+    aiBtn.appendChild(
+      createSvgIcon(
+        '0 0 24 24',
+        '<rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/>'
+      )
+    )
+    var aiLabel = document.createElement('span')
+    aiLabel.textContent = 'AI 参谋'
+    aiBtn.appendChild(aiLabel)
+
+    dock.appendChild(topBtn)
+    dock.appendChild(aiBtn)
+    document.body.appendChild(dock)
+
+    var updateDockState = function () {
+      var y = window.scrollY || document.documentElement.scrollTop || 0
+      topBtn.classList.toggle('is-visible', y > 220)
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight
+      if (maxScroll > 0 && progressCircle) {
+        var pct = Math.min(Math.max(y / maxScroll, 0), 1)
+        progressCircle.style.strokeDashoffset = String(circumference * (1 - pct))
+      }
+
+      var stickyCta = document.querySelector('.mobile-sticky-cta')
+      if (stickyCta && window.getComputedStyle(stickyCta).display !== 'none') {
+        var rect = stickyCta.getBoundingClientRect()
+        dock.style.bottom = Math.ceil(rect.height + 14) + 'px'
+      } else {
+        dock.style.bottom = ''
+      }
+    }
+
+    updateDockState()
+    window.addEventListener('scroll', updateDockState, { passive: true })
+    window.addEventListener('resize', updateDockState, { passive: true })
+
+    // ---------- AI 参谋弹窗（首次点击懒创建） ----------
+    var modalRefs = null
+    var chatHistory = []
+    var isLoading = false
+    var activeAbort = null
+
+    var renderMessages = function (streamingText) {
+      if (!modalRefs) return
+      var box = modalRefs.messagesEl
+      box.textContent = ''
+
+      if (chatHistory.length === 0 && !isLoading && !streamingText) {
+        var empty = document.createElement('div')
+        empty.className = 'static-ai-empty'
+
+        var badge = document.createElement('div')
+        badge.className = 'static-ai-empty-badge'
+        badge.appendChild(
+          createSvgIcon(
+            '0 0 24 24',
+            '<circle cx="12" cy="12" r="9"/><polygon points="14.5 9.5 9.5 14.5 11 11 14.5 9.5"/>'
+          )
+        )
+        badge.firstChild.style.width = '22px'
+        badge.firstChild.style.height = '22px'
+
+        var h3 = document.createElement('h3')
+        h3.textContent = '您好，我是 AI 外贸参谋'
+        var p = document.createElement('p')
+        p.textContent = '可直接提问或点击下方快捷场景，立即生成开发信与采购商筛选思路'
+
+        var hints = document.createElement('div')
+        hints.className = 'static-ai-hints'
+        ;[
+          '写一封开发信',
+          '查询 LED 进口商',
+          '找俄罗斯采购商',
+          '海关数据 HS 查询'
+        ].forEach(function (hintText) {
+          var hintBtn = document.createElement('button')
+          hintBtn.type = 'button'
+          hintBtn.className = 'static-ai-hint'
+          hintBtn.textContent = hintText
+          hintBtn.addEventListener('click', function () {
+            sendChatMessage(hintText)
+          })
+          hints.appendChild(hintBtn)
+        })
+
+        empty.appendChild(badge)
+        empty.appendChild(h3)
+        empty.appendChild(p)
+        empty.appendChild(hints)
+        box.appendChild(empty)
+        return
+      }
+
+      chatHistory.forEach(function (msg) {
+        var row = document.createElement('div')
+        row.className =
+          'static-ai-row ' +
+          (msg.role === 'user' ? 'static-ai-row--user' : 'static-ai-row--assistant')
+        var bubble = document.createElement('div')
+        bubble.className =
+          'static-ai-bubble ' +
+          (msg.role === 'user'
+            ? 'static-ai-bubble--user'
+            : 'static-ai-bubble--assistant')
+        bubble.textContent = msg.text
+        row.appendChild(bubble)
+        box.appendChild(row)
+      })
+
+      if (streamingText) {
+        var sRow = document.createElement('div')
+        sRow.className = 'static-ai-row static-ai-row--assistant'
+        var sBubble = document.createElement('div')
+        sBubble.className = 'static-ai-bubble static-ai-bubble--assistant'
+        sBubble.textContent = streamingText
+        sRow.appendChild(sBubble)
+        box.appendChild(sRow)
+      } else if (isLoading) {
+        var lRow = document.createElement('div')
+        lRow.className = 'static-ai-row static-ai-row--assistant'
+        var lBubble = document.createElement('div')
+        lBubble.className = 'static-ai-bubble static-ai-bubble--assistant'
+        lBubble.textContent = '正在整理外贸建议...'
+        lRow.appendChild(lBubble)
+        box.appendChild(lRow)
+      }
+
+      box.scrollTop = box.scrollHeight
+    }
+
+    var syncFooterState = function () {
+      if (!modalRefs) return
+      var hasInput = Boolean(modalRefs.inputEl.value.trim())
+      modalRefs.sendBtn.disabled = isLoading || !hasInput
+      modalRefs.clearBtn.style.display = chatHistory.length > 0 ? 'inline-flex' : 'none'
+    }
+
+    var closeAiModal = function () {
+      if (!modalRefs) return
+      modalRefs.overlay.classList.remove('is-open')
+      modalRefs.dialog.classList.remove('is-open')
+    }
+
+    var sendChatMessage = function (overrideText) {
+      if (!modalRefs || isLoading) return
+      var raw =
+        typeof overrideText === 'string' ? overrideText : modalRefs.inputEl.value
+      var userMsg = String(raw || '').trim()
+      if (!userMsg) return
+
+      if (userMsg.length > 4000) {
+        chatHistory.push({
+          role: 'assistant',
+          text: '输入内容过长（请控制在 4000 字以内），精简后重试。'
+        })
+        renderMessages('')
+        syncFooterState()
+        return
+      }
+
+      if (typeof overrideText !== 'string') {
+        modalRefs.inputEl.value = ''
+      }
+      var requestHistory = chatHistory.slice(-12).map(function (item) {
+        return { role: item.role, content: item.text }
+      })
+      chatHistory.push({ role: 'user', text: userMsg })
+      isLoading = true
+      renderMessages('')
+      syncFooterState()
+
+      activeAbort =
+        typeof AbortController !== 'undefined' ? new AbortController() : null
+      var fullReply = ''
+
+      fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: activeAbort ? activeAbort.signal : undefined,
+        body: JSON.stringify({
+          message: userMsg,
+          history: requestHistory
+        })
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            return response
+              .json()
+              .catch(function () {
+                return null
+              })
+              .then(function (errData) {
+                throw new Error(
+                  (errData && errData.error) || 'HTTP ' + response.status
+                )
+              })
+          }
+          if (!response.body || typeof response.body.getReader !== 'function') {
+            throw new Error('Response stream unavailable')
+          }
+
+          var reader = response.body.getReader()
+          var decoder = new TextDecoder()
+          var buffer = ''
+          var finished = false
+
+          var pump = function () {
+            if (finished) return Promise.resolve()
+            return reader.read().then(function (chunk) {
+              if (chunk.done) return
+              buffer += decoder.decode(chunk.value, { stream: true })
+              var events = buffer.split('\n\n')
+              buffer = events.pop() || ''
+
+              for (var i = 0; i < events.length; i++) {
+                var lines = events[i].split('\n')
+                for (var j = 0; j < lines.length; j++) {
+                  var line = lines[j]
+                  if (line.indexOf('data:') !== 0) continue
+                  var payloadText = line.slice(5).trim()
+                  if (payloadText === '[DONE]') {
+                    finished = true
+                    break
+                  }
+                  if (!payloadText) continue
+                  try {
+                    var parsed = JSON.parse(payloadText)
+                    if (parsed.error) throw new Error(parsed.error)
+                    if (parsed.content) {
+                      fullReply += parsed.content
+                      renderMessages(fullReply)
+                    }
+                  } catch (parseErr) {
+                    if (parseErr && parseErr.message && payloadText.indexOf('"error"') !== -1) {
+                      throw parseErr
+                    }
+                  }
+                }
+                if (finished) break
+              }
+              return pump()
+            })
+          }
+
+          return pump()
+        })
+        .then(function () {
+          if (fullReply) {
+            chatHistory.push({ role: 'assistant', text: fullReply })
+          }
+        })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') return
+          var fallbackText = fullReply
+            ? fullReply + '\n\n⚠️ 回复被中断，内容可能不完整，请重试。'
+            : (err && err.message) || '请求出错，请稍后再试。'
+          chatHistory.push({ role: 'assistant', text: fallbackText })
+        })
+        .finally(function () {
+          isLoading = false
+          activeAbort = null
+          renderMessages('')
+          syncFooterState()
+        })
+    }
+
+    var ensureAiModal = function () {
+      if (modalRefs) return modalRefs
+
+      var overlay = document.createElement('div')
+      overlay.id = 'static-ai-overlay'
+      overlay.className = 'static-ai-overlay'
+      overlay.setAttribute('aria-hidden', 'true')
+      overlay.addEventListener('click', closeAiModal)
+
+      var dialog = document.createElement('div')
+      dialog.id = 'static-ai-dialog'
+      dialog.className = 'static-ai-dialog'
+      dialog.setAttribute('role', 'dialog')
+      dialog.setAttribute('aria-modal', 'true')
+      dialog.setAttribute('aria-label', 'AI 参谋对话框')
+
+      var header = document.createElement('div')
+      header.className = 'static-ai-header'
+
+      var titleWrap = document.createElement('div')
+      titleWrap.className = 'static-ai-title-wrap'
+
+      var avatar = document.createElement('div')
+      avatar.className = 'static-ai-avatar'
+      var avatarSvg = createSvgIcon(
+        '0 0 24 24',
+        '<rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/>'
+      )
+      avatarSvg.style.width = '18px'
+      avatarSvg.style.height = '18px'
+      avatar.appendChild(avatarSvg)
+
+      var titleTextWrap = document.createElement('div')
+      var titleEl = document.createElement('p')
+      titleEl.className = 'static-ai-title'
+      titleEl.textContent = 'AI 外贸参谋'
+      var subtitleEl = document.createElement('p')
+      subtitleEl.className = 'static-ai-subtitle'
+      subtitleEl.textContent = '开发信润色 · 海关数据 · 市场研判'
+      titleTextWrap.appendChild(titleEl)
+      titleTextWrap.appendChild(subtitleEl)
+      titleWrap.appendChild(avatar)
+      titleWrap.appendChild(titleTextWrap)
+
+      var actions = document.createElement('div')
+      actions.className = 'static-ai-actions'
+
+      var clearBtn = document.createElement('button')
+      clearBtn.type = 'button'
+      clearBtn.className = 'static-ai-icon-btn'
+      clearBtn.title = '清空对话'
+      clearBtn.setAttribute('aria-label', '清空对话')
+      clearBtn.style.display = 'none'
+      var clearSvg = createSvgIcon(
+        '0 0 24 24',
+        '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>'
+      )
+      clearSvg.style.width = '15px'
+      clearSvg.style.height = '15px'
+      clearBtn.appendChild(clearSvg)
+      clearBtn.addEventListener('click', function () {
+        if (activeAbort) {
+          activeAbort.abort()
+          activeAbort = null
+        }
+        isLoading = false
+        chatHistory = []
+        renderMessages('')
+        syncFooterState()
+      })
+
+      var closeBtn = document.createElement('button')
+      closeBtn.type = 'button'
+      closeBtn.className = 'static-ai-icon-btn'
+      closeBtn.setAttribute('aria-label', '关闭')
+      var closeSvg = createSvgIcon(
+        '0 0 24 24',
+        '<path d="M18 6L6 18"/><path d="M6 6l12 12"/>'
+      )
+      closeSvg.style.width = '16px'
+      closeSvg.style.height = '16px'
+      closeBtn.appendChild(closeSvg)
+      closeBtn.addEventListener('click', closeAiModal)
+
+      actions.appendChild(clearBtn)
+      actions.appendChild(closeBtn)
+      header.appendChild(titleWrap)
+      header.appendChild(actions)
+
+      var messagesEl = document.createElement('div')
+      messagesEl.className = 'static-ai-messages'
+
+      var footer = document.createElement('div')
+      footer.className = 'static-ai-footer'
+
+      var form = document.createElement('div')
+      form.className = 'static-ai-form'
+
+      var inputEl = document.createElement('textarea')
+      inputEl.className = 'static-ai-input'
+      inputEl.rows = 2
+      inputEl.placeholder = '输入您的问题，Enter 发送...'
+      inputEl.addEventListener('input', syncFooterState)
+      inputEl.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault()
+          sendChatMessage()
+        }
+      })
+
+      var sendBtn = document.createElement('button')
+      sendBtn.type = 'button'
+      sendBtn.className = 'static-ai-send'
+      sendBtn.setAttribute('aria-label', '发送')
+      sendBtn.disabled = true
+      var sendSvg = createSvgIcon(
+        '0 0 24 24',
+        '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>'
+      )
+      sendSvg.style.width = '15px'
+      sendSvg.style.height = '15px'
+      sendBtn.appendChild(sendSvg)
+      sendBtn.addEventListener('click', function () {
+        sendChatMessage()
+      })
+
+      var noteEl = document.createElement('p')
+      noteEl.className = 'static-ai-note'
+      noteEl.textContent = 'AI 辅助决策，重要商业条款请结合实际业务核验'
+
+      form.appendChild(inputEl)
+      form.appendChild(sendBtn)
+      footer.appendChild(form)
+      footer.appendChild(noteEl)
+
+      dialog.appendChild(header)
+      dialog.appendChild(messagesEl)
+      dialog.appendChild(footer)
+      document.body.appendChild(overlay)
+      document.body.appendChild(dialog)
+
+      window.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && dialog.classList.contains('is-open')) {
+          closeAiModal()
+        }
+      })
+
+      modalRefs = {
+        overlay: overlay,
+        dialog: dialog,
+        messagesEl: messagesEl,
+        inputEl: inputEl,
+        sendBtn: sendBtn,
+        clearBtn: clearBtn
+      }
+      renderMessages('')
+      syncFooterState()
+      return modalRefs
+    }
+
+    aiBtn.addEventListener('click', function () {
+      var refs = ensureAiModal()
+      refs.overlay.classList.add('is-open')
+      refs.dialog.classList.add('is-open')
+      setTimeout(function () {
+        refs.inputEl.focus()
+      }, 60)
+    })
+  }
+
   var initialDark = resolveInitialDark()
   injectStaticDarkCss()
   applyStaticDarkMode(initialDark)
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       mountThemeToggle(resolveInitialDark())
+      mountStaticFloatDock()
     })
   } else {
     mountThemeToggle(initialDark)
+    mountStaticFloatDock()
   }
 
   window.addEventListener('storage', function (event) {

@@ -430,6 +430,11 @@ const nextConfig = {
             permanent: true
           },
           {
+            source: '/us-fastener-importers-hs7318',
+            destination: '/us-fastener-importers-hs7318.html',
+            permanent: true
+          },
+          {
             source: '/turingsearch',
             destination: '/turingsearch.html',
             permanent: true

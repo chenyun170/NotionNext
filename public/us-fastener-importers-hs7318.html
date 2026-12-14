@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1c5a4a">
+  <meta name="description" content="基于 2026-06-14 至 2026-12-14 的 50,770 条美国 HS 7318 进口记录，拆解 6,071 家进口商、来源地结构、前六名紧固件分销商和中国供应关系样本，给出开发判断。">
+  <meta name="keywords" content="HS 7318,紧固件进口商,美国紧固件采购,螺栓螺母进口数据,海关数据真实案例,Stelfast,Würth Industrial,Simpson Strong-Tie">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <meta name="date" content="2026-12-14">
+  <link rel="canonical" href="https://www.123170.xyz/us-fastener-importers-hs7318.html">
+  <link rel="alternate" type="application/rss+xml" title="外贸获客情报局 RSS" href="https://www.123170.xyz/rss/feed.xml">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://www.123170.xyz/llms.txt">
+  <link rel="stylesheet" href="/customs-cluster.css">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="外贸获客情报局">
+  <meta property="og:title" content="美国 HS 7318 紧固件真实提单拆解：50,770 条记录里的买家结构">
+  <meta property="og:description" content="50,770 条美国 HS 7318 进口记录，6,071 家进口商；前六名均为分销商，大陆与台湾合计占记录数 59.50%。">
+  <meta property="og:url" content="https://www.123170.xyz/us-fastener-importers-hs7318.html">
+  <meta property="og:image" content="https://www.123170.xyz/images/og-default.webp">
+  <meta property="og:image:secure_url" content="https://www.123170.xyz/images/og-default.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="美国 HS 7318 紧固件真实提单拆解">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.123170.xyz/images/og-default.webp">
+  <title>美国 HS 7318 紧固件真实提单拆解：50,770 条记录里的买家结构 - 外贸获客情报局</title>
+  <style>
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .metric-box {
+      border: 1px solid rgba(28, 25, 23, 0.09);
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 16px 18px;
+    }
+    .metric-box span {
+      display: block;
+      color: #746d67;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .metric-box strong {
+      display: block;
+      margin-top: 6px;
+      color: #1c1917;
+      font-size: 22px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .metric-box--accent strong {
+      color: #1c5a4a;
+    }
+    .origin-bars {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .origin-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 96px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .origin-name {
+      color: #1c1917;
+      font-weight: 700;
+      text-align: right;
+    }
+    .origin-track {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #f2efe9;
+    }
+    .origin-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #b97a52;
+    }
+    .origin-fill--top {
+      background: #1c5a4a;
+    }
+    .origin-val {
+      color: #57534e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .shipments {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .shipment-item {
+      border: 1px solid rgba(28, 25, 23, 0.09);
+      border-left: 3px solid #1c5a4a;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #57534e;
+    }
+    .shipment-item strong {
+      color: #1c1917;
+    }
+    .snippet {
+      margin-top: 16px;
+      border: 1px solid rgba(28, 25, 23, 0.12);
+      border-left: 3px solid #1c5a4a;
+      border-radius: 12px;
+      background: #fbfaf8;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #44403c;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    html.dark .metric-box,
+    html.dark .shipment-item {
+      background: #1c1a17 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    html.dark .shipment-item {
+      border-left-color: #6bc4a6 !important;
+      color: #d6d3d1 !important;
+    }
+    html.dark .metric-box strong,
+    html.dark .origin-name,
+    html.dark .shipment-item strong {
+      color: #f5f5f4 !important;
+    }
+    html.dark .metric-box--accent strong {
+      color: #6bc4a6 !important;
+    }
+    html.dark .metric-box span,
+    html.dark .origin-val {
+      color: #a8a29e !important;
+    }
+    html.dark .origin-track {
+      background: #2b2722 !important;
+    }
+    html.dark .origin-fill--top {
+      background: #6bc4a6 !important;
+    }
+    html.dark .snippet {
+      background: #161412 !important;
+      border-color: rgba(255, 255, 255, 0.1) !important;
+      border-left-color: #6bc4a6 !important;
+      color: #d6d3d1 !important;
+    }
+    @media (max-width: 860px) {
+      .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .origin-row { grid-template-columns: 78px minmax(0, 1fr) 80px; }
+    }
+    .crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; color: #6b6661; font-size: 13px; font-weight: 700; }
+    .crumbs a { color: #6b6661; }
+    .crumbs a:hover { color: #1c1917; }
+    .crumbs .sep { color: #a8a29e; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "美国 HS 7318 紧固件真实提单拆解：50,770 条记录里的买家结构",
+  "image": "https://www.123170.xyz/images/og-default.webp",
+  "description": "基于 2026-06-14 至 2026-12-14 的 50,770 条美国 HS 7318 进口记录，拆解 6,071 家进口商、来源地结构、前六名分销商和中国供应关系样本。",
+  "url": "https://www.123170.xyz/us-fastener-importers-hs7318.html",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "author": {
+    "@type": "Organization",
+    "name": "外贸获客情报局"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "外贸获客情报局",
+    "url": "https://www.123170.xyz/"
+  },
+  "about": [
+    { "@type": "Thing", "name": "HS 7318" },
+    { "@type": "Thing", "name": "紧固件进口商" },
+    { "@type": "Thing", "name": "美国进口数据" }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      "name": "美国 HS 7318 紧固件进口记录统计（2026-06-14 至 2026-12-14）",
+      "description": "50,770 条美国 HS 7318 进口记录，涉及 6,071 家进口商，含来源地记录占比、重点进口商记录数和部分中国供应关系样本。",
+      "creator": { "@type": "Organization", "name": "外贸获客情报局" },
+      "license": "https://www.123170.xyz/data-sources-limitations.html"
+    }
+  </script>
+  <script type="application/ld+json" data-geo-breadcrumb>
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "外贸获客情报局",
+          "item": "https://www.123170.xyz"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "案例示例",
+          "item": "https://www.123170.xyz/customs-data.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "美国 HS 7318 紧固件真实提单拆解",
+          "item": "https://www.123170.xyz/us-fastener-importers-hs7318.html"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="container nav">
+      <a class="brand" href="/"><span class="brand-icon">例</span><span>外贸获客情报局</span></a>
+      <div class="nav-links">
+        <a href="/customs-data.html">海关数据专题</a>
+        <a href="/customs-data-skill.html">免费查海关数据</a>
+        <a href="/customs-data-buyer-quality-example.html">评估框架</a>
+        <a href="/oragent.html">OraAgent</a>
+      </div>
+    </nav>
+  </header>
+
+  <nav class="container crumbs" aria-label="面包屑"><a href="/">外贸获客情报局</a><span class="sep">/</span><a href="/customs-data.html">海关数据专题</a><span class="sep">/</span><span aria-current="page">美国 HS 7318 紧固件采购报告</span></nav>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <div class="eyebrow">Real Bill of Lading · 真实提单拆解</div>
+        <h1>美国 HS 7318 紧固件采购报告</h1>
+        <p class="lead">螺丝、螺栓、螺母、垫圈、铆钉及其他钢铁制紧固件。按 HS 7318 查询 2026 年 6 月中旬至 12 月中旬的美国进口记录，看谁在买、从哪里买、买多大批量。</p>
+        <div class="updated">
+          <span>查询范围：2026-06-14 至 2026-12-14</span>
+          <span>可见明细最新：<time datetime="2026-10-31">2026-10-31</time></span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/customs-data-skill.html" data-track="fastener_case_oraskl">免费查同类紧固件进口商</a>
+          <a class="btn btn-secondary" href="/customs-data-buyer-quality-example.html">看买家评分框架</a>
+          <a class="btn btn-secondary" href="/data-sources-limitations.html">数据口径与局限</a>
+        </div>
+      </div>
+
+      <aside class="summary-panel">
+        <h2>一句话核心判断</h2>
+        <p><strong>这是由专业分销商主导、来源高度集中的市场，不是“找终端工厂”的市场。</strong></p>
+        <ul>
+          <li>50,770 条记录、6,071 家进口商，记录量足够做买家筛选；</li>
+          <li>中国大陆与中国台湾合计占记录数 <strong>59.50%</strong>，供应链集中；</li>
+          <li>前六名买家均为分销商或供应链服务商，单笔 17–39 吨说明以整柜备货为主；</li>
+          <li>金额字段未公开，只能判断活跃度和产品方向，不能推导采购总额。</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">先看数据口径</h2>
+      <div class="metric-grid">
+        <div class="metric-box metric-box--accent"><span>进口记录</span><strong>50,770 条</strong></div>
+        <div class="metric-box"><span>进口商数量</span><strong>6,071 家</strong></div>
+        <div class="metric-box metric-box--accent"><span>大陆 + 台湾记录占比</span><strong>59.50%</strong></div>
+        <div class="metric-box"><span>可见明细最新</span><strong>10 月 31 日</strong></div>
+      </div>
+
+      <div class="comparison-wrap" style="margin-top: 18px;">
+        <table class="comparison-table">
+          <thead><tr><th>口径项</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><strong>进口国</strong></td><td>美国</td></tr>
+            <tr><td><strong>HS 编码</strong></td><td>7318，钢铁制螺钉、螺栓、螺母、垫圈、铆钉等紧固件</td></tr>
+            <tr><td><strong>查询范围</strong></td><td>2026-06-14 至 2026-12-14</td></tr>
+            <tr><td><strong>可见明细</strong></td><td>最新到 2026-10-31，11 月和 12 月暂未显示</td></tr>
+            <tr><td><strong>金额字段</strong></td><td>未公开，无法汇总美元采购额</td></tr>
+            <tr><td><strong>数据来源</strong></td><td>Ora 平台内置海关数据能力</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notice" style="margin-top: 14px;">
+        记录条数不等于采购件数，来源地占比不等于金额或重量占比。6,071 家进口商中含部分物流、转运或集团内部抬头，进入开发名单前需要逐家核验。
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">六个月 50,770 条：活跃度在上升，但别读成金额</h2>
+      <p class="section-copy">6 月只覆盖 14 日至 30 日，属于部分月份；7 月以后月度记录逐步增加，10 月达到 <strong>11,518 条</strong>，是当前可见区间的高点。这个走势说明采购记录在变活跃，但不能等同于采购金额增长——这份数据的金额字段没有公开。</p>
+      <div class="comparison-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>观察项</th><th>数据</th><th>怎么用</th></tr></thead>
+          <tbody>
+            <tr><td>单月峰值</td><td><strong>10 月 11,518 条</strong></td><td>说明这个品类在美国进口端持续活跃</td></tr>
+            <tr><td>月度走势</td><td>7 月后逐步增加</td><td>适合判断季节性和备货节奏，不宜当金额曲线</td></tr>
+            <tr><td>记录单位</td><td>按提单/进口记录计</td><td>同一票多品名可能拆成多条，不能直接当订单数</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">来源结构：台湾和大陆合计 59.50%</h2>
+      <p class="section-copy">按记录数统计，中国台湾地区和中国大陆是最主要的两个来源，合计 59.50%。德国和印度分别代表高端工业件与低价竞争两条线；香港的记录需要额外核验实际产地和贸易抬头。</p>
+      <div class="origin-bars">
+        <div class="origin-row"><span class="origin-name">中国台湾</span><div class="origin-track"><div class="origin-fill origin-fill--top" style="width:100%"></div></div><span class="origin-val">33.62%</span></div>
+        <div class="origin-row"><span class="origin-name">中国大陆</span><div class="origin-track"><div class="origin-fill origin-fill--top" style="width:77%"></div></div><span class="origin-val">25.88%</span></div>
+        <div class="origin-row"><span class="origin-name">德国</span><div class="origin-track"><div class="origin-fill" style="width:20.4%"></div></div><span class="origin-val">6.86%</span></div>
+        <div class="origin-row"><span class="origin-name">印度</span><div class="origin-track"><div class="origin-fill" style="width:19.8%"></div></div><span class="origin-val">6.56%</span></div>
+        <div class="origin-row"><span class="origin-name">中国香港</span><div class="origin-track"><div class="origin-fill" style="width:13.6%"></div></div><span class="origin-val">4.58%</span></div>
+      </div>
+      <div class="comparison-wrap" style="margin-top: 18px;">
+        <table class="comparison-table">
+          <thead><tr><th>来源地</th><th>记录数</th><th>记录占比</th></tr></thead>
+          <tbody>
+            <tr><td><strong>中国台湾地区</strong></td><td>17,071</td><td>33.62%</td></tr>
+            <tr><td><strong>中国大陆</strong></td><td>13,139</td><td>25.88%</td></tr>
+            <tr><td><strong>德国</strong></td><td>3,482</td><td>6.86%</td></tr>
+            <tr><td><strong>印度</strong></td><td>3,329</td><td>6.56%</td></tr>
+            <tr><td><strong>中国香港</strong></td><td>2,324</td><td>4.58%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-copy">对做紧固件出口的团队来说，这个结构有两层含义：一是美国市场已经高度依赖亚洲供应链，进入门槛不在“有没有需求”；二是台湾供应商长期占据最大份额，说明竞争点不只是价格，还包括规格齐全度、质量稳定性和交期。</p>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">买家结构：前六名都是分销商</h2>
+      <p class="section-copy">按记录频次排序，出现最多的六家进口商如下。它们没有一家是“只给自己工厂买螺丝”的终端用户，全部在做目录、库存和下游补货。</p>
+      <div class="comparison-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>进口商</th><th>记录数</th><th>类型</th><th>官网</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Stelfast Inc</strong></td><td>768</td><td>紧固件总进口商 / 分销，自称 Master Importer</td><td><a href="https://www.stelfast.com/" target="_blank" rel="noopener noreferrer">stelfast.com</a></td></tr>
+            <tr><td><strong>Würth Industrial US Inc</strong></td><td>451</td><td>工业品分销集团</td><td><a href="https://www.wurthindustry.com/" target="_blank" rel="noopener noreferrer">wurthindustry.com</a></td></tr>
+            <tr><td><strong>Star Stainless Screw Co</strong></td><td>439</td><td>不锈钢紧固件分销</td><td><a href="https://www.starstainless.com/" target="_blank" rel="noopener noreferrer">starstainless.com</a></td></tr>
+            <tr><td><strong>Bossard</strong></td><td>366</td><td>紧固件工程与物流服务</td><td><a href="https://www.bossard.com/en/" target="_blank" rel="noopener noreferrer">bossard.com</a></td></tr>
+            <tr><td><strong>Simpson Strong-Tie Co Inc</strong></td><td>354</td><td>结构连接件品牌商</td><td><a href="https://www.strongtie.com/" target="_blank" rel="noopener noreferrer">strongtie.com</a></td></tr>
+            <tr><td><strong>AFC Industries</strong></td><td>258</td><td>制造业供应链管理与分销</td><td><a href="https://www.afcind.com/" target="_blank" rel="noopener noreferrer">afcind.com</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-copy">这个结构决定了对美紧固件开发的方式：你要进的是分销商的 SKU 体系和补货计划，而不是等一封开发信换来终端订单。分销商关心的是规格覆盖、批次一致性、补货周期和出问题时的响应速度；价格只是其中一项。</p>
+      <div class="notice" style="margin-top: 14px;">
+        Simpson Strong-Tie 以自有品牌结构连接件为主，采购逻辑更接近品牌商而非纯分销；Stelfast 的公开定位是 master importer，适合作为进入美国分销体系的切入点。名单按记录频次排序，不代表采购金额排序。
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">中国供应关系样本：一票 17 到 39 吨</h2>
+      <p class="section-copy">明细里能看到中美供应关系的样本。单笔 17–39 吨基本是整柜，3.62 吨更像拼柜或试单；重量只能判断采购场景，不能推导年度采购额。</p>
+      <div class="comparison-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>美国进口商</th><th>中国出口商</th><th>产品描述</th><th>记录重量</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Altius Solutions Inc</strong></td><td>Jiashan Steelfit Trading Co Ltd</td><td>螺栓、螺母、螺杆</td><td>17.2 吨</td></tr>
+            <tr><td><strong>AFC Industries Inc</strong></td><td>CNS Industrial Group Co Ltd</td><td>槽钢螺母及配件</td><td>39 吨</td></tr>
+            <tr><td><strong>GWC USA Inc</strong></td><td>Zhejiang Weigao Standard Parts Co</td><td>螺栓</td><td>16.95 吨</td></tr>
+            <tr><td><strong>Burton Mid States Bolt &amp; Screw Co</strong></td><td>Wuxi Sunny International Corp</td><td>螺钉</td><td>3.62 吨</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="shipments">
+        <div class="shipment-item"><strong>AFC Industries ← CNS Industrial Group</strong>：槽钢螺母及配件，单笔 39 吨，是样本里最重的一票。</div>
+        <div class="shipment-item"><strong>Altius Solutions ← Jiashan Steelfit Trading</strong>：螺栓、螺母、螺杆混装，17.2 吨。</div>
+        <div class="shipment-item"><strong>GWC USA ← Zhejiang Weigao Standard Parts</strong>：螺栓，16.95 吨。</div>
+        <div class="shipment-item"><strong>Burton Mid States ← Wuxi Sunny International</strong>：螺钉，3.62 吨，更像拼柜或首单。</div>
+      </div>
+      <p class="section-copy">样本里有两家是贸易公司抬头（Jiashan Steelfit Trading、Wuxi Sunny International）。这说明“工厂—贸易商—美国分销商”的链条仍然存在：工厂可以用价格和产能去替换贸易环节，贸易商的价值则在组合供应、备货和小单拼柜。</p>
+    </section>
+
+    <section class="container section answer-box" data-answer="美国 HS 7318 紧固件买家开发动作">
+      <h2 class="section-title">从记录到动作：五步</h2>
+      <div class="steps">
+        <div class="step"><span>01</span><div><h3>先锁细分编码</h3><p>7318.11–7318.19 是螺钉、螺栓类，7318.21–7318.29 是垫圈、铆钉、销类。先用具体子目查，不要用 7318 一把抓，否则名单里会混进大量不相关产品。</p></div></div>
+        <div class="step"><span>02</span><div><h3>用供应商名反查</h3><p>把上面四家中国出口商的名字放回数据库，看他们还供了哪些美国买家。同一供应商的客户列表，往往就是同品类的新线索。</p></div></div>
+        <div class="step"><span>03</span><div><h3>按记录频次分层</h3><p>半年 100 条以上作为核心买家，20–100 条作为活跃买家，20 条以下作为零星线索。分层后再决定投入多少时间，而不是按名单顺序群发。</p></div></div>
+        <div class="step"><span>04</span><div><h3>找第二供应商空间</h3><p>看某买家是否长期只由一两家中国供应商供货。集中度越高，替换或补充的机会越明确；供应商分散的买家，切入难度反而更大。</p></div></div>
+        <div class="step"><span>05</span><div><h3>备齐分销商要的资料</h3><p>材质与等级（Grade 8.8/10.9、A2-70/A4-80）、盐雾测试小时数、批次追溯、COC 或检测报告、包装规格、MOQ 和补货交期。这些比一句“价格优惠”有用。</p></div></div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">三个容易犯的判断错误</h2>
+      <div class="grid">
+        <article class="card"><span class="tag">错误一</span><h3>把记录数当采购额</h3><p>50,770 条只说明这个品类进口活跃。金额字段未公开，任何“美国一年采购多少亿美元”的推算，都需要另外的数据源支撑。</p></article>
+        <article class="card"><span class="tag">错误二</span><h3>把物流抬头当买家</h3><p>6,071 家里含物流、转运和集团内部抬头。名称里带 logistics、freight、customs broker 的，要回到官网核对，别把货代写进开发名单。</p></article>
+        <article class="card"><span class="tag">错误三</span><h3>只看 HS 不看货描</h3><p>7318 覆盖螺栓、螺母、垫圈、铆钉，同一编码下产品和价格带差异很大。必须用英文货描、材质和规格做二次过滤。</p></article>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">一封给分销商采购的开发信</h2>
+      <p class="section-copy">对分销商，第一封不要写“我们价格最低”，而是证明你能稳定供他目录里的某几个规格。下面这封可以直接改：</p>
+      <div class="snippet">Subject: Fastener supply for [Company] - Grade 8.8 / A2-70, COC &amp; salt-spray reports
+
+Dear [Name],
+
+We supply hex bolts, nuts and washers to industrial distributors in the US
+and EU. I am writing about three SKUs that match your current catalog:
+
+1. Hex bolt DIN 933, Grade 8.8, M8-M20, zinc plated
+2. Hex nut DIN 934, Class 8, blue-white zinc
+3. Flat washer DIN 125, A2 stainless
+
+What we can confirm in writing:
+- Salt-spray test: 480 hours (ASTM B117), report attached
+- Batch traceability: heat number and production date on each carton
+- COC and third-party inspection available
+- MOQ [X] pcs per size, lead time [X] days, replenishment every [X] weeks
+
+If these are relevant, I can send a sample kit and a price list for the full
+size range. Who is the right person to review new suppliers?
+
+Best regards,
+[Name] | [Company]
+[Phone] | [Email]</div>
+      <p class="section-copy">一个细节：不要在第一封邮件里写“我在海关数据里看到你们进口了多少票”。用“了解到你们经营这个品类”更稳，把证据留在对方愿意聊之后。买家不介意你做过功课，但不喜欢被盯着看。</p>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">延伸阅读</h2>
+      <div class="link-list">
+        <a href="/customs-data.html">海关数据专题：从查询到开发 <span>总入口</span></a>
+        <a href="/hs-code-importer-case-study.html">HS 编码查进口商示例报告 <span>方法案例</span></a>
+        <a href="/customs-data-buyer-quality-example.html">买家质量判断框架（A/B/C 级） <span>评分方法</span></a>
+        <a href="/cooper-lighting-solutions-customs-data.html">COOPER LIGHTING 真实提单拆解 <span>另一个真实案例</span></a>
+        <a href="/customs-data-skill.html">免费查同类紧固件进口商 <span>免费入口</span></a>
+        <a href="/data-sources-limitations.html">海关数据字段局限性与口径说明 <span>数据边界</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>数据整理自 Ora 平台内置海关数据能力（2026-06-14 至 2026-12-14），金额字段未公开；企业与交易样本请在正式触达前再次核验。外贸获客情报局。</p>
+  </footer>
+  <script defer src="/analytics-static.js"></script>
+</body>
+</html>

@@ -440,6 +440,46 @@ const nextConfig = {
             permanent: true
           },
           {
+            source: '/africa-automotive-battery-importers-hs850710',
+            destination: '/africa-automotive-battery-importers-hs850710.html',
+            permanent: true
+          },
+          {
+            source: '/germany-wood-furniture-importers-hs940360',
+            destination: '/germany-wood-furniture-importers-hs940360.html',
+            permanent: true
+          },
+          {
+            source: '/brazil-furniture-importers-hs9403',
+            destination: '/brazil-furniture-importers-hs9403.html',
+            permanent: true
+          },
+          {
+            source: '/uk-dyed-fabric-importers-hs540772',
+            destination: '/uk-dyed-fabric-importers-hs540772.html',
+            permanent: true
+          },
+          {
+            source: '/eave-lighting-buyers-9405',
+            destination: '/eave-lighting-buyers-9405.html',
+            permanent: true
+          },
+          {
+            source: '/turkey-export-mirror-check',
+            destination: '/turkey-export-mirror-check.html',
+            permanent: true
+          },
+          {
+            source: '/china-diagnostic-reagent-trade-hs3822',
+            destination: '/china-diagnostic-reagent-trade-hs3822.html',
+            permanent: true
+          },
+          {
+            source: '/commercial-coffee-equipment-buyers',
+            destination: '/commercial-coffee-equipment-buyers.html',
+            permanent: true
+          },
+          {
             source: '/turingsearch',
             destination: '/turingsearch.html',
             permanent: true

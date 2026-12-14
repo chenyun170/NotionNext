@@ -101,6 +101,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 - [土耳其出口镜像核查](https://www.123170.xyz/turkey-export-mirror-check.html) - 220 条原始样本、127 条 HS 匹配；目的地不等于最终消费的镜像核查方法。 Keywords: 土耳其出口数据, 镜像核查, 海关数据方法论, 转口贸易.
 - [中国 HS 3822 诊断试剂进出口](https://www.123170.xyz/china-diagnostic-reagent-trade-hs3822.html) - 2025 年进口 44.21 亿美元、出口 20.06 亿美元、逆差 24.15 亿美元；美德占进口 61.48%。 Keywords: HS 3822, 诊断试剂进出口, IVD 试剂出口, 生物试剂外贸.
 - [商用咖啡设备买家报告](https://www.123170.xyz/commercial-coffee-equipment-buyers.html) - 咖啡机 1.81 亿美元、开水机 2.40 亿美元，磨豆机 318 条精准记录；中亚是增量市场。 Keywords: 商用咖啡机出口, 磨豆机买家, HS 8419.81, 咖啡设备采购.
+- [美国 HS 8516 小家电真实提单拆解](https://www.123170.xyz/us-small-appliance-importers-hs8516.html) - 趋势 53,843 条、明细 39,389 条、中国筛选 20,450 条、来源概览 26,369 条；4,639 家进口商，金额不可用。 Keywords: HS 8516, 小家电进口商, 美国小家电采购, 海关数据真实案例.
 - [外贸获客工具导航](https://www.123170.xyz/tools.html) - 把海关数据、LinkedIn、WhatsApp、AI 工具和客户开发流程放到同一个工具入口里。 Keywords: 外贸工具, 外贸获客工具.
 - [外贸获客工具怎么选：图灵搜、顶易云与海关数据](https://www.123170.xyz/foreign-trade-tools.html) - 按地图找企业、线索发现、采购验证、AI 决策人挖掘、触达跟进和复盘来选择外贸获客工具。 Keywords: 外贸获客工具, 外贸工具对比.
 - [外贸获客关键词承接矩阵](https://www.123170.xyz/foreign-trade-keyword-map.html) - 说明本站如何用首页、专题页、工具页、长尾页和案例页承接外贸获客搜索词。 Keywords: 外贸获客关键词, SEO 关键词矩阵, GEO 内容矩阵.

@@ -480,6 +480,11 @@ const nextConfig = {
             permanent: true
           },
           {
+            source: '/us-small-appliance-importers-hs8516',
+            destination: '/us-small-appliance-importers-hs8516.html',
+            permanent: true
+          },
+          {
             source: '/turingsearch',
             destination: '/turingsearch.html',
             permanent: true

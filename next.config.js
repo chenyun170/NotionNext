@@ -435,6 +435,11 @@ const nextConfig = {
             permanent: true
           },
           {
+            source: '/us-furniture-importers-hs9403',
+            destination: '/us-furniture-importers-hs9403.html',
+            permanent: true
+          },
+          {
             source: '/turingsearch',
             destination: '/turingsearch.html',
             permanent: true

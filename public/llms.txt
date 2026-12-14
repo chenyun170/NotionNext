@@ -92,6 +92,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 - [HS 编码查进口商示例报告](https://www.123170.xyz/hs-code-importer-case-study.html) - 用匿名示例说明如何把 HS 编码、产品关键词和进口描述结合起来筛选采购商。 Keywords: HS 编码查进口商, 海关数据案例, 进口商筛选示例.
 - [COOPER LIGHTING SOLUTIONS LLC 真实提单拆解](https://www.123170.xyz/cooper-lighting-solutions-customs-data.html) - 基于 1462 条美国进口提单记录，拆解 Cooper Lighting Solutions LLC 的采购节奏、HS 编码结构、来源地分布与开发切入点。 Keywords: COOPER LIGHTING SOLUTIONS LLC, 美国LED照明进口商, 海关数据真实案例.
 - [美国 HS 7318 紧固件真实提单拆解](https://www.123170.xyz/us-fastener-importers-hs7318.html) - 基于 2026-06-14 至 2026-12-14 的 50,770 条美国 HS 7318 进口记录，拆解 6,071 家进口商、来源地结构、前六名分销商与中国供应关系样本。 Keywords: HS 7318, 紧固件进口商, 美国紧固件采购, 海关数据真实案例.
+- [美国 HS 9403 家具真实提单拆解](https://www.123170.xyz/us-furniture-importers-hs9403.html) - 基于 2026-06-14 至 2026-12-14 的美国 HS 9403 家具进口记录，拆解 362,909 条趋势记录、25,509 家进口商、三套统计口径差异与买家分层。 Keywords: HS 9403, 家具进口商, 美国家具采购, 海关数据真实案例.
 - [外贸获客工具导航](https://www.123170.xyz/tools.html) - 把海关数据、LinkedIn、WhatsApp、AI 工具和客户开发流程放到同一个工具入口里。 Keywords: 外贸工具, 外贸获客工具.
 - [外贸获客工具怎么选：图灵搜、顶易云与海关数据](https://www.123170.xyz/foreign-trade-tools.html) - 按地图找企业、线索发现、采购验证、AI 决策人挖掘、触达跟进和复盘来选择外贸获客工具。 Keywords: 外贸获客工具, 外贸工具对比.
 - [外贸获客关键词承接矩阵](https://www.123170.xyz/foreign-trade-keyword-map.html) - 说明本站如何用首页、专题页、工具页、长尾页和案例页承接外贸获客搜索词。 Keywords: 外贸获客关键词, SEO 关键词矩阵, GEO 内容矩阵.

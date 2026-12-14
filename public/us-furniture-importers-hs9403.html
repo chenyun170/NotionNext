@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1c5a4a">
+  <meta name="description" content="362,909 条美国 HS 9403 家具进口记录，25,509 家进口商；大陆加香港合计占记录数 57.98%。拆解三套统计口径的差异、IKEA 一家占 6.54%，以及必须排除的 12,872 条物流报关记录。">
+  <meta name="keywords" content="HS 9403,家具进口商,美国家具采购,家具海关数据,海关数据真实案例,IKEA SUPPLY AG,Home Depot 家具,中国家具出口">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <meta name="date" content="2026-12-14">
+  <link rel="canonical" href="https://www.123170.xyz/us-furniture-importers-hs9403.html">
+  <link rel="alternate" type="application/rss+xml" title="外贸获客情报局 RSS" href="https://www.123170.xyz/rss/feed.xml">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://www.123170.xyz/llms.txt">
+  <link rel="stylesheet" href="/customs-cluster.css">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="外贸获客情报局">
+  <meta property="og:title" content="美国 HS 9403 家具真实提单拆解：三套口径差 14 万条记录">
+  <meta property="og:description" content="362,909 条趋势记录、221,806 条明细、88,697 条中国筛选明细，三个数字不能相除。附带买家分层和香港转口的影响。">
+  <meta property="og:url" content="https://www.123170.xyz/us-furniture-importers-hs9403.html">
+  <meta property="og:image" content="https://www.123170.xyz/images/og-default.webp">
+  <meta property="og:image:secure_url" content="https://www.123170.xyz/images/og-default.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="美国 HS 9403 家具真实提单拆解">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.123170.xyz/images/og-default.webp">
+  <title>美国 HS 9403 家具真实提单拆解：362,909 条记录与三套口径 - 外贸获客情报局</title>
+  <style>
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .metric-box {
+      border: 1px solid rgba(28, 25, 23, 0.09);
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 16px 18px;
+    }
+    .metric-box span {
+      display: block;
+      color: #746d67;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .metric-box strong {
+      display: block;
+      margin-top: 6px;
+      color: #1c1917;
+      font-size: 22px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .metric-box--accent strong {
+      color: #1c5a4a;
+    }
+    .origin-bars {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .origin-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 96px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .origin-name {
+      color: #1c1917;
+      font-weight: 700;
+      text-align: right;
+    }
+    .origin-track {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #f2efe9;
+    }
+    .origin-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #b97a52;
+    }
+    .origin-fill--top {
+      background: #1c5a4a;
+    }
+    .origin-val {
+      color: #57534e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .shipments {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .shipment-item {
+      border: 1px solid rgba(28, 25, 23, 0.09);
+      border-left: 3px solid #1c5a4a;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #57534e;
+    }
+    .shipment-item strong {
+      color: #1c1917;
+    }
+    .snippet {
+      margin-top: 16px;
+      border: 1px solid rgba(28, 25, 23, 0.12);
+      border-left: 3px solid #1c5a4a;
+      border-radius: 12px;
+      background: #fbfaf8;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #44403c;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    html.dark .metric-box,
+    html.dark .shipment-item {
+      background: #1c1a17 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    html.dark .shipment-item {
+      border-left-color: #6bc4a6 !important;
+      color: #d6d3d1 !important;
+    }
+    html.dark .metric-box strong,
+    html.dark .origin-name,
+    html.dark .shipment-item strong {
+      color: #f5f5f4 !important;
+    }
+    html.dark .metric-box--accent strong {
+      color: #6bc4a6 !important;
+    }
+    html.dark .metric-box span,
+    html.dark .origin-val {
+      color: #a8a29e !important;
+    }
+    html.dark .origin-track {
+      background: #2b2722 !important;
+    }
+    html.dark .origin-fill--top {
+      background: #6bc4a6 !important;
+    }
+    html.dark .snippet {
+      background: #161412 !important;
+      border-color: rgba(255, 255, 255, 0.1) !important;
+      border-left-color: #6bc4a6 !important;
+      color: #d6d3d1 !important;
+    }
+    @media (max-width: 860px) {
+      .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .origin-row { grid-template-columns: 78px minmax(0, 1fr) 80px; }
+    }
+    .crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; color: #6b6661; font-size: 13px; font-weight: 700; }
+    .crumbs a { color: #6b6661; }
+    .crumbs a:hover { color: #1c1917; }
+    .crumbs .sep { color: #a8a29e; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "美国 HS 9403 家具真实提单拆解：362,909 条记录与三套口径",
+  "image": "https://www.123170.xyz/images/og-default.webp",
+  "description": "基于 2026-06-14 至 2026-12-14 的美国 HS 9403 家具进口记录，拆解三套统计口径的差异、来源地结构、买家分层与需排除的物流报关抬头。",
+  "url": "https://www.123170.xyz/us-furniture-importers-hs9403.html",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "author": { "@type": "Organization", "name": "外贸获客情报局" },
+  "publisher": { "@type": "Organization", "name": "外贸获客情报局", "url": "https://www.123170.xyz/" },
+  "about": [
+    { "@type": "Thing", "name": "HS 9403" },
+    { "@type": "Thing", "name": "家具进口商" },
+    { "@type": "Thing", "name": "美国进口数据" }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      "name": "美国 HS 9403 家具进口记录统计（2026-06-14 至 2026-12-14）",
+      "description": "月度趋势 362,909 条、明细 221,806 条、中国出口筛选明细 88,697 条，涉及 25,509 家进口商，含来源地占比与买家记录数。",
+      "creator": { "@type": "Organization", "name": "外贸获客情报局" },
+      "license": "https://www.123170.xyz/data-sources-limitations.html"
+    }
+  </script>
+  <script type="application/ld+json" data-geo-breadcrumb>
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "外贸获客情报局", "item": "https://www.123170.xyz" },
+        { "@type": "ListItem", "position": 2, "name": "海关数据专题", "item": "https://www.123170.xyz/customs-data.html" },
+        { "@type": "ListItem", "position": 3, "name": "美国 HS 9403 家具采购报告", "item": "https://www.123170.xyz/us-furniture-importers-hs9403.html" }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="container nav">
+      <a class="brand" href="/"><span class="brand-icon">例</span><span>外贸获客情报局</span></a>
+      <div class="nav-links">
+        <a href="/customs-data.html">海关数据专题</a>
+        <a href="/customs-data-skill.html">免费查海关数据</a>
+        <a href="/customs-data-buyer-quality-example.html">评估框架</a>
+        <a href="/oragent.html">OraAgent</a>
+      </div>
+    </nav>
+  </header>
+
+  <nav class="container crumbs" aria-label="面包屑"><a href="/">外贸获客情报局</a><span class="sep">/</span><a href="/customs-data.html">海关数据专题</a><span class="sep">/</span><span aria-current="page">美国 HS 9403 家具采购报告</span></nav>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <div class="eyebrow">Real Bill of Lading · 真实提单拆解</div>
+        <h1>美国 HS 9403 家具采购报告</h1>
+        <p class="lead">按 HS 9403 查美国进口记录，覆盖各类家具及部分家具零件。这篇不先谈买家，先讲清楚一个更容易踩的坑：同一份数据里，三套查询模块给出的记录数差了 14 万条。</p>
+        <div class="updated">
+          <span>查询范围：2026-06-14 至 2026-12-14</span>
+          <span>可见明细最新：<time datetime="2026-10-31">2026-10-31</time></span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/customs-data-skill.html" data-track="furniture_case_oraskl">免费查同类家具进口商</a>
+          <a class="btn btn-secondary" href="/customs-data.html#industry-cases">看全部行业案例</a>
+          <a class="btn btn-secondary" href="/data-sources-limitations.html">数据口径与局限</a>
+        </div>
+      </div>
+
+      <aside class="summary-panel">
+        <h2>一句话核心判断</h2>
+        <p><strong>这份数据的价值在买家筛选，不在规模统计；先分清口径，再谈开发。</strong></p>
+        <ul>
+          <li>月度趋势合计 <strong>362,909</strong> 条，明细接口只返回 221,806 条，中国筛选明细 88,697 条；</li>
+          <li>大陆 31.38% 加香港 26.60%，合计 <strong>57.98%</strong>；只筛「中国大陆」会漏掉一大片转口记录；</li>
+          <li>记录数第一的 IKEA SUPPLY AG 占 6.54%，但中国来源只占它自己的 16.71%；</li>
+          <li>DAMCO 与 UPS 三个抬头合计 12,872 条，比 Home Depot 多 4.9 倍，这些必须先排除。</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">三个数字，三个口径，不能相除</h2>
+      <p class="section-copy">同一份 9403 数据，平台给了三组记录数。它们不是「查得全不全」的差别，是三个模块各自的口径，混用会直接算错。</p>
+      <div class="comparison-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>查询模块</th><th>返回记录</th><th>相对上一级</th><th>能用来做什么</th></tr></thead>
+          <tbody>
+            <tr><td><strong>月度趋势</strong></td><td>362,909 条</td><td>全量趋势口径</td><td>可以算来源地占比，报告里的 31.38% 就是拿它做分母</td></tr>
+            <tr><td><strong>明细接口</strong></td><td>221,806 条</td><td>相当于趋势的 61.1%</td><td>看单票货描、重量、日期；不能反推全量</td></tr>
+            <tr><td><strong>中国出口筛选明细</strong></td><td>88,697 条</td><td>相当于明细的 40.0%</td><td>只能在这个子集内部比较，不能当「中国占比」的分母</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-copy">最容易犯的错，是拿 88,697 去除 362,909，得出「中国只占 24.4%」。这个数和报告里的 31.38% 冲突，原因不是谁算错了，而是两个分母本来就不是一回事。趋势口径下的中国记录是 113,884 条，和明细筛选出的 88,697 条差了 25,187 条。</p>
+      <div class="notice" style="margin-top: 14px;">
+        本文所有占比，除了明确标注的，都以月度趋势的 362,909 条为分母；明细样本只用来描述产品结构和重量，不参与占比计算。
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">月度趋势：6 个月里只有 5 个整月</h2>
+      <p class="section-copy">6 月从 14 日开始，只覆盖半个月；11 月和 12 月没有出现在返回结果里。所以「近半年」这个说法，严格讲只成立了四个月多一点。</p>
+      <div class="comparison-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>月份</th><th>记录数</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>6 月</td><td>39,931</td><td>只含 6 月 14–30 日，不能和其他月份直接比</td></tr>
+            <tr><td>7 月</td><td>79,791</td><td>第一个完整月，可作为基线</td></tr>
+            <tr><td>8 月</td><td>79,126</td><td>与 7 月基本持平</td></tr>
+            <tr><td>9 月</td><td>81,926</td><td>环比 +3.5%</td></tr>
+            <tr><td>10 月</td><td>82,135</td><td>当月小幅上升，明细也只到这一天</td></tr>
+            <tr><td><strong>合计</strong></td><td><strong>362,909</strong></td><td>5 个月加总，已验证与报告一致</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-copy">趋势很平：7 月到 10 月只涨了 2.9%。这说明美国家具进口在记录层面没有明显起落，指望靠「行情变好」来推单，不如把力气放在具体品类和具体买家上。</p>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">来源结构：大陆加香港 57.98%，香港不能忽略</h2>
+      <div class="origin-bars">
+        <div class="origin-row"><span class="origin-name">中国大陆</span><div class="origin-track"><div class="origin-fill origin-fill--top" style="width:100%"></div></div><span class="origin-val">31.38%</span></div>
+        <div class="origin-row"><span class="origin-name">中国香港</span><div class="origin-track"><div class="origin-fill origin-fill--top" style="width:84.8%"></div></div><span class="origin-val">26.60%</span></div>
+        <div class="origin-row"><span class="origin-name">越南</span><div class="origin-track"><div class="origin-fill" style="width:58.4%"></div></div><span class="origin-val">18.32%</span></div>
+        <div class="origin-row"><span class="origin-name">意大利</span><div class="origin-track"><div class="origin-fill" style="width:7.8%"></div></div><span class="origin-val">2.45%</span></div>
+        <div class="origin-row"><span class="origin-name">印度</span><div class="origin-track"><div class="origin-fill" style="width:7.4%"></div></div><span class="origin-val">2.33%</span></div>
+      </div>
+      <div class="comparison-wrap" style="margin-top: 18px;">
+        <table class="comparison-table">
+          <thead><tr><th>来源地</th><th>记录数</th><th>记录占比</th></tr></thead>
+          <tbody>
+            <tr><td><strong>中国大陆</strong></td><td>113,884</td><td>31.38%</td></tr>
+            <tr><td><strong>中国香港</strong></td><td>96,530</td><td>26.60%</td></tr>
+            <tr><td><strong>越南</strong></td><td>66,479</td><td>18.32%</td></tr>
+            <tr><td><strong>意大利</strong></td><td>—</td><td>2.45%</td></tr>
+            <tr><td><strong>印度</strong></td><td>—</td><td>2.33%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-copy">香港那一栏 96,530 条，比很多国家的全国出口量还大。香港本地几乎没有成规模的家具制造，这些记录绝大多数是贸易抬头或转口：货在珠三角生产，从香港走单。所以「只筛中国大陆原产」会漏掉接近三成的实际中国货。</p>
+      <p class="section-copy">越南 18.32% 是近几年产能转移的结果。如果客户正在往越南挪单，你要谈的不是价格，而是「中国＋越南双产地」能不能接得住。</p>
+      <div class="notice" style="margin-top: 14px;">
+        「香港记录多为转口」是基于香港产业结构做的判断，不是数据字段直接给出的结论；具体到某一票，仍需看提单上的实际发货人和产地标识。
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">买家分层：先剔除 12,872 条噪音</h2>
+      <p class="section-copy">按记录数排序，榜单前面并不都是买家。三个物流与报关抬头合计 12,872 条，占全量 3.55%，比排在第二的 Home Depot 多出近万条。把它们当成客户，开发信只会发错地方。</p>
+      <div class="comparison-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>抬头</th><th>记录数</th><th>角色判断</th><th>怎么处理</th></tr></thead>
+          <tbody>
+            <tr><td><strong>IKEA SUPPLY AG</strong></td><td>23,721</td><td>IKEA 体系内的供应主体，非终端门店</td><td>可开发，但要先确认品类下单实体</td></tr>
+            <tr><td><strong>DAMCO DISTRIBUTION SERVICES</strong></td><td>5,216</td><td>货代/物流服务商</td><td>直接排除</td></tr>
+            <tr><td><strong>UPS CUSTOMS BROKERAGE</strong></td><td>4,024</td><td>报关行</td><td>直接排除</td></tr>
+            <tr><td><strong>UPS SUPPLY CHAIN</strong></td><td>3,632</td><td>供应链服务商</td><td>直接排除</td></tr>
+            <tr><td><strong>HOME DEPOT USA</strong></td><td>2,621</td><td>大型家居建材零售商</td><td>重点线索，需找对品类采购</td></tr>
+            <tr><td><strong>AMEZIEL INC</strong></td><td>2,073</td><td>名称与主营需核验</td><td>先核实官网再决定</td></tr>
+            <tr><td><strong>NEW CLASSIC HOME FURNISHINGS</strong></td><td>1,527</td><td>家具品牌/分销</td><td>重点线索</td></tr>
+            <tr><td><strong>BOB'S DISCOUNT FURNITURE</strong></td><td>1,402</td><td>家具零售连锁</td><td>重点线索</td></tr>
+            <tr><td><strong>INNOLEAD TECHNOLOGY INC</strong></td><td>1,370</td><td>需核验；同名域名不是这家</td><td>先查清主体再联系</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-copy">一个实操教训：查「INNOLEAD TECHNOLOGY INC」的官网时，很容易搜到 innolead.com，但那是一家做创新管理研究和社群的公司，跟这家进口商不是同一个主体。核对公司时，至少要让「注册地址所在州」和「主营产品」两项都对上，光看名字会认错。</p>
+      <div class="notice" style="margin-top: 14px;">
+        IKEA SUPPLY AG 的 23,721 条记录占全量 6.54%，但在这批数据里，中国来源的 IKEA 记录只有 3,965 条，占它自己记录的 16.71%，明显低于市场整体的 31.38%。这说明大买家不等于中国采购占比高，谈判时别默认「他们的货都是中国做的」。
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">中国供应关系样本：金属、木、陈列三条线</h2>
+      <p class="section-copy">明细里 9403 的子目按材质和用途拆分，本次出现的 940310、940320、940360 分别对应金属办公/陈列类、其他金属家具、其他木家具（含义按货描归纳，精确表述以税则原文为准）。同一个大类下，产品、包装和重量差异很大。</p>
+      <div class="comparison-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>美国进口商</th><th>中国出口商</th><th>货描 / 子目</th><th>数量与重量</th></tr></thead>
+          <tbody>
+            <tr><td><strong>IKEA SUPPLY AG</strong></td><td>XINHUI SECOND LIGHT MACHINERY FACTORY</td><td>金属家具 · 940320</td><td>209 件 / 9.03 吨</td></tr>
+            <tr><td><strong>FILOTECH DISPLAYS INC</strong></td><td>XIAMEN CHANG SHUAN DISPLAY FIXTURES</td><td>陈列挂钩与网格配件 · 940310</td><td>19 包 / 20.88 吨</td></tr>
+            <tr><td><strong>INGRAERM LLC</strong></td><td>ZHENGZHOU AOJIE TECHNOLOGY</td><td>电脑桌 · 940310</td><td>580 箱 / 18.62 吨</td></tr>
+            <tr><td><strong>ZEKLU INTERNATIONAL INC</strong></td><td>ARDEX NEW MATERIALS &amp; TECHNOLOGY</td><td>木家具 · 940360</td><td>282 箱 / 7.28 吨</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="shipments">
+        <div class="shipment-item"><strong>FILOTECH DISPLAYS ← 厦门长顺陈列道具</strong>：19 包却有 20.88 吨，典型的「少包装、高密度」陈列五金件，按件报价会亏，应按重量或体积报价。</div>
+        <div class="shipment-item"><strong>INGRAERM ← 郑州奥杰科技</strong>：580 箱电脑桌，18.62 吨，单箱约 32 公斤，属于平板包装家具的常规密度。</div>
+        <div class="shipment-item"><strong>IKEA ← 新会二轻机械厂</strong>：209 件金属家具 9.03 吨，单件约 43 公斤，偏工程类或商用类产品。</div>
+        <div class="shipment-item"><strong>ZEKLU ← ARDEX NEW MATERIALS</strong>：282 箱木家具 7.28 吨，单箱约 26 公斤，轻抛货比例更高，运费按体积更划算。</div>
+      </div>
+      <p class="section-copy">这四票的日期都在 2026-10-31，正好是明细的截止日。看到「同一天很多票」不要当成集中下单，那只是数据抓取的边界。</p>
+    </section>
+
+    <section class="container section answer-box" data-answer="美国 HS 9403 家具买家开发动作">
+      <h2 class="section-title">从记录到动作：五步</h2>
+      <div class="steps">
+        <div class="step"><span>01</span><div><h3>先定子目，再定名单</h3><p>9403 覆盖金属、木、塑料和办公、厨房、卧室等多个方向。先选 1–2 个子目，再用货描过滤，别拿整个 9403 导出的名单群发。</p></div></div>
+        <div class="step"><span>02</span><div><h3>把大陆和香港一起筛</h3><p>只筛「中国大陆」会漏掉 26.60% 的香港记录。做法是按「大陆 + 香港」一起导出，再用货描和重量区分真实产品。</p></div></div>
+        <div class="step"><span>03</span><div><h3>剔除物流与报关抬头</h3><p>名称含 logistics、distribution、customs brokerage、supply chain 的先划掉。这份数据里这一类就有 12,872 条。</p></div></div>
+        <div class="step"><span>04</span><div><h3>按重量和包装反推产品</h3><p>单箱 30 公斤以上多为平板家具或金属件，20 公斤以下偏轻抛。重量结构决定你的报价方式和柜型建议。</p></div></div>
+        <div class="step"><span>05</span><div><h3>用「双产地」开场</h3><p>越南已占 18.32%，客户大概率正在做产地分散。开场就讲中国＋越南（或东南亚）双产地供货，比单纯降价更对路。</p></div></div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">三个容易犯的判断错误</h2>
+      <div class="grid">
+        <article class="card"><span class="tag">错误一</span><h3>拿明细数当全量</h3><p>221,806 条明细只是趋势的 61.1%。用明细去算「美国一年进口多少票家具」，会系统性低估四成。</p></article>
+        <article class="card"><span class="tag">错误二</span><h3>把香港货当别国货</h3><p>香港 96,530 条绝大多数是转口。只按「中国大陆原产」筛，等于主动放弃近三成实际中国供应链记录。</p></article>
+        <article class="card"><span class="tag">错误三</span><h3>按记录数排优先级</h3><p>记录数第一的 IKEA 占 6.54%，第二到第四里有三个是物流报关抬头。记录数只说明「出现频率」，不说明「好开发」。</p></article>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">一封给家具零售商的开发信</h2>
+      <p class="section-copy">对零售商和品牌商，第一封不要报「整柜最低价」，而是证明你能接住他的 SKU 结构和补货节奏。可以照这个改：</p>
+      <div class="snippet">Subject: Flat-pack furniture supply - [Product line], FSC &amp; drop-test reports
+
+Dear [Name],
+
+We manufacture [category, e.g. metal office desks / wooden bedroom furniture]
+for US retailers and importers. I am writing about three items close to your
+current range:
+
+1. [Item A], flat-pack, 580 cartons per 40HQ
+2. [Item B], powder-coated steel frame, KD structure
+3. [Item C], FSC-certified wood, CARB P2 compliant panel
+
+What we can confirm in writing:
+- Drop test and barcode/label compliance per your routing guide
+- Carton size and weight per SKU, so you can check cube before ordering
+- MOQ [X] pcs per color, lead time [X] days, replenishment cycle [X] weeks
+- China and Vietnam dual-origin option for tariff planning
+
+If this fits, I can send a sample and a full price list by size and finish.
+Who handles new supplier onboarding on your side?
+
+Best regards,
+[Name] | [Company]
+[Phone] | [Email]</div>
+      <p class="section-copy">「双产地」这一句不是噱头。越南已占这批记录的 18.32%，说明客户的采购团队正在做产地配置，你能报两个产地的交期和成本，对话层级会不一样。</p>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">延伸阅读</h2>
+      <div class="link-list">
+        <a href="/customs-data.html#industry-cases">行业案例合集：按品类看真实提单 <span>案例索引</span></a>
+        <a href="/us-fastener-importers-hs7318.html">HS 7318 紧固件真实提单拆解 <span>分销商主导的案例</span></a>
+        <a href="/cooper-lighting-solutions-customs-data.html">COOPER LIGHTING 真实提单拆解 <span>集团品牌商案例</span></a>
+        <a href="/customs-data-buyer-quality-example.html">买家质量判断框架（A/B/C 级） <span>评分方法</span></a>
+        <a href="/data-sources-limitations.html">海关数据字段局限性与口径说明 <span>数据边界</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>数据整理自平台内置海关数据能力（2026-06-14 至 2026-12-14），明细最新到 2026-10-31，金额字段不可用；企业身份与采购角色请在正式触达前逐家核验。外贸获客情报局。</p>
+  </footer>
+  <script defer src="/analytics-static.js"></script>
+</body>
+</html>

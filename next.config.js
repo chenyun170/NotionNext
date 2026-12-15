@@ -265,6 +265,41 @@ const nextConfig = {
             permanent: true
           },
           {
+            source: '/article/example-1',
+            destination: '/article/client-follow-up-cases',
+            permanent: true
+          },
+          {
+            source: '/article/example-2',
+            destination: '/article/foreign-trade-zero-balance',
+            permanent: true
+          },
+          {
+            source: '/article/example-3',
+            destination: '/article/google-search-syntax-guide',
+            permanent: true
+          },
+          {
+            source: '/article/example-4',
+            destination: '/article/global-procurement-system',
+            permanent: true
+          },
+          {
+            source: '/article/example-5',
+            destination: '/article/google-map-scraping-tool',
+            permanent: true
+          },
+          {
+            source: '/article/example-8',
+            destination: '/article/hs-code-smart-home-strategy',
+            permanent: true
+          },
+          {
+            source: '/article/example-9',
+            destination: '/article/sample-request-handling',
+            permanent: true
+          },
+          {
             source: '/article/example-01',
             destination: '/article/client-follow-up-cases',
             permanent: true

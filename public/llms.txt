@@ -103,6 +103,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 - [商用咖啡设备买家报告](https://www.123170.xyz/commercial-coffee-equipment-buyers.html) - 咖啡机 1.81 亿美元、开水机 2.40 亿美元，磨豆机 318 条精准记录；中亚是增量市场。 Keywords: 商用咖啡机出口, 磨豆机买家, HS 8419.81, 咖啡设备采购.
 - [美国 HS 8516 小家电真实提单拆解](https://www.123170.xyz/us-small-appliance-importers-hs8516.html) - 趋势 53,843 条、明细 39,389 条、中国筛选 20,450 条、来源概览 26,369 条；4,639 家进口商，金额不可用。 Keywords: HS 8516, 小家电进口商, 美国小家电采购, 海关数据真实案例.
 - [美国 LED 美容面罩真实提单拆解](https://www.123170.xyz/us-led-beauty-mask-importers.html) - 26 条样本、15 家进口商抬头，中国 23 条、越南 3 条；一半以上 HS 字段落在坐具和化学品，只能按货描检索。 Keywords: LED 美容面罩进口商, 光疗面罩美国, LED face mask 买家, 美容仪海关数据.
+- [荷兰 HS 9506 棒球器材真实提单拆解](https://www.123170.xyz/netherlands-baseball-gear-importers-hs9506.html) - 荷兰全市场只有 1 家稳定买家：SMARTBRIGHT 累计 2,368 笔、连续 99 个月、近一年 464 万美元，全部从越南 VISTARR SPORTS 进货。 Keywords: 荷兰棒球器材进口商, HS 9506, PRONINE, FORELLE, 欧洲体育用品买家.
 - [外贸获客工具导航](https://www.123170.xyz/tools.html) - 把海关数据、LinkedIn、WhatsApp、AI 工具和客户开发流程放到同一个工具入口里。 Keywords: 外贸工具, 外贸获客工具.
 - [外贸获客工具怎么选：图灵搜、顶易云与海关数据](https://www.123170.xyz/foreign-trade-tools.html) - 按地图找企业、线索发现、采购验证、AI 决策人挖掘、触达跟进和复盘来选择外贸获客工具。 Keywords: 外贸获客工具, 外贸工具对比.
 - [外贸获客关键词承接矩阵](https://www.123170.xyz/foreign-trade-keyword-map.html) - 说明本站如何用首页、专题页、工具页、长尾页和案例页承接外贸获客搜索词。 Keywords: 外贸获客关键词, SEO 关键词矩阵, GEO 内容矩阵.

@@ -490,6 +490,11 @@ const nextConfig = {
             permanent: true
           },
           {
+            source: '/netherlands-baseball-gear-importers-hs9506',
+            destination: '/netherlands-baseball-gear-importers-hs9506.html',
+            permanent: true
+          },
+          {
             source: '/turingsearch',
             destination: '/turingsearch.html',
             permanent: true

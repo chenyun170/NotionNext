@@ -106,8 +106,6 @@ function buildUrlset(pages, siteUrl = SITE_URL) {
       page.lastmod || page.updatedAt
         ? `<lastmod>${page.lastmod || page.updatedAt}</lastmod>`
         : null,
-      `<changefreq>${page.changefreq || 'weekly'}</changefreq>`,
-      `<priority>${page.priority || '0.7'}</priority>`,
       '</url>'
     ].filter(Boolean).join('')
   })

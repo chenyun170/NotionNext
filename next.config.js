@@ -485,6 +485,11 @@ const nextConfig = {
             permanent: true
           },
           {
+            source: '/us-led-beauty-mask-importers',
+            destination: '/us-led-beauty-mask-importers.html',
+            permanent: true
+          },
+          {
             source: '/turingsearch',
             destination: '/turingsearch.html',
             permanent: true

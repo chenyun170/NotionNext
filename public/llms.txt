@@ -125,6 +125,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 
 ## Articles
 
+- [做了一年半外贸，现在适合出去做 SOHO 吗？](https://www.123170.xyz/article/soho-ready-after-18-months) — 一年半经验想出来做 SOHO，可以开始准备，但别急着辞职。先在小公司把询盘到收款的整套流程跑完，等副业收入接近工资、手里有客户和工厂，再考虑全职。
 - [同一只保温杯卖 4.42 还是 1.07：按均价报价，两端都会丢单](https://www.123170.xyz/article/vacuum-flask-price-band-by-market) — HS 9617 全球均价 3.35 美元/只，但美国 4.42、加拿大 4.55、泰国 1.07。克重几乎一样的韩国和巴西单价差 74%，差的是认证和渠道，不是用料。
 - [客户突然砍单，是不是在换供应商？提单数据里的三个信号](https://www.123170.xyz/article/supplier-switch-signals-in-bill-of-lading) — 老客户这个月只下了三成，说是市场不好。用提单数据判断他是在缩量还是换了供应商：新增供应商首票、份额迁移、订单结构变化，三个信号各自的查法和阈值，外加四个必查的误判。
 - [货值 42 万，保证金要补 54 万：反倾销税怎么查](https://www.123170.xyz/article/anti-dumping-duty-cash-deposit-trap) — 一票 42 万美元的货，反倾销保证金要交 53.97 万。拆开美国 Commerce、CBP、ITC 的分工，按出口商和工厂分别定的税率、追溯结算，以及报价前必须查的五件事，附报价…

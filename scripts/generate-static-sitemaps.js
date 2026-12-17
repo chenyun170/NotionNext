@@ -21,11 +21,6 @@ async function main() {
     const notionEntries = await fetchNotionSitemapEntries()
     dynamicPages = [
       ...notionEntries.posts.map(post => ({ slug: post.path, lastmod: post.lastmod })),
-      ...notionEntries.tags.map(tag => ({
-        slug: `tag/${tag.name}`,
-        lastmod: tag.lastmod,
-        changefreq: 'weekly'
-      })),
       ...notionEntries.categories.map(category => ({
         slug: `category/${category.name}`,
         lastmod: category.lastmod,

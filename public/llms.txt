@@ -125,6 +125,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 
 ## Articles
 
+- [机械费到底怎么算：机加工、货代、展会三张账单，口径完全不同](https://www.123170.xyz/article/machining-cost-three-bills) — 机械费不是一个科目。机加工报价里指切削工时，货代账单里指装箱吊装，展会特装里指进馆机具。三个字三张账，口径不问清，报价就会少算，客户就会觉得你在事后加价。
 - [客户要 90 天账期：一票 30 万美元的单，放账到底吃掉多少利润](https://www.123170.xyz/article/payment-terms-90-day-credit-cost) — 30 万美元订单放账 90 天，按 6% 资金成本加 0.5% 信保，成本约 5,940 美元，占货值近 2%。毛利 8% 时吃掉四分之一，毛利 4% 时吃掉一半。账期不是面子问题…
 - [做了一年半外贸，现在适合出去做 SOHO 吗？](https://www.123170.xyz/article/soho-ready-after-18-months) — 一年半经验想出来做 SOHO，可以开始准备，但别急着辞职。先在小公司把询盘到收款的整套流程跑完，等副业收入接近工资、手里有客户和工厂，再考虑全职。
 - [同一只保温杯卖 4.42 还是 1.07：按均价报价，两端都会丢单](https://www.123170.xyz/article/vacuum-flask-price-band-by-market) — HS 9617 全球均价 3.35 美元/只，但美国 4.42、加拿大 4.55、泰国 1.07。克重几乎一样的韩国和巴西单价差 74%，差的是认证和渠道，不是用料。

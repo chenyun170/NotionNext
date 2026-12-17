@@ -670,7 +670,24 @@ const nextConfig = {
             headers: [
               { key: 'Cache-Control', value: 'no-store, max-age=0' }
             ]
-          }
+          },
+          {
+            // Sitemap files stay crawlable but must not be indexed as pages
+            source: '/sitemap.xml',
+            headers: [{ key: 'X-Robots-Tag', value: 'noindex' }]
+          },
+          {
+            source: '/sitemap-index.xml',
+            headers: [{ key: 'X-Robots-Tag', value: 'noindex' }]
+          },
+          {
+            source: '/sitemap-core.xml',
+            headers: [{ key: 'X-Robots-Tag', value: 'noindex' }]
+          },
+          {
+            source: '/sitemap.txt',
+            headers: [{ key: 'X-Robots-Tag', value: 'noindex' }]
+          }
         ]
       },
   webpack: (config, { dev, isServer, webpack }) => {

@@ -6,8 +6,8 @@ import {
 } from '@/lib/promo/toolPromotions'
 
 describe('toolPromotions', () => {
-  it('shows Double 11 campaign items before the deadline', () => {
-    const beforeDeadline = new Date('2026-11-25T10:00:00+08:00')
+  it('shows the new year campaign items before the deadline', () => {
+    const beforeDeadline = new Date('2026-12-20T10:00:00+08:00')
     const result = getActiveToolPromotions(beforeDeadline)
 
     expect(result.hasLiveCampaign).toBe(true)
@@ -15,12 +15,12 @@ describe('toolPromotions', () => {
 
     const turing = result.items.find(item => item.id === 'turingsearch')
     expect(turing.mode).toBe('campaign')
-    expect(turing.href).toContain('20261111tls')
-    expect(turing.badge).toBe('双十一活动')
+    expect(turing.href).toContain('20261215tls')
+    expect(turing.badge).toBe('跨年优惠')
   })
 
   it('automatically falls back to evergreen software trials after the deadline', () => {
-    const afterDeadline = new Date('2026-12-01T00:00:01+08:00')
+    const afterDeadline = new Date('2027-01-01T00:00:01+08:00')
     const result = getActiveToolPromotions(afterDeadline)
 
     expect(result.hasLiveCampaign).toBe(false)

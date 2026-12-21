@@ -5,7 +5,7 @@
 - Site: https://www.123170.xyz
 - Author: 外贸获客情报局
 - Language: zh-CN
-- Updated: 2026-12-18
+- Updated: 2026-12-21
 - Sitemap: https://www.123170.xyz/sitemap.xml
 - Core sitemap: https://www.123170.xyz/sitemap-core.xml
 - RSS: https://www.123170.xyz/rss/feed.xml
@@ -125,6 +125,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 
 ## Articles
 
+- [客户下单后又改单，这笔钱到底谁出？我算了五次改单的真实成本](https://www.123170.xyz/article/order-change-cost-breakdown) — 改包装、改数量、改规格、砍单，四类改单的真实成本拆开算：材料、工时、换型停机、舱位，哪些该收、哪些该免。
 - [客户要你降 5%，先算清楚这 5% 从哪来](https://www.123170.xyz/article/price-negotiation-5-percent-margin-math) — 10 万美元订单降 5% 就是 5,000 美元，毛利 13% 时等于砍掉 38% 利润；要靠量补回来得 +16.7% 到 +62.5%。这篇给一张成本拆解表、三条可谈的路，和一封…
 - [第一次去海外参展：8 万预算怎么分，展后 30 天怎么跟](https://www.123170.xyz/article/first-overseas-trade-show-budget-and-followup) — 欧洲 9 平方米标摊，连人带样品落地 8 到 14 万；毛利 15% 时，一次展要 3 单才当年回本。这篇给一张预算表、展前 60 天动作、现场记录法、展后 30 天四步跟进和一张…
 - [小外贸公司别只等平台询盘：每周五小时，搭一条自己的客户来源](https://www.123170.xyz/article/small-company-lead-source-five-hours) — 平台一条询盘 100–300 元，主动开发一条有效线索 35–50 元。五小时周计划、五条渠道分工、11 个客户字段、一封能发的开发信，六到十人的小公司照着做就能跑起来。

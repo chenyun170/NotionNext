@@ -9,7 +9,7 @@ const Logo = ({ compact = false }) => {
       href='/'
       className='group inline-flex items-center gap-2.5 text-left no-underline'
     >
-      <div className='relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-stone-200/80 bg-white shadow-xs transition-transform duration-200 group-hover:scale-105 dark:border-stone-700/80 dark:bg-stone-800'>
+      <div className='relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-stone-200/80 bg-white shadow-sm transition-transform duration-200 group-hover:scale-105 dark:border-stone-700/80 dark:bg-stone-800'>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src='/logo.png'
@@ -23,8 +23,8 @@ const Logo = ({ compact = false }) => {
           <span>外贸获客情报局</span>
         </div>
         {!compact && (
-          <div className='text-[10px] font-medium tracking-[0.12em] text-stone-400 dark:text-stone-500'>
-            123170.XYZ · 实战情报
+          <div className='text-xs font-medium tracking-[0.06em] text-stone-600 dark:text-stone-400'>
+            123170.xyz · 实战情报
           </div>
         )}
       </div>

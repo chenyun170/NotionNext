@@ -2,7 +2,7 @@
 const Style = () => {
   return <style jsx global>{`
     :root {
-        --fuka-bg: #f7f5f1;
+        --fuka-bg: #f7f6f2;
         --fuka-dark-bg: #131210;
         --fuka-item-gap: 1.5rem;
         --fuka-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -34,25 +34,26 @@ const Style = () => {
     }
 
     #theme-fukasawa {
-        --fuka-bg: #f7f5f1;
+        --fuka-bg: #f7f6f2;
         --fuka-surface: #ffffff;
-        --fuka-surface-soft: #f5f3ef;
-        --fuka-border: rgba(28, 25, 23, 0.08);
-        --fuka-line: #e7e5e4;
+        --fuka-surface-soft: #eeece6;
+        --fuka-border: rgba(24, 24, 23, 0.10);
+        --fuka-line: #e4e1d9;
         --fuka-track: #a8a29e;
-        --fuka-text: #1c1917;
-        --fuka-ink: #1c1917;
+        --fuka-text: #181817;
+        --fuka-ink: #181817;
         --fuka-ink-soft: #292524;
-        --fuka-muted: #6b635b;
-        /* 品牌主色：深墨绿 */
+        --fuka-muted: #524d47;
+        /* 品牌主色：深墨绿（克制单主色 + 哑光深色锚点） */
         --fuka-accent: #1c5a4a;
         --fuka-accent-hover: #14453a;
+        --fuka-accent-deep: #16382f;
         --fuka-accent-ink: #1c5a4a;
         --fuka-accent-ink-hover: #14453a;
         --fuka-accent-soft: #e8f0ec;
         --fuka-accent-line: #c3d6cd;
-        --fuka-shadow: 0 1px 3px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.03);
-        --fuka-title-font: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif;
+        --fuka-shadow: 0 1px 3px rgba(24, 24, 23, 0.04), 0 8px 24px rgba(24, 24, 23, 0.03);
+        --fuka-title-font: 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, 'PingFang SC', serif;
         --fuka-body-font: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif;
     }
 
@@ -73,15 +74,22 @@ const Style = () => {
     #theme-fukasawa {
         font-family: var(--fuka-body-font);
         font-feature-settings: "tnum";
+        font-size: 15px;
+        line-height: 1.65;
+        padding-bottom: 4.5rem;
     }
 
     #theme-fukasawa h1,
+    #theme-fukasawa h2.editorial-heading {
+        font-family: var(--fuka-title-font);
+        letter-spacing: -0.015em;
+    }
+
     #theme-fukasawa h2,
     #theme-fukasawa h3,
     #theme-fukasawa h4,
     #theme-fukasawa .notion-h {
-        font-family: var(--fuka-title-font);
-        letter-spacing: -0.015em;
+        letter-spacing: -0.012em;
     }
 
     /* 文章主体阅读宽度与排版 */

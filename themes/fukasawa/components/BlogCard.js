@@ -23,7 +23,7 @@ const BlogCard = ({ post, showSummary, featured = false }) => {
 
   return (
     <article
-      className={`group flex h-full w-full overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1c5a4a]/40 hover:shadow-lg dark:border-stone-800 dark:bg-[#1c1a17] dark:hover:border-[#3fa383]/50 ${
+      className={`group flex h-full w-full overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1c5a4a]/40 hover:shadow-lg dark:border-stone-800 dark:bg-[#1c1a17] dark:hover:border-[#3fa383]/50 ${
         featured ? 'flex-col md:flex-row' : 'flex-col'
       }`}
     >
@@ -50,23 +50,37 @@ const BlogCard = ({ post, showSummary, featured = false }) => {
       ) : (
         <SmartLink
           href={post?.href}
-          className={`relative flex shrink-0 cursor-pointer flex-col justify-between overflow-hidden border-b border-stone-200/70 bg-[#f4f1ea] p-5 dark:border-stone-800 dark:bg-[#171512] ${
+          className={`relative flex shrink-0 cursor-pointer flex-col justify-between overflow-hidden p-5 ${
             featured
-              ? 'aspect-[3/2] w-full md:aspect-auto md:w-[55%] md:border-b-0 md:border-r'
-              : 'aspect-[3/2] w-full'
+              ? 'aspect-[3/2] w-full bg-[#16382f] text-[#f4f4f1] md:aspect-auto md:w-[46%] md:p-7'
+              : 'border-b border-stone-200/70 bg-[#eeece6] dark:border-stone-800 dark:bg-[#171512]'
           }`}
         >
           <div className='flex items-center justify-between gap-2'>
-            <span className='inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
-              <span className='h-1.5 w-1.5 rounded-full bg-[#1c5a4a] dark:bg-[#6bc4a6]' />
-              {featured ? 'FEATURED BRIEF' : 'FIELD REPORT'}
+            <span
+              className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] ${
+                featured
+                  ? 'text-[#b7d0c6]'
+                  : 'text-[#1c5a4a] dark:text-[#6bc4a6]'
+              }`}
+            >
+              {featured ? '本期精选' : post.category || '实战笔记'}
+            </span>
+            <span
+              className={`font-mono text-xs tabular-nums ${
+                featured ? 'text-[#c4dad1]' : 'text-stone-600 dark:text-stone-400'
+              }`}
+            >
+              {post.publishDay || ''}
             </span>
           </div>
-          <div className='mt-auto border-l-2 border-[#1c5a4a]/60 pl-3 dark:border-[#6bc4a6]/60'>
-            <p className='line-clamp-2 text-sm font-bold leading-snug text-stone-800 dark:text-stone-200'>
-              {post.title}
-            </p>
-          </div>
+          {featured && (
+            <div className='mt-auto border-l-2 border-white/40 pl-3.5'>
+              <p className='line-clamp-3 text-base font-bold leading-snug text-white lg:text-lg'>
+                {post.title}
+              </p>
+            </div>
+          )}
         </SmartLink>
       )}
 
@@ -75,14 +89,14 @@ const BlogCard = ({ post, showSummary, featured = false }) => {
         {(featured || post.category) && (
           <div className='mb-2.5 flex flex-wrap items-center gap-2'>
             {featured && (
-              <span className='rounded-full bg-[#1c5a4a] px-2.5 py-0.5 text-[11px] font-bold text-white shadow-xs dark:bg-[#1c5a4a]'>
+              <span className='rounded-full bg-[#1c5a4a] px-2.5 py-0.5 text-xs font-bold text-white shadow-sm dark:bg-[#1c5a4a]'>
                 精选导读
               </span>
             )}
             {post.category && (
               <SmartLink
                 href={`/category/${encodeURIComponent(post.category)}`}
-                className='inline-flex items-center rounded-full bg-[#e8f0ec] px-2.5 py-0.5 text-[11px] font-semibold text-[#1c5a4a] no-underline transition hover:bg-[#1c5a4a] hover:text-white dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'
+                className='inline-flex items-center rounded-full bg-[#e8f0ec] px-2.5 py-0.5 text-xs font-semibold text-[#1c5a4a] no-underline transition hover:bg-[#1c5a4a] hover:text-white dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'
               >
                 {post.category}
               </SmartLink>
@@ -106,8 +120,8 @@ const BlogCard = ({ post, showSummary, featured = false }) => {
 
         {(!showPreview || showSummary) && post.summary && (
           <p
-            className={`mb-4 text-[13.5px] leading-6 text-stone-500 dark:text-stone-300 ${
-              featured ? 'line-clamp-3 lg:text-sm' : 'line-clamp-2'
+            className={`mb-4 text-sm leading-6 text-stone-600 dark:text-stone-300 ${
+              featured ? 'line-clamp-3' : 'line-clamp-2'
             }`}
           >
             {post.summary}

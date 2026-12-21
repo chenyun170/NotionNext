@@ -1,6 +1,6 @@
 import Collapse from '@/components/Collapse'
 import dynamic from 'next/dynamic'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useGlobal } from '@/lib/global'
 import useActiveToolPromotions from '@/hooks/useActiveToolPromotions'
 import {
@@ -25,8 +25,28 @@ const Header = props => {
   const [showToolsInMenu, setShowToolsInMenu] = useState(false)
   const promoData = useActiveToolPromotions()
   const [isSearchActive, setSearchActive] = useState(false)
+  const [bannerIndex, setBannerIndex] = useState(0)
   const collapseRef = useRef(null)
   const searchInputRef = useRef(null)
+
+  const bannerItems = promoData?.bannerItems || []
+  const bannerCount = bannerItems.length
+  const safeBannerIndex = bannerCount > 0 ? bannerIndex % bannerCount : 0
+  const activeBannerItem = bannerCount > 0 ? bannerItems[safeBannerIndex] : null
+
+  // 手机端多条活动同样单条轮播，避免挤压首屏高度
+  useEffect(() => {
+    if (bannerCount <= 1) return
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    const timer = window.setInterval(() => {
+      setBannerIndex(prev => (prev + 1) % bannerCount)
+    }, 5000)
+    return () => window.clearInterval(timer)
+  }, [bannerCount])
 
   const toggleMenuOpen = () => {
     const nextOpen = !isOpen
@@ -44,43 +64,53 @@ const Header = props => {
 
   return (
     <div id='top-nav' className='sticky top-0 z-50 block md:hidden'>
-      {/* 1. 顶部活动 / 软件试用软推条 */}
-      {promoData?.bannerItems?.length > 0 && (
-        <div className='border-b border-stone-200/80 bg-[#f2efe9] px-3 py-1.5 text-stone-700 dark:border-stone-800 dark:bg-[#1a1815] dark:text-stone-200'>
-          <div className='no-scrollbar flex items-center gap-2 overflow-x-auto'>
+      {/* 1. 顶部单条活动 / 免费查询公告（多条活动每 5 秒轮播，可点右侧切换） */}
+      {activeBannerItem && (
+        <div className='border-b border-stone-200/80 bg-[#eeece6] px-3.5 py-1.5 text-stone-800 dark:border-stone-800 dark:bg-[#1a1815] dark:text-stone-200'>
+          <div className='flex items-center justify-between gap-2'>
             <span
-              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+              className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-bold ${
                 promoData.hasLiveCampaign
-                  ? 'bg-[#b97a52]/15 text-[#9a5833] dark:text-[#e8c9a8]'
-                  : 'bg-[#1c5a4a]/10 text-[#1c5a4a] dark:text-[#6bc4a6]'
+                  ? 'border-[#ecc9c2] bg-[#f9ece9] text-[#a63a2b] dark:border-[#7a3b33] dark:bg-[#b44032]/20 dark:text-[#f29f93]'
+                  : 'border-transparent bg-[#1c5a4a]/10 text-[#1c5a4a] dark:bg-[#1c5a4a]/30 dark:text-[#6bc4a6]'
               }`}
             >
-              {promoData.hasLiveCampaign ? '限时活动' : '软件试用'}
+              {promoData.hasLiveCampaign ? '限时活动' : '免费查询'}
             </span>
-            {promoData.bannerItems.map(item => (
-              <a
-                key={item.id}
-                href={item.href}
-                target={item.isExternal ? '_blank' : undefined}
-                rel={item.isExternal ? 'sponsored noopener noreferrer' : undefined}
-                onClick={() => {
-                  if (item.id === 'oraskl') {
-                    trackCustomsDataSkillClick(`mobile_${item.trackSource}`)
-                  } else {
-                    trackToolOutboundClick({
-                      source: `mobile_${item.trackSource}`,
-                      target: item.href,
-                      tool: item.tool,
-                      sourceGroup: 'activity'
-                    })
-                  }
-                }}
-                className='inline-flex shrink-0 items-center gap-1 rounded-full border border-stone-200/90 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-stone-700 no-underline dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200'
+            <a
+              key={activeBannerItem.id}
+              href={activeBannerItem.href}
+              target={activeBannerItem.isExternal ? '_blank' : undefined}
+              rel={activeBannerItem.isExternal ? 'sponsored noopener noreferrer' : undefined}
+              onClick={() => {
+                if (activeBannerItem.id === 'oraskl') {
+                  trackCustomsDataSkillClick(`mobile_${activeBannerItem.trackSource}`)
+                } else {
+                  trackToolOutboundClick({
+                    source: `mobile_${activeBannerItem.trackSource}`,
+                    target: activeBannerItem.href,
+                    tool: activeBannerItem.tool,
+                    sourceGroup: 'activity'
+                  })
+                }
+              }}
+              className='inline-flex min-h-[36px] min-w-0 flex-1 items-center justify-between gap-1.5 text-xs font-semibold text-stone-800 no-underline dark:text-stone-100'
+            >
+              <span className='truncate'>{activeBannerItem.bannerShortText}</span>
+              <span className='shrink-0 text-[#1c5a4a] dark:text-[#6bc4a6]'>
+                查看 →
+              </span>
+            </a>
+            {bannerCount > 1 && (
+              <button
+                type='button'
+                onClick={() => setBannerIndex(prev => (prev + 1) % bannerCount)}
+                aria-label={`切换下一条活动（当前第 ${safeBannerIndex + 1} 条，共 ${bannerCount} 条）`}
+                className='inline-flex min-h-[36px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-stone-300/70 bg-white/80 px-2 font-mono text-xs tabular-nums text-stone-600 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300'
               >
-                <span>{item.bannerShortText}</span>
-                <i className='fas fa-arrow-right text-[9px] text-[#1c5a4a] dark:text-[#6bc4a6]' />
-              </a>
-            ))}
+                {safeBannerIndex + 1}/{bannerCount}
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -94,32 +124,32 @@ const Header = props => {
           <div className='flex-none'>
             <Logo {...props} compact />
           </div>
-          <div className='flex items-center justify-end gap-1 dark:text-stone-200'>
+          <div className='flex items-center justify-end gap-0.5 dark:text-stone-200'>
             <button
               type='button'
               onClick={toggleDarkMode}
               aria-label={isDarkMode ? '切换日间模式' : '切换夜间模式'}
-              className='flex h-9 w-9 items-center justify-center rounded-lg text-stone-600 transition-colors hover:bg-stone-200/60 dark:text-stone-300 dark:hover:bg-stone-800'
+              className='flex h-11 w-11 items-center justify-center rounded-lg text-stone-700 transition-colors hover:bg-stone-200/60 dark:text-stone-200 dark:hover:bg-stone-800'
             >
-              <i className={`fas ${isDarkMode ? 'fa-sun' : 'fa-moon'} text-sm`} />
+              <i className={`fas ${isDarkMode ? 'fa-sun' : 'fa-moon'} text-base`} />
             </button>
             <button
               type='button'
               onClick={openSearch}
               aria-label='打开搜索'
-              className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-stone-200/60 dark:hover:bg-stone-800 ${
+              className={`flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-stone-200/60 dark:hover:bg-stone-800 ${
                 isSearchActive && isOpen
                   ? 'bg-[#e8f0ec] text-[#1c5a4a] dark:bg-[#1c5a4a]/30 dark:text-[#6bc4a6]'
-                  : 'text-stone-600 dark:text-stone-200'
+                  : 'text-stone-700 dark:text-stone-200'
               }`}
             >
-              <i className='fas fa-search text-sm' />
+              <i className='fas fa-search text-base' />
             </button>
             <button
               type='button'
               aria-label={isOpen ? '关闭菜单' : '打开菜单'}
               onClick={toggleMenuOpen}
-              className='flex h-9 w-9 items-center justify-center rounded-lg text-lg text-stone-700 transition-colors hover:bg-stone-200/60 dark:text-stone-200 dark:hover:bg-stone-800'
+              className='flex h-11 w-11 items-center justify-center rounded-lg text-lg text-stone-800 transition-colors hover:bg-stone-200/60 dark:text-stone-100 dark:hover:bg-stone-800'
             >
               {isOpen ? <i className='fas fa-times' /> : <i className='fas fa-bars' />}
             </button>
@@ -134,16 +164,16 @@ const Header = props => {
             </div>
 
             <div className='mb-3 flex items-center justify-between px-1'>
-              <span className='text-[11px] font-bold uppercase tracking-[0.16em] text-stone-400'>
+              <span className='text-xs font-bold uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400'>
                 站内导航
               </span>
               <button
                 type='button'
                 onClick={() => setShowToolsInMenu(prev => !prev)}
-                className='inline-flex items-center gap-1 rounded-md border border-stone-200 px-2 py-1 text-[11px] font-semibold text-[#1c5a4a] dark:border-stone-700 dark:text-[#6bc4a6]'
+                className='inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-stone-200 px-3 py-1.5 text-xs font-semibold text-[#1c5a4a] dark:border-stone-700 dark:text-[#6bc4a6]'
               >
-                <i className='fas fa-calculator text-[10px]' />
-                {showToolsInMenu ? '收起工具台' : '外贸工具台'}
+                <i className='fas fa-calculator text-xs' />
+                {showToolsInMenu ? '收起计算器' : '外贸计算器'}
               </button>
             </div>
 

@@ -11,7 +11,7 @@ const SkillSearchPromo = ({ keyword, forceShow = false }) => {
 
   return (
     <section
-      className='mb-6 overflow-hidden rounded-2xl border border-[#c3d6cd] bg-[#f4f8f6] shadow-xs dark:border-[#2d6f5d] dark:bg-[#1c5a4a]/15'
+      className='mb-6 overflow-hidden rounded-2xl border border-[#c3d6cd] bg-[#f4f8f6] shadow-sm dark:border-[#2d6f5d] dark:bg-[#1c5a4a]/15'
       aria-labelledby='customs-data-skill-search-title'
     >
       <div className='grid gap-0 lg:grid-cols-[minmax(0,1fr)_230px]'>

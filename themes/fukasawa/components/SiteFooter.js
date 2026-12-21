@@ -59,7 +59,7 @@ const SiteFooter = () => {
           <div className='grid grid-cols-2 gap-x-10 gap-y-6 sm:grid-cols-3'>
             {SECTIONS.map(section => (
               <div key={section.title}>
-                <div className='mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-stone-400 dark:text-stone-500'>
+                <div className='mb-3 text-xs font-bold uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400'>
                   {section.title}
                 </div>
                 <ul className='space-y-2'>

@@ -101,7 +101,7 @@ const FloatButton = ({ onOpenChat }) => {
               type='button'
               aria-label='关闭资料包浮窗'
               onClick={dismissGift}
-              className='flex h-6 w-6 items-center justify-center rounded-full text-xs text-stone-400 transition hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800 dark:hover:text-stone-200'
+              className='flex h-9 w-9 items-center justify-center rounded-full text-xs text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200'
             >
               <i className='fas fa-times' />
             </button>
@@ -138,7 +138,7 @@ const FloatButton = ({ onOpenChat }) => {
             type='button'
             onClick={scrollToTop}
             aria-label='返回顶部'
-            className='relative flex h-10 w-10 items-center justify-center rounded-full border border-stone-200/90 bg-white/95 text-stone-600 shadow-md backdrop-blur-md transition hover:border-stone-300 hover:text-stone-900 dark:border-stone-700 dark:bg-stone-900/95 dark:text-stone-300'
+            className='relative flex h-11 w-11 items-center justify-center rounded-full border border-stone-200/90 bg-white/95 text-stone-700 shadow-md backdrop-blur-md transition hover:border-stone-300 hover:text-stone-900 dark:border-stone-700 dark:bg-stone-900/95 dark:text-stone-300 sm:h-10 sm:w-10'
           >
             <svg className='absolute inset-0 h-full w-full -rotate-90' viewBox='0 0 40 40'>
               <circle
@@ -171,7 +171,7 @@ const FloatButton = ({ onOpenChat }) => {
             type='button'
             onClick={() => setShowPopup(prev => !prev)}
             aria-label='外贸资料包与微信联系'
-            className={`flex h-10 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold shadow-md backdrop-blur-md transition ${
+            className={`flex h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold shadow-md backdrop-blur-md transition sm:h-10 sm:px-3 ${
               showPopup
                 ? 'border-[#1c5a4a] bg-[#1c5a4a] text-white'
                 : 'border-stone-200/90 bg-white/95 text-stone-700 hover:border-[#1c5a4a]/50 hover:text-[#1c5a4a] dark:border-stone-700 dark:bg-stone-900/95 dark:text-stone-200'
@@ -187,7 +187,7 @@ const FloatButton = ({ onOpenChat }) => {
             type='button'
             onClick={onOpenChat}
             aria-label='打开 AI 参谋'
-            className='ai-assistant-btn inline-flex h-10 items-center gap-2 rounded-full border border-[#e8c9a8]/80 bg-gradient-to-br from-[#d29a63] to-[#b97a52] px-4 text-xs font-bold text-white shadow-lg transition hover:scale-[1.03] hover:from-[#c98a58] hover:to-[#a96a45] active:scale-95'
+            className='ai-assistant-btn inline-flex h-11 items-center gap-2 rounded-full border border-[#14453a] bg-[#16382f] px-4 text-xs font-bold text-white shadow-lg transition hover:bg-[#1c5a4a] active:scale-95 sm:h-10'
           >
             <i className='fas fa-robot text-sm' />
             <span>AI 参谋</span>

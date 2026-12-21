@@ -3,7 +3,7 @@ import WWAds from '@/components/WWAds'
 import SmartLink from '@/components/SmartLink'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
-import { Fragment, useMemo } from 'react'
+import { Fragment, useMemo, useState } from 'react'
 import BlogCard from './BlogCard'
 import BlogPostListEmpty from './BlogListEmpty'
 import PaginationSimple from './PaginationSimple'
@@ -17,6 +17,7 @@ const BlogListPage = ({
   showInlineAd = false
 }) => {
   const { NOTION_CONFIG } = useGlobal()
+  const [mobileExpanded, setMobileExpanded] = useState(false)
   const resolvedPostsPerPage =
     Number.parseInt(postsPerPage || siteConfig('POSTS_PER_PAGE', 12, NOTION_CONFIG), 10) || 12
   const totalPage = Math.ceil((postCount || posts.length) / resolvedPostsPerPage)
@@ -47,10 +48,10 @@ const BlogListPage = ({
     <div className='w-full'>
       <div className='mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between'>
         <div>
-          <div className='text-[11px] font-bold uppercase tracking-[0.16em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+          <div className='text-xs font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
             INTELLIGENCE BRIEFINGS
           </div>
-          <h2 className='mt-1 text-xl font-bold tracking-tight text-stone-950 dark:text-stone-50 sm:text-2xl'>
+          <h2 className='editorial-heading mt-1 text-xl font-bold tracking-tight text-stone-950 dark:text-stone-50 sm:text-2xl'>
             最新实战文章
           </h2>
         </div>
@@ -83,9 +84,16 @@ const BlogListPage = ({
         {filterPosts.map((post, index) => {
           const isFeatured =
             Number(page) === 1 && index === 0 && filterPosts.length > 3
+          const hideInitiallyOnMobile =
+            showInlineAd &&
+            Number(page) === 1 &&
+            !mobileExpanded &&
+            index >= 4
           return (
             <Fragment key={post.id}>
-              <div className={`flex min-w-0 ${isFeatured ? 'md:col-span-2 xl:col-span-2' : ''}`}>
+              <div
+                className={`min-w-0 ${hideInitiallyOnMobile ? 'hidden md:flex' : 'flex'} ${isFeatured ? 'md:col-span-2 xl:col-span-2' : ''}`}
+              >
                 <BlogCard index={index} post={post} siteInfo={siteInfo} featured={isFeatured} />
               </div>
               {showInlineAd &&
@@ -106,6 +114,21 @@ const BlogListPage = ({
           </div>
         )}
       </div>
+
+      {showInlineAd &&
+        Number(page) === 1 &&
+        !mobileExpanded &&
+        filterPosts.length > 4 && (
+          <div className='mt-6 flex justify-center md:hidden'>
+            <button
+              type='button'
+              onClick={() => setMobileExpanded(true)}
+              className='inline-flex min-h-[44px] items-center justify-center rounded-xl border border-stone-300 bg-white px-6 text-sm font-semibold text-stone-800 transition hover:border-[#1c5a4a] hover:text-[#1c5a4a] dark:border-stone-700 dark:bg-[#1c1a17] dark:text-stone-200'
+            >
+              展开更多文章（剩余 {filterPosts.length - 4} 篇）
+            </button>
+          </div>
+        )}
 
       <div className='flex justify-center py-10'>
         <PaginationSimple page={page} showNext={showNext} />

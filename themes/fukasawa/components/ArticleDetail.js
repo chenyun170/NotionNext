@@ -78,7 +78,7 @@ export default function ArticleDetail(props) {
           <article
             itemScope
             itemType='https://schema.org/BlogPosting'
-            className='overflow-hidden rounded-2xl border border-stone-200/90 bg-white px-5 py-7 shadow-xs dark:border-stone-800 dark:bg-[#1c1a17] sm:px-8 sm:py-9 lg:px-10 lg:py-10'
+            className='overflow-hidden rounded-2xl border border-stone-200/90 bg-white px-5 py-7 shadow-sm dark:border-stone-800 dark:bg-[#1c1a17] sm:px-8 sm:py-9 lg:px-10 lg:py-10'
           >
             <meta itemProp='datePublished' content={post?.publishDate} />
             <meta
@@ -180,7 +180,7 @@ export default function ArticleDetail(props) {
 
           {post?.type === 'Post' && <ArticleAround prev={prev} next={next} />}
 
-          <div className='mt-6 w-full overflow-x-hidden rounded-2xl border border-stone-200/90 bg-white px-4 py-6 shadow-xs dark:border-stone-800 dark:bg-[#1c1a17] sm:px-8'>
+          <div className='mt-6 w-full overflow-x-hidden rounded-2xl border border-stone-200/90 bg-white px-4 py-6 shadow-sm dark:border-stone-800 dark:bg-[#1c1a17] sm:px-8'>
             <Comment frontMatter={post} />
           </div>
         </div>
@@ -189,7 +189,7 @@ export default function ArticleDetail(props) {
         <aside className='hidden space-y-5 lg:sticky lg:top-28 lg:block print:hidden'>
           {hasToc && <Catalog toc={post.toc} />}
 
-          <div className='rounded-2xl border border-stone-200/90 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-[#1c1a17]'>
+          <div className='rounded-2xl border border-stone-200/90 bg-white p-4 shadow-sm dark:border-stone-800 dark:bg-[#1c1a17]'>
             <div className='mb-3 flex items-center justify-between'>
               <span className='text-[11px] font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
                 {promoData.hasLiveCampaign ? '限时工具活动' : '软件免费试用'}

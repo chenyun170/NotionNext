@@ -57,26 +57,24 @@ const Announcement = ({ post, className = '' }) => {
   return (
     <section
       aria-label={promoData.sectionTitle}
-      className={`rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-[#1c1a17] sm:p-6 ${className}`}
+      className={`rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm dark:border-stone-800 dark:bg-[#1c1a17] sm:p-6 ${className}`}
     >
       <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
         <div className='flex items-center gap-2.5'>
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold ${
               promoData.hasLiveCampaign
-                ? 'bg-[#b97a52]/15 text-[#9a5833] dark:bg-[#d29a63]/20 dark:text-[#e8c9a8]'
-                : 'bg-[#e8f0ec] text-[#1c5a4a] dark:bg-[#1c5a4a]/30 dark:text-[#6bc4a6]'
+                ? 'border-[#ecc9c2] bg-[#f9ece9] text-[#a63a2b] dark:border-[#7a3b33] dark:bg-[#b44032]/20 dark:text-[#f29f93]'
+                : 'border-transparent bg-[#e8f0ec] text-[#1c5a4a] dark:bg-[#1c5a4a]/30 dark:text-[#6bc4a6]'
             }`}
           >
-            <i
-              className={`fas ${promoData.hasLiveCampaign ? 'fa-bolt' : 'fa-flask'} text-[10px]`}
-            />
+            <i className={`fas ${promoData.hasLiveCampaign ? 'fa-bolt' : 'fa-flask'} text-xs`} />
             {promoData.hasLiveCampaign ? '限时工具活动' : '软件免费试用'}
           </span>
           <h2 className='text-base font-bold text-stone-900 dark:text-stone-100'>
             {promoData.sectionTitle}
           </h2>
-          <span className='hidden text-xs text-stone-500 dark:text-stone-400 md:inline'>
+          <span className='hidden text-xs text-stone-600 dark:text-stone-400 md:inline'>
             · {promoData.sectionSubtitle}
           </span>
         </div>
@@ -86,7 +84,7 @@ const Announcement = ({ post, className = '' }) => {
           onClick={handleDismiss}
           aria-label='收起推荐'
           title='24 小时内不再显示'
-          className='inline-flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 text-xs text-stone-400 transition hover:bg-stone-100 hover:text-stone-700 dark:border-stone-700 dark:hover:bg-stone-800 dark:hover:text-stone-200'
+          className='inline-flex h-11 w-11 items-center justify-center rounded-full border border-stone-200 text-xs text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 dark:border-stone-700 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200 sm:h-9 sm:w-9'
         >
           <i className='fas fa-times' />
         </button>
@@ -107,16 +105,16 @@ const Announcement = ({ post, className = '' }) => {
                   {item.name}
                 </span>
                 <span
-                  className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                     item.mode === 'campaign'
-                      ? 'bg-[#b97a52]/15 text-[#9a5833] dark:text-[#e8c9a8]'
-                      : 'bg-stone-200/70 text-stone-600 dark:bg-stone-800 dark:text-stone-300'
+                      ? 'border border-[#ecc9c2] bg-[#f9ece9] text-[#a63a2b] dark:border-[#7a3b33] dark:bg-[#b44032]/20 dark:text-[#f29f93]'
+                      : 'bg-stone-200/80 text-stone-700 dark:bg-stone-800 dark:text-stone-300'
                   }`}
                 >
-                  {item.badge}
+                  {item.mode === 'campaign' ? '限时特惠' : item.badge}
                 </span>
               </div>
-              <p className='text-xs leading-6 text-stone-600 dark:text-stone-400'>
+              <p className='text-[13px] leading-6 text-stone-600 dark:text-stone-300'>
                 {item.description}
               </p>
             </div>
@@ -148,13 +146,13 @@ const Announcement = ({ post, className = '' }) => {
         ))}
       </div>
 
-      <p className='mt-3 text-[11px] text-stone-400 dark:text-stone-500'>
+      <p className='mt-3 text-xs text-stone-600 dark:text-stone-400'>
         说明：含合作伙伴推广或试用入口，建议先用免费试用和海关数据交叉验证再按需采购。
       </p>
 
       {post?.blockMap && (
         <div className='mt-4 border-t border-stone-200/80 pt-4 dark:border-stone-800'>
-          <div className='mb-2 text-[11px] font-bold uppercase tracking-widest text-stone-400'>
+          <div className='mb-2 text-xs font-bold uppercase tracking-widest text-stone-500 dark:text-stone-400'>
             <i className='fas fa-bullhorn mr-2' />
             {locale.COMMON.ANNOUNCEMENT}
           </div>

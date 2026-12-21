@@ -75,7 +75,7 @@ const SidebarTools = () => {
   return (
     <div className='flex flex-col gap-3 text-xs'>
       {/* 顶部状态：天气与汇率 */}
-      <div className='flex items-center justify-between border-b border-stone-200/80 pb-2 text-[11px] font-medium text-stone-500 dark:border-stone-800 dark:text-stone-400'>
+      <div className='flex items-center justify-between border-b border-stone-200/80 pb-2 text-xs font-medium text-stone-600 dark:border-stone-800 dark:text-stone-400'>
         <span>
           📍 {weather.city} {weather.text} {weather.temp}°C
         </span>
@@ -92,7 +92,7 @@ const SidebarTools = () => {
             className='flex flex-col items-center rounded-lg border border-stone-200/80 bg-stone-50 py-1.5 dark:border-stone-800 dark:bg-stone-800/40'
           >
             <span
-              className={`text-[10px] font-semibold ${
+              className={`text-xs font-semibold ${
                 v.work
                   ? 'text-[#1c5a4a] dark:text-[#6bc4a6]'
                   : 'text-stone-400 dark:text-stone-500'
@@ -119,10 +119,10 @@ const SidebarTools = () => {
             key={m.k}
             type='button'
             onClick={() => setCalcMode(m.k)}
-            className={`rounded-md py-1.5 text-[11px] font-semibold transition ${
+            className={`rounded-md py-1.5 text-xs font-semibold transition ${
               calcMode === m.k
-                ? 'bg-white text-[#1c5a4a] shadow-xs dark:bg-stone-700 dark:text-[#6bc4a6]'
-                : 'text-stone-500 hover:text-stone-800 dark:text-stone-400'
+                ? 'bg-white text-[#1c5a4a] shadow-sm dark:bg-stone-700 dark:text-[#6bc4a6]'
+                : 'text-stone-600 hover:text-stone-900 dark:text-stone-400'
             }`}
           >
             {m.label}
@@ -151,7 +151,7 @@ const SidebarTools = () => {
                 />
               ))}
             </div>
-            <div className='flex items-center justify-between rounded-lg bg-stone-50 px-2.5 py-1.5 text-[11px] dark:bg-stone-800/50'>
+            <div className='flex items-center justify-between rounded-lg bg-stone-50 px-2.5 py-1.5 text-xs dark:bg-stone-800/50'>
               <span className='font-mono font-bold text-stone-800 dark:text-stone-100'>
                 合计 {totalCBM} m³
               </span>
@@ -212,7 +212,7 @@ const SidebarTools = () => {
             <button
               type='button'
               onClick={() => setHsToGoogle(!hsToGoogle)}
-              className={`h-8 rounded-lg px-2 text-[11px] font-bold transition ${
+              className={`h-8 rounded-lg px-2 text-xs font-bold transition ${
                 hsToGoogle
                   ? 'bg-stone-800 text-white'
                   : 'bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300'
@@ -224,7 +224,7 @@ const SidebarTools = () => {
             <button
               type='button'
               onClick={handleSearch}
-              className='h-8 rounded-lg bg-[#1c5a4a] px-3 text-[11px] font-bold text-white transition hover:bg-[#14453a]'
+              className='h-8 rounded-lg bg-[#1c5a4a] px-3 text-xs font-bold text-white transition hover:bg-[#14453a]'
             >
               查询
             </button>

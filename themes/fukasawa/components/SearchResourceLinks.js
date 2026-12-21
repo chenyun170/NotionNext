@@ -148,7 +148,7 @@ const SearchResourceLinks = ({ keyword }) => {
 
   return (
     <section
-      className='mb-8 overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-xs dark:border-stone-800 dark:bg-[#1c1a17]'
+      className='mb-8 overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm dark:border-stone-800 dark:bg-[#1c1a17]'
       aria-label='搜索相关资源'
     >
       <div className='border-b border-stone-200/80 px-6 py-4 dark:border-stone-800'>

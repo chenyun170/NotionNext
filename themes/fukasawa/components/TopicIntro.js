@@ -24,7 +24,7 @@ const TopicIntro = ({
   }
 
   return (
-    <section className='mb-8 overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-xs dark:border-stone-800 dark:bg-[#1c1a17]'>
+    <section className='mb-8 overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm dark:border-stone-800 dark:bg-[#1c1a17]'>
       <div className='grid gap-0 lg:grid-cols-[minmax(0,1fr)_280px]'>
         <div className='p-6 sm:p-8'>
           <div className='mb-3 inline-flex items-center gap-2 rounded-full bg-[#e8f0ec] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'>

@@ -22,10 +22,10 @@ const TagItemMini = ({ tag, selected = false }) => {
         dark:bg-stone-900/80 dark:border-stone-800 dark:text-stone-400 dark:hover:border-stone-400 dark:hover:text-stone-200`}
     >
       <div className='flex items-center'>
-        {selected && <i className='mr-1.5 fas fa-tag text-[8px] animate-pulse' />}
+        {selected && <i className='mr-1.5 fas fa-tag text-[12px] animate-pulse' />}
         <span className="whitespace-nowrap">{tag.name}</span>
         {tag.count && (
-          <span className={`ml-1.5 text-[9px] font-mono opacity-40 group-hover:opacity-100 transition-opacity`}>
+          <span className={`ml-1.5 text-xs font-mono opacity-65 group-hover:opacity-100 transition-opacity`}>
             {tag.count}
           </span>
         )}

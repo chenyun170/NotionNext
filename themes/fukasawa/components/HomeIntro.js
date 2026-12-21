@@ -80,6 +80,7 @@ const HomeIntro = ({ categoryOptions = [] }) => {
   const [oppError, setOppError] = useState('')
   const [oppResult, setOppResult] = useState(null)
   const [oppProduct, setOppProduct] = useState('')
+  const [showSignalMore, setShowSignalMore] = useState(false)
 
   async function runOpportunityCheck(rawProduct) {
     const product = (rawProduct || '').trim()
@@ -131,27 +132,27 @@ const HomeIntro = ({ categoryOptions = [] }) => {
   return (
     <section className='home-intro mb-6 w-full'>
       {/* Hero 双栏区：左情报定位+商机快查 / 右真实进口商信号预览卡 */}
-      <div className='overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-[#1c1a17] sm:p-7 lg:p-8'>
+      <div className='overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-4 shadow-sm dark:border-stone-800 dark:bg-[#1c1a17] sm:p-7 lg:p-8'>
         <div className='grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)] lg:items-center lg:gap-7'>
           <div className='min-w-0'>
-            <div className='mb-3.5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#c3d6cd] bg-[#e8f0ec] px-3 py-1 text-[11px] font-bold leading-snug tracking-[0.06em] text-[#1c5a4a] dark:border-[#2d6f5d] dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'>
+            <div className='mb-3 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#c3d6cd] bg-[#e8f0ec] px-3 py-1 text-xs font-semibold leading-snug text-[#1c5a4a] dark:border-[#2d6f5d] dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'>
               <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#1c5a4a] dark:bg-[#6bc4a6]' />
-              <span className='min-w-0 break-words'>123170.XYZ · 海关数据与外贸获客实战情报站</span>
+              <span className='min-w-0 break-words'>123170.xyz · 海关数据与外贸实战</span>
             </div>
 
-            <h1 className='break-words text-[26px] font-extrabold leading-[1.22] tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl lg:text-[2.5rem]'>
-              外贸获客情报局：
-              <span className='text-[#1c5a4a] dark:text-[#6bc4a6]'>
+            <h1 className='text-[28px] font-bold leading-[1.2] tracking-tight text-stone-950 dark:text-stone-50 sm:text-4xl lg:text-[2.6rem]'>
+              <span className='block'>外贸获客情报局</span>
+              <span className='mt-0.5 block text-[#1c5a4a] dark:text-[#6bc4a6]'>
                 从找客户到收货款
               </span>
             </h1>
 
-            <p className='mt-3.5 max-w-2xl text-[15px] leading-7 text-stone-600 dark:text-stone-300'>
+            <p className='mt-3 max-w-2xl text-[15px] leading-7 text-stone-600 dark:text-stone-300'>
               {homeDescription}
             </p>
 
-            {/* 主行动按钮（精简为主行动 + 工具工作流次入口，视觉重心更聚焦） */}
-            <div className='mt-5 flex flex-wrap items-center gap-3'>
+            {/* 主行动按钮（手机端次入口收敛为文字链接，让买家数据卡更早出现） */}
+            <div className='mt-4 flex flex-wrap items-center gap-3 sm:mt-5'>
               <a
                 href={CUSTOMS_DATA_SKILL.href}
                 onClick={() => {
@@ -179,40 +180,41 @@ const HomeIntro = ({ categoryOptions = [] }) => {
                     action: 'click_tool_workflow'
                   })
                 }
-                className='inline-flex h-11 items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 text-sm font-semibold text-stone-800 no-underline transition hover:border-stone-400 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:border-stone-600'
+                className='inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#1c5a4a] underline decoration-[#1c5a4a]/40 underline-offset-4 transition hover:text-[#14453a] dark:text-[#6bc4a6] sm:h-11 sm:rounded-xl sm:border sm:border-stone-300 sm:bg-white sm:px-4 sm:text-stone-800 sm:no-underline sm:hover:border-stone-400 sm:hover:bg-stone-50 dark:sm:border-stone-700 dark:sm:bg-stone-900 dark:sm:text-stone-200 dark:sm:hover:border-stone-600'
               >
-                <i className='fas fa-route text-xs text-[#1c5a4a] dark:text-[#6bc4a6]' />
+                <i className='fas fa-route hidden text-xs text-[#1c5a4a] dark:text-[#6bc4a6] sm:inline' />
                 <span>图灵搜 + 顶易云怎么配合</span>
               </SmartLink>
             </div>
 
             {/* 5 秒看商机 AI 快查栏 */}
-            <div className='mt-6 rounded-xl border border-stone-200/90 bg-[#faf9f6] p-3.5 dark:border-stone-800 dark:bg-[#151412]'>
+            <div className='mt-5 rounded-xl border border-stone-200/90 bg-[#f7f6f2] p-3 dark:border-stone-800 dark:bg-[#151412] sm:mt-6 sm:p-3.5'>
               <form
                 onSubmit={handleOpportunitySubmit}
-                className='flex flex-col gap-2.5 sm:flex-row sm:items-center'
+                className='flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2.5'
               >
                 <div className='relative min-w-0 flex-1'>
-                  <i className='fas fa-bolt pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#b97a52]' />
+                  <i className='fas fa-bolt pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#1c5a4a] dark:text-[#6bc4a6]' />
                   <input
                     name='product'
                     type='text'
                     value={productInput}
                     onChange={e => setProductInput(e.target.value)}
-                    placeholder='输入产品词（如 LED 灯、轴承），AI 5 秒判断外贸商机…'
-                    className='h-10 w-full rounded-lg border border-stone-200 bg-white pl-8 pr-3 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-[#1c5a4a] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100'
+                    placeholder='输入产品词或 HS 编码'
+                    aria-label='输入产品词或 HS 编码'
+                    className='h-11 w-full rounded-lg border border-stone-200 bg-white pl-8 pr-3 text-sm text-stone-900 outline-none transition placeholder:text-stone-500 focus:border-[#1c5a4a] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-400 sm:h-10'
                   />
                 </div>
                 <button
                   type='submit'
                   disabled={oppLoading}
-                  className='inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-stone-900 px-4 text-xs font-semibold text-white transition hover:bg-stone-800 disabled:opacity-60 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white'
+                  className='inline-flex h-11 shrink-0 items-center justify-center rounded-lg bg-[#181817] px-4 text-xs font-semibold text-white transition hover:bg-stone-800 disabled:opacity-60 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white sm:h-10'
                 >
                   {oppLoading ? 'AI 分析中…' : '5 秒看商机'}
                 </button>
               </form>
 
-              <div className='mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] text-stone-500 dark:text-stone-400'>
+              <div className='mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-stone-600 dark:text-stone-400'>
                 <span>试试：</span>
                 {QUICK_PRODUCTS.map(sample => (
                   <button
@@ -222,7 +224,7 @@ const HomeIntro = ({ categoryOptions = [] }) => {
                       setProductInput(sample)
                       void runOpportunityCheck(sample)
                     }}
-                    className='rounded-md border border-stone-200 bg-white px-2 py-0.5 font-medium text-stone-600 transition hover:border-[#1c5a4a] hover:text-[#1c5a4a] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-[#6bc4a6] dark:hover:text-[#6bc4a6]'
+                    className='min-h-[32px] rounded-md border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-stone-700 transition hover:border-[#1c5a4a] hover:text-[#1c5a4a] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-[#6bc4a6] dark:hover:text-[#6bc4a6]'
                   >
                     {sample}
                   </button>
@@ -245,7 +247,7 @@ const HomeIntro = ({ categoryOptions = [] }) => {
               {oppResult && (
                 <div className='mt-3 rounded-xl border border-[#c3d6cd] bg-[#f4f8f6] p-3.5 dark:border-[#2d6f5d] dark:bg-[#1c5a4a]/20'>
                   <div className='mb-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#c3d6cd]/70 pb-2 dark:border-[#2d6f5d]/70'>
-                    <div className='text-[11px] font-bold uppercase tracking-[0.12em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+                    <div className='text-xs font-bold uppercase tracking-[0.12em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
                       AI 商机速判 · {oppProduct}
                     </div>
                     <a
@@ -258,7 +260,7 @@ const HomeIntro = ({ categoryOptions = [] }) => {
                           action: 'open_skill_page_with_product'
                         })
                       }
-                      className='inline-flex min-w-0 max-w-full items-center gap-1 rounded-full bg-[#1c5a4a] px-2.5 py-0.5 text-[11px] font-semibold text-white no-underline transition hover:bg-[#14453a]'
+                      className='inline-flex min-w-0 max-w-full items-center gap-1 rounded-full bg-[#1c5a4a] px-2.5 py-1 text-xs font-semibold text-white no-underline transition hover:bg-[#14453a]'
                       title={`去 OraSkl 查「${oppProduct}」进口商`}
                     >
                       <span className='truncate'>去 OraSkl 查「{oppProduct}」进口商</span>
@@ -273,7 +275,7 @@ const HomeIntro = ({ categoryOptions = [] }) => {
                           key={sec.label + index}
                           className='rounded-lg border border-stone-200/70 bg-white/90 px-3 py-2 text-[13px] leading-6 dark:border-stone-800 dark:bg-[#1c1a17]/90'
                         >
-                          <span className='mr-2 inline-block rounded bg-[#e8f0ec] px-1.5 py-0.5 text-[11px] font-bold text-[#1c5a4a] dark:bg-[#1c5a4a]/30 dark:text-[#6bc4a6]'>
+                          <span className='mr-2 inline-block rounded bg-[#e8f0ec] px-1.5 py-0.5 text-xs font-bold text-[#1c5a4a] dark:bg-[#1c5a4a]/30 dark:text-[#6bc4a6]'>
                             {sec.label}
                           </span>
                           <span className='text-stone-700 dark:text-stone-200'>
@@ -292,118 +294,91 @@ const HomeIntro = ({ categoryOptions = [] }) => {
             </div>
           </div>
 
-          {/* 右侧：真实海关提单信号卡片预览 */}
-          <div className='min-w-0 w-full rounded-2xl border border-stone-200/90 bg-[#faf9f6] p-4 dark:border-stone-800 dark:bg-[#151412] sm:p-5'>
-            <div className='mb-4 flex items-center justify-between gap-2 border-b border-stone-200/80 pb-3 dark:border-stone-800'>
-              <div className='min-w-0'>
-                <div className='text-[11px] font-bold uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400'>
-                  BUYER SIGNAL PREVIEW
-                </div>
-                <div className='mt-0.5 text-sm font-bold text-stone-900 dark:text-stone-100'>
-                  先查真实进口记录，再做开发
-                </div>
-              </div>
-              <span className='shrink-0 rounded-full bg-[#e8f0ec] px-2.5 py-1 text-[11px] font-bold text-[#1c5a4a] dark:bg-[#1c5a4a]/30 dark:text-[#6bc4a6]'>
-                真实提单案例
+          {/* 右侧：克制版唯一深色视觉锚点（纯平哑光深墨绿提单卡，精简为 3 个核心指标） */}
+          <aside
+            aria-label='真实提单信号案例'
+            className='hero-signal-anchor min-w-0 w-full rounded-2xl border border-[#234d41] bg-[#16382f] p-5 text-[#f5f5f2] sm:p-6'
+          >
+            <div className='mb-4 flex items-center justify-between gap-2'>
+              <span className='text-xs font-semibold uppercase tracking-[0.12em] text-[#b7d0c6]'>
+                提单案例 · 活跃买家
+              </span>
+              <span className='shrink-0 rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold text-white'>
+                美国进口商
               </span>
             </div>
 
-            <div className='min-w-0 overflow-hidden rounded-xl border border-stone-200/80 bg-white p-3.5 shadow-xs dark:border-stone-800 dark:bg-[#1c1a17] sm:p-4'>
-              <div className='flex items-start justify-between gap-2'>
-                <div className='min-w-0 flex-1'>
-                  <div className='truncate text-xs font-semibold text-stone-500 dark:text-stone-400'>
-                    美国进口商 · 商业/工业 LED 照明
-                  </div>
-                  <div className='mt-0.5 truncate font-mono text-sm font-bold text-stone-900 dark:text-stone-100'>
-                    COOPER LIGHTING SOLUTIONS LLC
-                  </div>
-                </div>
-                <span className='shrink-0 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'>
-                  活跃买家
-                </span>
+            <div className='min-w-0'>
+              <div className='text-xs text-[#c4dad1]'>
+                商业 / 工业 LED 照明
               </div>
+              <div className='mt-0.5 break-words font-mono text-base font-bold leading-snug text-white'>
+                COOPER LIGHTING SOLUTIONS LLC
+              </div>
+            </div>
 
-              <div className='mt-3.5 grid grid-cols-3 gap-2 border-y border-stone-100 py-3 text-center dark:border-stone-800'>
-                <div className='min-w-0'>
-                  <div className='text-[11px] text-stone-500 dark:text-stone-400'>主力 HS</div>
-                  <div className='mt-0.5 font-mono text-xs font-bold tabular-nums text-stone-800 dark:text-stone-200'>
-                    9405.11
-                  </div>
-                </div>
-                <div className='min-w-0'>
-                  <div className='text-[11px] text-stone-500 dark:text-stone-400'>近 1 年记录</div>
-                  <div className='mt-0.5 font-mono text-xs font-bold tabular-nums text-[#1c5a4a] dark:text-[#6bc4a6]'>
-                    1,462 条
-                  </div>
-                </div>
-                <div className='min-w-0'>
-                  <div className='text-[11px] text-stone-500 dark:text-stone-400'>中国占比</div>
-                  <div className='mt-0.5 font-mono text-xs font-bold tabular-nums text-stone-800 dark:text-stone-200'>
-                    54.49%
-                  </div>
+            <div className='mt-5 grid grid-cols-3 gap-3 border-y border-white/15 py-4'>
+              <div className='min-w-0'>
+                <div className='text-xs text-[#b7d0c6]'>主力 HS</div>
+                <div className='mt-1 font-mono text-sm font-bold tabular-nums text-white sm:text-base'>
+                  9405.11
                 </div>
               </div>
+              <div className='min-w-0'>
+                <div className='text-xs text-[#b7d0c6]'>近一年记录</div>
+                <div className='mt-1 font-mono text-sm font-bold tabular-nums text-white sm:text-base'>
+                  1,462 条
+                </div>
+              </div>
+              <div className='min-w-0'>
+                <div className='text-xs text-[#b7d0c6]'>中国占比*</div>
+                <div className='mt-1 font-mono text-sm font-bold tabular-nums text-white sm:text-base'>
+                  54.5%
+                </div>
+              </div>
+            </div>
 
-              {/* 口径说明：占比按 2026 年 1–10 月 1,202 条计，与上方全年 1,462 条不同期 */}
-              <p className='mt-1.5 text-[11px] leading-snug text-stone-500 dark:text-stone-400'>
-                中国占比按 2026 年 1–10 月 1,202 条计
-              </p>
+            <p className='mt-3 text-xs leading-relaxed text-[#c4dad1]'>
+              * 近一年为 2025-11~2026-10；中国占比 54.49% 按 2026-01~10 的 1,202 条计。
+            </p>
 
-              {/* 2025-11 至 2026-10 月度提单节奏微图（峰值 217 条） */}
-              <div className='mt-3'>
-                <div className='mb-1.5 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-stone-500 dark:text-stone-400'>
+            <div className='mt-4 flex flex-wrap items-center justify-between gap-2'>
+              <button
+                type='button'
+                onClick={() => setShowSignalMore(prev => !prev)}
+                className='inline-flex min-h-[36px] items-center text-xs font-medium text-[#dcebe5] underline decoration-white/30 underline-offset-4 transition hover:text-white'
+              >
+                {showSignalMore ? '收起趋势图 ↑' : '展开 12 个月趋势 ↓'}
+              </button>
+              <a
+                href='/cooper-lighting-solutions-customs-data.html'
+                className='inline-flex min-h-[36px] items-center text-xs font-semibold text-white no-underline hover:underline'
+              >
+                查看完整拆解 →
+              </a>
+            </div>
+
+            {showSignalMore && (
+              <div className='mt-3 border-t border-white/15 pt-3'>
+                <div className='mb-2 flex items-center justify-between text-xs text-[#c4dad1]'>
                   <span>2025-11 ~ 2026-10 月度提单</span>
-                  <span className='font-mono tabular-nums text-stone-600 dark:text-stone-300'>
-                    月均 ~122 条
-                  </span>
+                  <span className='font-mono tabular-nums'>供货 16 国 · 月均 ~122 条</span>
                 </div>
-                <div className='flex h-8 items-end gap-1' aria-hidden='true'>
+                <div className='flex h-10 items-end gap-1' aria-hidden='true'>
                   {[43, 217, 168, 118, 87, 124, 122, 119, 137, 145, 46, 136].map((val, idx) => (
                     <div
                       key={idx}
                       title={`${val} 条`}
-                      className={`flex-1 rounded-t-xs transition-colors ${
-                        val >= 160
-                          ? 'bg-[#1c5a4a] dark:bg-[#6bc4a6]'
-                          : 'bg-[#1c5a4a]/35 dark:bg-[#6bc4a6]/35'
+                      className={`flex-1 rounded-t-sm ${
+                        val >= 160 ? 'bg-[#f4f4f1]' : 'bg-white/30'
                       }`}
                       style={{ height: `${Math.max(18, Math.round((val / 217) * 100))}%` }}
                     />
                   ))}
                 </div>
               </div>
-
-              <div className='mt-3 flex items-center justify-between gap-2 border-t border-stone-100 pt-2.5 text-[11px] text-stone-500 dark:border-stone-800 dark:text-stone-400'>
-                <span className='min-w-0 truncate'>供货来源 16 国 · 含整灯与零部件</span>
-                <a
-                  href='/cooper-lighting-solutions-customs-data.html'
-                  className='shrink-0 font-semibold text-[#1c5a4a] no-underline hover:underline dark:text-[#6bc4a6]'
-                >
-                  看完整拆解 →
-                </a>
-              </div>
-            </div>
-
-            <div className='mt-4 grid grid-cols-3 gap-2 text-center'>
-              {[
-                { step: '01', label: '查进口商' },
-                { step: '02', label: '验采购力' },
-                { step: '03', label: '精准跟进' }
-              ].map(s => (
-                <div
-                  key={s.step}
-                  className='min-w-0 rounded-lg border border-stone-200/70 bg-white px-1.5 py-2 dark:border-stone-800 dark:bg-[#1c1a17] sm:px-2'
-                >
-                  <div className='font-mono text-[10px] font-bold text-[#b97a52]'>
-                    {s.step}
-                  </div>
-                  <div className='mt-0.5 text-xs font-semibold text-stone-800 dark:text-stone-200'>
-                    {s.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+            )}
+          </aside>
         </div>
       </div>
 
@@ -423,7 +398,7 @@ const HomeIntro = ({ categoryOptions = [] }) => {
                     <i className={`fas ${topic.icon}`} />
                   </span>
                   {topic.count && (
-                    <span className='rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-stone-500 dark:bg-stone-800 dark:text-stone-400'>
+                    <span className='rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-stone-600 dark:bg-stone-800 dark:text-stone-300'>
                       {topic.count} 篇
                     </span>
                   )}
@@ -431,11 +406,11 @@ const HomeIntro = ({ categoryOptions = [] }) => {
                 <h2 className='text-[15px] font-bold text-stone-900 transition-colors group-hover:text-[#1c5a4a] dark:text-stone-100 dark:group-hover:text-[#6bc4a6]'>
                   {topic.name}
                 </h2>
-                <p className='mt-1.5 text-xs leading-6 text-stone-500 dark:text-stone-400'>
+                <p className='mt-1.5 text-[13px] leading-6 text-stone-600 dark:text-stone-300'>
                   {topic.description}
                 </p>
               </div>
-              <div className='mt-3 text-xs font-semibold text-stone-400 transition-colors group-hover:text-[#1c5a4a] dark:group-hover:text-[#6bc4a6]'>
+              <div className='mt-3 text-xs font-semibold text-stone-600 transition-colors group-hover:text-[#1c5a4a] dark:text-stone-400 dark:group-hover:text-[#6bc4a6]'>
                 进入专题 →
               </div>
             </TopicLink>
@@ -471,7 +446,7 @@ const buildTopics = categoryOptions => {
 }
 
 const buildHomeDescription = () =>
-  '海关数据、客户开发、报价与单据、收款与风险——把外贸一线的问题拆成能直接照做的动作。先用数据找到真的在进口你产品的公司，再把单子跟到收款。'
+  '用海关数据找真实进口商，再跟进开发、报价与收款。'
 
 const buildTopicDescription = (name, fallbackDescription) => {
   if (/海关|数据|贸易/.test(name)) {

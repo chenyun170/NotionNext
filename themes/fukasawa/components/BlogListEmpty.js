@@ -8,7 +8,7 @@ const BlogListEmpty = ({ currentSearch }) => {
   const { locale } = useGlobal()
 
   return (
-    <div className='mx-auto flex max-w-lg flex-col items-center justify-center rounded-2xl border border-stone-200/90 bg-white px-6 py-14 text-center shadow-xs dark:border-stone-800 dark:bg-[#1c1a17]'>
+    <div className='mx-auto flex max-w-lg flex-col items-center justify-center rounded-2xl border border-stone-200/90 bg-white px-6 py-14 text-center shadow-sm dark:border-stone-800 dark:bg-[#1c1a17]'>
       <div className='mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e8f0ec] text-lg text-[#1c5a4a] dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'>
         <i className='fas fa-search' />
       </div>

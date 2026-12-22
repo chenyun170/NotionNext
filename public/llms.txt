@@ -125,6 +125,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 
 ## Articles
 
+- [100 万采购退回来 12 万，为什么净赚只有 4 万：出口退税的三笔账](https://www.123170.xyz/article/export-tax-refund-math) — 退税率 13% 不等于赚 13%：开票加点、征退税率差、45 到 90 天资金占用，三笔账算完才知道退税划不划算。
 - [客户指定货代，运费他付，为什么这单我还是亏了](https://www.123170.xyz/article/buyer-nominated-forwarder-costs) — 客户指定货代，海运费他付，起运港本地费用却贵 40%；甩柜、提单、无单放货三个控制权都不在你手上，这笔钱怎么算进报价。
 - [840 箱货选错柜型，每箱多付 2.6 美元：柜型和装载率怎么算](https://www.123170.xyz/article/container-type-loading-rate) — 20GP、40GP、40HQ 的容积和限重差在哪，一个密度数判断抛货还是重货，840 箱货四种柜型组合的每箱运费对比。
 - [客户下单后又改单，这笔钱到底谁出？我算了五次改单的真实成本](https://www.123170.xyz/article/order-change-cost-breakdown) — 改包装、改数量、改规格、砍单，四类改单的真实成本拆开算：材料、工时、换型停机、舱位，哪些该收、哪些该免。

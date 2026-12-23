@@ -69,7 +69,7 @@
       '.static-mobile-drawer a:last-child{border-bottom:0;}',
       '.static-mobile-drawer a.active{color:#1c5a4a;font-weight:700;}',
       '.static-mobile-drawer a.static-mobile-cta{margin-top:10px;justify-content:center;border:0;border-radius:10px;background:#1c5a4a;color:#fff !important;font-weight:600;}',
-      '@media(max-width:960px){header .static-nav-links,header .static-nav-cta{display:none !important;}header .static-menu-btn{display:inline-flex;}header .static-theme-toggle{width:44px;height:44px;padding:0;font-size:16px;}header .static-brand-sub{display:none;}}',
+      '@media(max-width:960px){header .static-nav-links,header .static-nav-cta{display:none !important;}header .static-menu-btn{display:inline-flex;}header .static-theme-toggle{width:44px;height:44px;padding:0;font-size:16px;}header .static-theme-label{display:none;}header .static-brand-sub{display:none;}}',
       '@media(min-width:961px){.static-mobile-drawer{display:none !important;}}',
       '.static-theme-toggle--floating{position:fixed;right:18px;bottom:76px;z-index:60;border-radius:999px;padding:8px 13px;box-shadow:0 10px 28px rgba(0,0,0,.18);}',
       'footer{padding-bottom:84px !important;}',
@@ -98,7 +98,8 @@
       '.static-ai-title{margin:0;font-size:14px;font-weight:700;line-height:1.25;color:#1c1917;}',
       '.static-ai-subtitle{margin:2px 0 0;font-size:12px;line-height:1.25;color:#524d47;}',
       '.static-ai-actions{display:flex;align-items:center;gap:6px;}',
-      '.static-ai-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:#78716c;cursor:pointer;transition:background-color .15s ease,color .15s ease;}',
+      '.static-ai-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:#524d47;cursor:pointer;transition:background-color .15s ease,color .15s ease;}',
+      '@media(max-width:639px){.static-ai-icon-btn{width:44px;height:44px;}}',
       '.static-ai-icon-btn:hover{background:#f5f5f4;color:#1c1917;}',
       '.static-ai-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;}',
       '.static-ai-empty{margin:auto;text-align:center;max-width:340px;padding:24px 8px;}',
@@ -178,10 +179,9 @@
     document.documentElement.classList.toggle('light', !isDark)
     var btn = document.getElementById('static-theme-toggle-btn')
     if (btn) {
-      var isCompact = window.matchMedia && window.matchMedia('(max-width: 960px)').matches
-      btn.textContent = isCompact
-        ? (isDark ? '☀️' : '🌙')
-        : (isDark ? '☀️ 日间' : '🌙 夜间')
+      btn.innerHTML = isDark
+        ? '<span aria-hidden="true">☀️</span><span class="static-theme-label">日间</span>'
+        : '<span aria-hidden="true">🌙</span><span class="static-theme-label">夜间</span>'
       btn.setAttribute('aria-label', isDark ? '切换为日间模式' : '切换为夜间模式')
       btn.setAttribute('aria-pressed', String(isDark))
     }
@@ -201,6 +201,22 @@
     ]
 
     var pathname = (window.location.pathname || '/').replace(/\/+$/, '') || '/'
+    var activeNavHref = pathname
+    if (
+      /^\/(tools|turingsearch|dingyiyun|dingyi|foreign-trade-tools)/.test(pathname)
+    ) {
+      activeNavHref = '/tools.html'
+    } else if (/^\/oragent/.test(pathname)) {
+      activeNavHref = '/oragent.html'
+    } else if (
+      pathname !== '/' &&
+      /^\/(customs-data|free-customs-data|us-importers|supplier-analysis|hs-code|foreign-trade-keyword-map|data-sources-limitations|methodology|oraskl|turkey-export-mirror-check)/.test(
+        pathname
+      ) ||
+      /-(importers|buyers|trade|customs-data)/.test(pathname)
+    ) {
+      activeNavHref = '/customs-data.html'
+    }
     var inner =
       header.querySelector('.container.nav') ||
       header.querySelector('.container') ||
@@ -232,7 +248,7 @@
 
     navLinks.forEach(function (item) {
       var normalizedHref = item.href.replace(/\/+$/, '') || '/'
-      var isActive = pathname === normalizedHref
+      var isActive = activeNavHref === normalizedHref
 
       var a = document.createElement('a')
       a.href = item.href

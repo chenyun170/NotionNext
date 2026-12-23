@@ -19,7 +19,11 @@ const PUBLIC_DIR = path.join(process.cwd(), 'public')
 async function main() {
   const siteUrl = normalizeBaseUrl(BLOG.LINK || SITE_URL)
   const priorityPages = CORE_SEO_PAGES.filter(page => page.slug)
-  const { lines: articleLines, latest: latestArticleDate } = await buildArticleLines(siteUrl)
+  const {
+    lines: articleLines,
+    latest: latestArticleDate,
+    posts: articlePosts = []
+  } = await buildArticleLines(siteUrl)
   const latestUpdated = [latestArticleDate, ...CORE_SEO_PAGES.map(page => page.updatedAt)]
     .filter(Boolean)
     .sort()
@@ -98,6 +102,66 @@ async function main() {
 
   fs.writeFileSync(target, `${body}\n`, 'utf8')
   console.log('Wrote public/llms.txt')
+
+  // llms-full.txt：给需要一次性拿全站索引的抓取端，条目比 llms.txt 完整
+  // （不截断摘要、带分类和日期），正文仍然只通过各页 URL 提供。
+  const fullBody = buildFullIndex({
+    siteUrl,
+    latestUpdated,
+    priorityPages,
+    posts: articlePosts
+  })
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), `${fullBody}\n`, 'utf8')
+  console.log('Wrote public/llms-full.txt')
+
+}
+
+/**
+ * llms-full.txt 的正文：核心页给完整 description，文章给完整摘要 + 分类 + 日期。
+ * 刻意不塞正文：104 篇全文会有几 MB，抓取端读不完，真正的正文在各自 URL 里。
+ */
+function buildFullIndex({ siteUrl, latestUpdated, priorityPages, posts }) {
+  const sections = [
+    `# ${BLOG.TITLE || '外贸获客情报局'} — Full Index`,
+    '',
+    '> 本站全部可抓取页面的机器可读索引。摘要为完整版本，正文请访问各条目 URL。',
+    '',
+    `- Site: ${siteUrl}`,
+    `- Author: ${BLOG.AUTHOR || '外贸获客情报局'}`,
+    `- Language: ${BLOG.LANG || 'zh-CN'}`,
+    `- Updated: ${latestUpdated}`,
+    `- Sitemap: ${buildUrl(siteUrl, 'sitemap.xml')}`,
+    `- Short index: ${buildUrl(siteUrl, 'llms.txt')}`,
+    '',
+    '## Priority Pages',
+    ''
+  ]
+  priorityPages.forEach(page => {
+    sections.push(`### ${page.title}`)
+    sections.push(`- URL: ${buildUrl(siteUrl, page.slug)}`)
+    if (page.section) sections.push(`- Section: ${page.section}`)
+    const keywords =
+      Array.isArray(page.keywords) && page.keywords.length
+        ? page.keywords.join(', ')
+        : ''
+    if (keywords) sections.push(`- Keywords: ${keywords}`)
+    sections.push(`- Summary: ${page.description || ''}`)
+    sections.push('')
+  })
+  sections.push(`## Articles (${posts.length})`, '')
+  posts.forEach(post => {
+    sections.push(`### ${post.title}`)
+    sections.push(`- URL: ${buildUrl(siteUrl, post.path)}`)
+    const meta = []
+    if (post.category) meta.push(`分类 ${post.category}`)
+    if (post.publishDate) meta.push(`发布 ${post.publishDate}`)
+    if (post.lastmod) meta.push(`更新 ${post.lastmod}`)
+    if (meta.length) sections.push(`- ${meta.join(' | ')}`)
+    if (post.summary) sections.push(`- 摘要: ${post.summary}`)
+    if (post.tags) sections.push(`- 关键词: ${post.tags}`)
+    sections.push('')
+  })
+  return sections.join('\n')
 }
 
 /**
@@ -125,7 +189,7 @@ async function buildArticleLines(siteUrl) {
         const link = buildUrl(siteUrl, post.path)
         return `- [${post.title}](${link})${summary ? ` — ${summary}` : ''}`
       })
-    return { lines, latest }
+    return { lines, latest, posts: articles }
   } catch (error) {
     console.warn('[llms] 文章索引生成失败，仅输出核心页:', error.message)
     return { lines: [], latest: '' }

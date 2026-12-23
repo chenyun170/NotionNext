@@ -1,6 +1,10 @@
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import { buildArticleFAQs } from '@/lib/utils/articleFAQ'
+import {
+  toProxiedImageUrl,
+  withNotionWidth
+} from '@/lib/utils/imageProxy'
 import { NOINDEX_PAGE_SLUGS } from '@/lib/seo/noindex'
 import { loadExternalResource } from '@/lib/utils'
 import Head from 'next/head'
@@ -115,6 +119,14 @@ const resolveCoverImage = cover => {
   }
   return /notion\.so\/images\/page-cover/.test(decoded) ? DEFAULT_OG_IMAGE : cover
 }
+// og:image 必须由本站提供：社交平台和微信抓 Notion 附件地址时经常超时或 403，
+// 分享出去就是一张空图。这里统一转成 /api/img 同源代理，并按 1080 档请求服务端缩图。
+const resolveOgImage = (raw, baseUrl) => {
+  if (!raw) return toAbsoluteUrl(DEFAULT_OG_IMAGE, baseUrl)
+  const sized = withNotionWidth(raw, 1200)
+  const proxied = toProxiedImageUrl(sized)
+  return toAbsoluteUrl(proxied, baseUrl)
+}
 // 文章封面是 3:2，OG 标准是 1.91:1，尺寸要按实际图给，否则抓取端会报不一致
 const coverSize = imagePath =>
   String(imagePath || '').includes('/images/covers/') ? [1200, 800] : [1200, 630]
@@ -158,7 +170,7 @@ const SEO = props => {
   }
   if (meta) {
     url = buildCanonicalUrl(siteBaseUrl, meta.slug)
-    image = toAbsoluteUrl(meta.image || DEFAULT_OG_IMAGE, siteBaseUrl)
+    image = resolveOgImage(meta.image, siteBaseUrl)
   }
   const siteTitle = siteInfo?.title || siteConfig('TITLE') || BRAND_NAME
   const siteName = getBrandAwareName(siteTitle)
@@ -543,6 +555,22 @@ const generateStructuredData = (meta, siteInfo, url, image, author) => {
     siteInfo?.description || siteConfig('DESCRIPTION')
   )
   const siteLogo = resolveSiteLogo(siteInfo?.icon, siteUrl)
+  // sameAs 只在配置了真实官方账号时输出。编造或填错会被判为冒充实体，
+  // 宁可不写，也不能给搜索引擎一条对不上的外部链接。
+  const sameAsProfiles = [
+    'CONTACT_WEHCHAT_PUBLIC',
+    'CONTACT_LINKEDIN',
+    'CONTACT_ZHIHU',
+    'CONTACT_WEIBO',
+    'CONTACT_XIAOHONGSHU',
+    'CONTACT_BILIBILI',
+    'CONTACT_YOUTUBE',
+    'CONTACT_TWITTER',
+    'CONTACT_GITHUB'
+  ]
+    .map(key => siteConfig(key))
+    .filter(value => typeof value === 'string' && /^https?:\/\//.test(value.trim()))
+    .map(value => value.trim())
   const publisherData = {
     '@type': 'Organization',
     '@id': publisherId,
@@ -554,7 +582,8 @@ const generateStructuredData = (meta, siteInfo, url, image, author) => {
       url: siteLogo
     },
     description: siteDescription,
-    knowsAbout: CORE_TOPICS
+    knowsAbout: CORE_TOPICS,
+    ...(sameAsProfiles.length ? { sameAs: sameAsProfiles } : {})
   }
   const publisher = {
     '@type': 'WebSite',

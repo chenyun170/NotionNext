@@ -128,8 +128,14 @@ const resolveOgImage = (raw, baseUrl) => {
   return toAbsoluteUrl(proxied, baseUrl)
 }
 // 文章封面是 3:2，OG 标准是 1.91:1，尺寸要按实际图给，否则抓取端会报不一致
-const coverSize = imagePath =>
-  String(imagePath || '').includes('/images/covers/') ? [1200, 800] : [1200, 630]
+// 只给尺寸已知的本站图片声明 width/height。Notion 附件的实际尺寸不可预知，
+// 声明错比不声明更糟：抓取端会按声明裁剪，卡片上的字就可能被切掉。
+const coverSize = imagePath => {
+  const path = String(imagePath || '')
+  if (path.includes('/images/covers/')) return [1200, 800]
+  if (path.includes('/images/og-default')) return [1200, 630]
+  return null
+}
 
 const SEO = props => {
   const { children, siteInfo, post, NOTION_CONFIG } = props
@@ -292,8 +298,12 @@ const SEO = props => {
       <meta property='og:url' content={url} />
       <meta property='og:image' content={image} />
       <meta property='og:image:secure_url' content={image} />
-      <meta property='og:image:width' content={coverSize(image)[0]} />
-      <meta property='og:image:height' content={coverSize(image)[1]} />
+      {coverSize(image) ? (
+        <>
+          <meta property='og:image:width' content={coverSize(image)[0]} />
+          <meta property='og:image:height' content={coverSize(image)[1]} />
+        </>
+      ) : null}
       <meta property='og:image:alt' content={title} />
       <meta property='og:site_name' content={siteName} />
       <meta property='og:type' content={type} />

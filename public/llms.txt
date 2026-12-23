@@ -9,6 +9,7 @@
 - Sitemap: https://www.123170.xyz/sitemap.xml
 - Core sitemap: https://www.123170.xyz/sitemap-core.xml
 - RSS: https://www.123170.xyz/rss/feed.xml
+- Full index: https://www.123170.xyz/llms-full.txt
 
 ## Content Focus
 

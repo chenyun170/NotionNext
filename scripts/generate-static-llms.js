@@ -41,6 +41,7 @@ async function main() {
     `- Sitemap: ${buildUrl(siteUrl, 'sitemap.xml')}`,
     `- Core sitemap: ${buildUrl(siteUrl, 'sitemap-core.xml')}`,
     `- RSS: ${buildUrl(siteUrl, 'rss/feed.xml')}`,
+    `- Full index: ${buildUrl(siteUrl, 'llms-full.txt')}`,
     '',
     '## Content Focus',
     '',

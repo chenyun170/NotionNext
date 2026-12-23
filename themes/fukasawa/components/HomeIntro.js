@@ -360,7 +360,7 @@ const HomeIntro = ({ categoryOptions = [] }) => {
 
             {showSignalMore && (
               <div className='mt-3 border-t border-white/15 pt-3'>
-                <div className='mb-2 flex items-center justify-between text-xs text-[#c4dad1]'>
+                <div className='mb-2 flex flex-col gap-0.5 text-xs text-[#c4dad1] sm:flex-row sm:items-center sm:justify-between'>
                   <span>2025-11 ~ 2026-10 月度提单</span>
                   <span className='font-mono tabular-nums'>供货 16 国 · 月均 ~122 条</span>
                 </div>

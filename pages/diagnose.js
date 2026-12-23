@@ -211,7 +211,7 @@ export default function DiagnosePage() {
   }
 
   const cardClass =
-    'mb-4 rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-[#1c1a17]'
+    'mb-4 rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm dark:border-stone-800 dark:bg-[#1c1a17]'
   const inputClass =
     'w-full rounded-xl border border-stone-200 bg-[#faf9f6] px-3.5 py-2.5 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-[#1c5a4a] focus:bg-white dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100'
   const optionBtnClass = active =>
@@ -230,9 +230,9 @@ export default function DiagnosePage() {
   return (
     <div className='mx-auto w-full max-w-3xl py-2 text-stone-900 dark:text-stone-100'>
       {/* 头部说明 */}
-      <div className='mb-6 rounded-2xl border border-stone-200/90 bg-white p-6 shadow-xs dark:border-stone-800 dark:bg-[#1c1a17]'>
-        <div className='mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#e8f0ec] px-3 py-1 text-[11px] font-bold text-[#1c5a4a] dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'>
-          <i className='fas fa-stethoscope text-[10px]' />
+      <div className='mb-6 rounded-2xl border border-stone-200/90 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-[#1c1a17]'>
+        <div className='mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#e8f0ec] px-3 py-1 text-xs font-bold text-[#1c5a4a] dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'>
+          <i className='fas fa-stethoscope text-xs' />
           外贸获客轻诊断
         </div>
         <h1 className='text-2xl font-extrabold leading-tight tracking-tight text-stone-950 dark:text-stone-50 sm:text-3xl'>
@@ -266,7 +266,7 @@ export default function DiagnosePage() {
             }
             className='block rounded-2xl border border-stone-200/90 bg-white p-5 no-underline transition hover:-translate-y-0.5 hover:border-[#1c5a4a]/50 hover:shadow-md dark:border-stone-800 dark:bg-[#1c1a17]'
           >
-            <p className='text-xs font-bold text-[#b97a52]'>还没有客户名单</p>
+            <p className='text-xs font-bold text-[#1c5a4a] dark:text-[#6bc4a6]'>还没有客户名单</p>
             <h2 className='mt-1 text-base font-bold text-stone-900 dark:text-stone-100'>
               先查谁真的在进口 →
             </h2>
@@ -643,7 +643,7 @@ export default function DiagnosePage() {
                 key={m.label}
                 className='rounded-xl border border-stone-200/80 bg-white p-3.5 dark:border-stone-800 dark:bg-[#1c1a17]'
               >
-                <p className='text-[11px] text-stone-400'>{m.label}</p>
+                <p className='text-xs text-stone-600 dark:text-stone-400'>{m.label}</p>
                 <p className='mt-1 truncate text-sm font-bold text-stone-900 dark:text-stone-100'>
                   {m.val}
                 </p>
@@ -685,7 +685,7 @@ export default function DiagnosePage() {
                   }`}
                 >
                   <span
-                    className={`mb-1.5 inline-block rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                    className={`mb-1.5 inline-block rounded-md px-2 py-0.5 text-xs font-bold ${
                       issue.priority === 'P0'
                         ? 'bg-red-100 text-red-800'
                         : issue.priority === 'P1'
@@ -769,7 +769,7 @@ export default function DiagnosePage() {
             </div>
           )}
 
-          <div className='rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-[#1c1a17]'>
+          <div className='rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm dark:border-stone-800 dark:bg-[#1c1a17]'>
             <p className='text-base font-bold text-stone-900 dark:text-stone-100'>
               诊断之后，下一步这样做
             </p>

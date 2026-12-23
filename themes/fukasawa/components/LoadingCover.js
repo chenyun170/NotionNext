@@ -24,7 +24,7 @@ export default function LoadingCover () {
         </div>
         
         {/* 加载文字提示 - 增加仪式感 */}
-        <p className='mt-4 text-[10px] tracking-[0.3em] uppercase font-medium text-stone-500 dark:text-stone-400 animate-pulse'>
+        <p className='mt-4 text-xs tracking-[0.26em] uppercase font-medium text-stone-600 dark:text-stone-400 animate-pulse'>
           Loading Data
         </p>
       </div>

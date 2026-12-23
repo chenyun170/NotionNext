@@ -60,7 +60,7 @@ const Catalog = ({ toc }) => {
       id='catalog'
       className='flex max-h-[56vh] flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-4 shadow-sm dark:border-stone-800 dark:bg-[#1c1a17]'
     >
-      <div className='mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 dark:text-stone-400'>
+      <div className='mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-stone-600 dark:text-stone-400'>
         <i className='fas fa-list-ul text-[#1c5a4a] dark:text-[#6bc4a6]' />
         <span>{locale?.COMMON?.TABLE_OF_CONTENTS || '本文目录'}</span>
       </div>

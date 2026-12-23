@@ -60,7 +60,7 @@ export default function ArticleCopyrightNotice({ post }) {
 
           <div className='grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2'>
             <div className='flex flex-col border-l-2 border-stone-200 pl-4 transition-colors group-hover:border-stone-500/50 dark:border-stone-800'>
-              <span className='mb-1 text-[10px] uppercase tracking-widest text-stone-400'>
+              <span className='mb-1 text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400'>
                 内容来源
               </span>
               <span className='flex items-center text-sm font-bold dark:text-stone-300'>
@@ -72,7 +72,7 @@ export default function ArticleCopyrightNotice({ post }) {
             </div>
 
             <div className='flex flex-col border-l-2 border-stone-200 pl-4 transition-colors group-hover:border-stone-500/50 dark:border-stone-800'>
-              <span className='mb-1 text-[10px] uppercase tracking-widest text-stone-400'>
+              <span className='mb-1 text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400'>
                 分享链接
               </span>
               <button
@@ -86,19 +86,19 @@ export default function ArticleCopyrightNotice({ post }) {
             </div>
 
             <div className='flex flex-col border-l-2 border-stone-200 pl-4 transition-colors group-hover:border-stone-500/50 dark:border-stone-800'>
-              <span className='mb-1 text-[10px] uppercase tracking-widest text-stone-400'>
+              <span className='mb-1 text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400'>
                 转载许可
               </span>
               <span className='text-sm dark:text-stone-300'>
                 CC BY-NC-SA 4.0
-                <span className='ml-1 text-[10px] text-stone-500'>
+                <span className='ml-1.5 text-xs text-stone-600 dark:text-stone-400'>
                   署名 / 非商用 / 相同方式共享
                 </span>
               </span>
             </div>
 
             <div className='flex flex-col border-l-2 border-stone-200 pl-4 transition-colors group-hover:border-stone-500/50 dark:border-stone-800'>
-              <span className='mb-1 text-[10px] uppercase tracking-widest text-stone-400'>
+              <span className='mb-1 text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400'>
                 情报索引
               </span>
               <span className='font-mono text-sm uppercase tabular-nums dark:text-stone-400'>
@@ -108,7 +108,7 @@ export default function ArticleCopyrightNotice({ post }) {
           </div>
 
           <div className='mt-8 border-t border-dashed border-stone-200 pt-5 dark:border-stone-800'>
-            <p className='text-[11px] italic leading-relaxed text-stone-500 dark:text-stone-400'>
+            <p className='text-xs italic leading-relaxed text-stone-600 dark:text-stone-400'>
               <i className='fas fa-info-circle mr-2 opacity-60'></i>
               本文用于外贸获客方法、工具使用和数据理解交流。欢迎保留出处后分享，禁止未授权批量搬运、洗稿或商用采集。
             </p>

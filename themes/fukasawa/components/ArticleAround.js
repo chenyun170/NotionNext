@@ -15,7 +15,7 @@ export default function ArticleAround ({ prev, next }) {
           href={`/${prev.slug}`}
           passHref
           className='group flex flex-col rounded-xl border border-stone-200 bg-white/70 px-4 py-3 no-underline transition-colors hover:border-stone-300 hover:bg-white dark:border-stone-800 dark:bg-stone-900/60 dark:hover:border-stone-700'>
-          <span className='mb-1 flex items-center text-[11px] font-bold uppercase tracking-[0.14em] text-stone-400 dark:text-stone-500'>
+          <span className='mb-1 flex items-center text-xs font-bold uppercase tracking-[0.12em] text-stone-600 dark:text-stone-400'>
             <i className='mr-1.5 fas fa-angle-left' />
             上一篇
           </span>
@@ -30,7 +30,7 @@ export default function ArticleAround ({ prev, next }) {
           href={`/${next.slug}`}
           passHref
           className='group flex flex-col items-end rounded-xl border border-stone-200 bg-white/70 px-4 py-3 text-right no-underline transition-colors hover:border-stone-300 hover:bg-white dark:border-stone-800 dark:bg-stone-900/60 dark:hover:border-stone-700 sm:col-start-2'>
-          <span className='mb-1 flex items-center text-[11px] font-bold uppercase tracking-[0.14em] text-stone-400 dark:text-stone-500'>
+          <span className='mb-1 flex items-center text-xs font-bold uppercase tracking-[0.12em] text-stone-600 dark:text-stone-400'>
             下一篇
             <i className='ml-1.5 fas fa-angle-right' />
           </span>

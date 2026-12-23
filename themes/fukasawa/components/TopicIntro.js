@@ -27,8 +27,8 @@ const TopicIntro = ({
     <section className='mb-8 overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm dark:border-stone-800 dark:bg-[#1c1a17]'>
       <div className='grid gap-0 lg:grid-cols-[minmax(0,1fr)_280px]'>
         <div className='p-6 sm:p-8'>
-          <div className='mb-3 inline-flex items-center gap-2 rounded-full bg-[#e8f0ec] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'>
-            <i className={`fas ${topic.icon} text-[10px]`} />
+          <div className='mb-3 inline-flex items-center gap-2 rounded-full bg-[#e8f0ec] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#1c5a4a] dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'>
+            <i className={`fas ${topic.icon} text-xs`} />
             <span>{topic.eyebrow}</span>
           </div>
           <h1 className='text-2xl font-extrabold leading-tight tracking-tight text-stone-950 dark:text-stone-50 sm:text-3xl'>
@@ -61,7 +61,7 @@ const TopicIntro = ({
         </div>
 
         <div className='border-t border-stone-200/80 bg-[#faf9f6] p-6 dark:border-stone-800 dark:bg-[#151412] lg:border-l lg:border-t-0'>
-          <div className='mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 dark:text-stone-400'>
+          <div className='mb-3 text-xs font-bold uppercase tracking-[0.14em] text-stone-600 dark:text-stone-400'>
             相关标签
           </div>
           <div className='flex flex-wrap gap-1.5'>

@@ -16,8 +16,8 @@ const SkillSearchPromo = ({ keyword, forceShow = false }) => {
     >
       <div className='grid gap-0 lg:grid-cols-[minmax(0,1fr)_230px]'>
         <div className='p-5 sm:p-6'>
-          <div className='mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:bg-[#1c1a17] dark:text-[#6bc4a6]'>
-            <i className='fas fa-database text-[10px]' />
+          <div className='mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.12em] text-[#1c5a4a] dark:bg-[#1c1a17] dark:text-[#6bc4a6]'>
+            <i className='fas fa-database text-xs' />
             <span>Recommended Tool</span>
           </div>
           <h2

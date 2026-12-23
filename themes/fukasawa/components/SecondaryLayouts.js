@@ -30,7 +30,7 @@ export const LayoutArchive = memo(({ archivePosts }) => {
   return (
     <div className='mb-10 rounded-2xl border border-stone-200/80 bg-white p-5 sm:p-8 lg:p-10 shadow-sm dark:border-stone-800 dark:bg-stone-900'>
       <div className='mb-8 border-b border-stone-200/80 pb-5 dark:border-stone-800'>
-        <span className='inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+        <span className='inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
           <span className='h-1.5 w-1.5 rounded-full bg-[#1c5a4a] dark:bg-[#6bc4a6]' />
           Content Archive
         </span>
@@ -95,7 +95,7 @@ export const Layout404 = memo(props => {
           <section className='overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900'>
             <div className='grid gap-0 lg:grid-cols-[minmax(0,1fr)_320px]'>
               <div className='p-6 sm:p-8 lg:p-10'>
-                <div className='mb-4 flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+                <div className='mb-4 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
                   <span className='h-2 w-2 rounded-full bg-[#1c5a4a] dark:bg-[#6bc4a6]' />
                   <span>Content Recovery</span>
                 </div>
@@ -150,7 +150,7 @@ export const Layout404 = memo(props => {
               </div>
 
               <aside className='border-t border-stone-200/80 bg-[#faf9f6] p-6 dark:border-stone-800 dark:bg-stone-950/60 lg:border-l lg:border-t-0'>
-                <div className='text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+                <div className='text-xs font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
                   Site Snapshot
                 </div>
                 <div className='mt-4 space-y-3 text-sm text-stone-600 dark:text-stone-300'>
@@ -174,7 +174,7 @@ export const Layout404 = memo(props => {
           <section className='mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)]'>
             <div className='rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900'>
               <div className='mb-4'>
-                <div className='mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+                <div className='mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
                   <i className='fas fa-fire-alt' />
                   <span>Trending Now</span>
                 </div>
@@ -220,7 +220,7 @@ export const Layout404 = memo(props => {
             <div className='space-y-6'>
               {categories.length > 0 && (
                 <section className='rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900'>
-                  <div className='mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+                  <div className='mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
                     <i className='fas fa-folder-open' />
                     <span>Categories</span>
                   </div>
@@ -241,7 +241,7 @@ export const Layout404 = memo(props => {
 
               {tags.length > 0 && (
                 <section className='rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900'>
-                  <div className='mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+                  <div className='mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
                     <i className='fas fa-tags' />
                     <span>Hot Tags</span>
                   </div>
@@ -274,7 +274,7 @@ export const LayoutCategoryIndex = memo(({ locale, categoryOptions }) => {
   return (
     <div className='rounded-2xl border border-stone-200/80 bg-white p-6 sm:p-8 shadow-sm dark:border-stone-800 dark:bg-stone-900'>
       <div className='mb-6 border-b border-stone-200/80 pb-5 dark:border-stone-800'>
-        <span className='inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+        <span className='inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
           <span className='h-1.5 w-1.5 rounded-full bg-[#1c5a4a] dark:bg-[#6bc4a6]' />
           Topics Directory
         </span>
@@ -322,7 +322,7 @@ export const LayoutTagIndex = memo(({ locale, tagOptions }) => {
   return (
     <div className='rounded-2xl border border-stone-200/80 bg-white p-6 sm:p-8 shadow-sm dark:border-stone-800 dark:bg-stone-900'>
       <div className='mb-6 border-b border-stone-200/80 pb-5 dark:border-stone-800'>
-        <span className='inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+        <span className='inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
           <span className='h-1.5 w-1.5 rounded-full bg-[#1c5a4a] dark:bg-[#6bc4a6]' />
           Tags Index
         </span>

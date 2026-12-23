@@ -163,7 +163,7 @@ const ArticleNextActions = ({ post }) => {
     <section
       className='mt-12 overflow-hidden rounded-[8px] border border-stone-200 bg-stone-50 p-4 print:hidden dark:border-stone-800 dark:bg-stone-900/40 sm:p-6'
       aria-labelledby='article-next-actions-title'>
-      <div className='mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400'>
+      <div className='mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-stone-600 dark:text-stone-400'>
         <i className='fas fa-route' />
         <span>下一步行动</span>
       </div>
@@ -187,7 +187,7 @@ const ArticleNextActions = ({ post }) => {
                 href={CUSTOMS_DATA_SKILL.href}
                 onClick={() => trackCustomsDataSkillClick('article_skill_card')}
                 className='inline-flex flex-col rounded-[8px] border border-stone-200 bg-white px-4 py-3 text-left transition hover:border-stone-300 hover:bg-white dark:border-stone-800 dark:bg-stone-950/40 dark:hover:bg-stone-800/70'>
-                <span className='text-[11px] font-bold uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400'>
+                <span className='text-xs font-bold uppercase tracking-[0.14em] text-stone-600 dark:text-stone-400'>
                   海关数据工具入口
                 </span>
                 <span className='mt-1 text-sm font-black text-stone-950 dark:text-stone-50'>
@@ -228,13 +228,13 @@ const ArticleNextActions = ({ post }) => {
       </div>
 
       {focus.showCustomsCta && (
-        <p className='mt-3 text-[11px] leading-5 text-stone-400 dark:text-stone-500'>
+        <p className='mt-3 text-xs leading-5 text-stone-600 dark:text-stone-400'>
           推广说明：海关数据入口页含带推荐码的推广链接，通过它注册本站可能获得佣金，不影响文章里的判断标准。
         </p>
       )}
 
       <div className='mt-5 border-t border-stone-200 pt-4 dark:border-stone-800'>
-        <div className='mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-stone-400'>
+        <div className='mb-3 text-xs font-bold uppercase tracking-[0.14em] text-stone-600 dark:text-stone-400'>
           相关专题
         </div>
         <div className='grid gap-2 sm:grid-cols-2'>

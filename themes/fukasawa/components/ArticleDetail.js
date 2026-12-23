@@ -191,17 +191,17 @@ export default function ArticleDetail(props) {
 
           <div className='rounded-2xl border border-stone-200/90 bg-white p-4 shadow-sm dark:border-stone-800 dark:bg-[#1c1a17]'>
             <div className='mb-3 flex items-center justify-between'>
-              <span className='text-[11px] font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+              <span className='text-xs font-bold uppercase tracking-[0.12em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
                 {promoData.hasLiveCampaign ? '限时工具活动' : '软件免费试用'}
               </span>
               <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                className={`rounded-full border px-2 py-0.5 text-xs font-bold ${
                   promoData.hasLiveCampaign
-                    ? 'bg-[#b97a52]/15 text-[#9a5833] dark:text-[#e8c9a8]'
-                    : 'bg-[#e8f0ec] text-[#1c5a4a] dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'
+                    ? 'border-[#ecc9c2] bg-[#f9ece9] text-[#a63a2b] dark:border-[#7a3b33] dark:bg-[#b44032]/20 dark:text-[#f29f93]'
+                    : 'border-transparent bg-[#e8f0ec] text-[#1c5a4a] dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'
                 }`}
               >
-                {promoData.hasLiveCampaign ? '活动中' : '可试用'}
+                {promoData.hasLiveCampaign ? '限时特惠' : '可试用'}
               </span>
             </div>
 
@@ -228,11 +228,11 @@ export default function ArticleDetail(props) {
                 >
                   <div className='flex items-center justify-between text-xs font-bold text-stone-900 dark:text-stone-100'>
                     <span>{item.name}</span>
-                    <span className='text-[11px] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+                    <span className='text-xs text-[#1c5a4a] dark:text-[#6bc4a6]'>
                       {item.cta} →
                     </span>
                   </div>
-                  <p className='mt-1 line-clamp-2 text-[11px] leading-5 text-stone-500 dark:text-stone-400'>
+                  <p className='mt-1 line-clamp-2 text-xs leading-5 text-stone-600 dark:text-stone-400'>
                     {item.description}
                   </p>
                 </a>

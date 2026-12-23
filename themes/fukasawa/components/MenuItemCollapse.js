@@ -46,7 +46,7 @@ export const MenuItemCollapse = props => {
           <LinkComponent
             href={link?.href}
             target={link?.target}
-            className='py-2.5 w-full my-auto items-center justify-between flex text-sm font-medium'>
+            className='min-h-[44px] py-2.5 w-full my-auto items-center justify-between flex text-sm font-medium'>
             <div className='flex items-center'>
               {link.icon && <i className={`${link.icon} text-center w-4 mr-3 text-xs opacity-75`} />}
               <span>{link.name}</span>
@@ -56,14 +56,14 @@ export const MenuItemCollapse = props => {
         )}
 
         {hasSubMenu && (
-          <div className='py-2.5 text-sm font-medium flex justify-between items-center cursor-pointer no-underline'>
+          <div className='min-h-[44px] py-2.5 text-sm font-medium flex justify-between items-center cursor-pointer no-underline'>
             <div className='flex items-center'>
               {link.icon && <i className={`${link.icon} text-center w-4 mr-3 text-xs opacity-75`} />}
               <span>{link.name}</span>
             </div>
             <div className='inline-flex items-center'>
               <i
-                className={`px-1.5 text-[11px] text-stone-400 fas fa-chevron-right transition-transform duration-200 ${isOpen ? 'rotate-90 text-[#1c5a4a] dark:text-[#6bc4a6]' : ''}`}></i>
+                className={`px-1.5 text-xs text-stone-500 fas fa-chevron-right transition-transform duration-200 ${isOpen ? 'rotate-90 text-[#1c5a4a] dark:text-[#6bc4a6]' : ''}`}></i>
             </div>
           </div>
         )}
@@ -85,9 +85,9 @@ export const MenuItemCollapse = props => {
                     (subSelected
                       ? 'bg-[#e8f0ec]/70 text-[#1c5a4a] font-semibold dark:bg-[#1c5a4a]/20 dark:text-[#6bc4a6]'
                       : 'text-stone-600 hover:bg-stone-100/70 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800/60') +
-                    ' flex items-center py-2 px-3 rounded-lg text-[13px] transition-colors duration-200 whitespace-nowrap'
+                    ' flex min-h-[44px] items-center py-2.5 px-3 rounded-lg text-[13px] transition-colors duration-200 whitespace-nowrap'
                   }>
-                  {sLink.icon && <i className={`${sLink.icon} text-center w-3.5 mr-2.5 text-[11px] opacity-75`} />}
+                  {sLink.icon && <i className={`${sLink.icon} text-center w-3.5 mr-2.5 text-xs opacity-75`} />}
                   <span>{sLink.name || sLink.title}</span>
                 </SubLinkComponent>
               )

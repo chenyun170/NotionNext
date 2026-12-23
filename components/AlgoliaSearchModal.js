@@ -253,14 +253,14 @@ export default function AlgoliaSearchModal({ cRef }) {
       <div
         className={`${
           isModalOpen ? 'opacity-100' : 'invisible opacity-0 translate-y-10'
-        } max-h-[80vh] flex flex-col justify-between w-full min-h-[10rem] h-full md:h-fit max-w-xl dark:bg-hexo-black-gray dark:border-gray-800 bg-white dark:bg- p-5 rounded-lg z-50 shadow border hover:border-amber-600 duration-300 transition-all `}>
+        } max-h-[80vh] flex flex-col justify-between w-full min-h-[10rem] h-full md:h-fit max-w-xl dark:bg-[#1c1a17] dark:border-stone-800 bg-white p-5 rounded-xl z-50 shadow-xl border border-stone-200 hover:border-[#1c5a4a] duration-300 transition-all `}>
         <div className='flex justify-between items-center'>
-          <div className='text-2xl text-amber-700 dark:text-amber-400 font-bold'>
+          <div className='text-2xl text-[#1c5a4a] dark:text-[#6bc4a6] font-bold'>
             搜索
           </div>
           <div>
             <i
-              className='text-gray-600 fa-solid fa-xmark p-1 cursor-pointer hover:text-amber-600'
+              className='text-stone-600 fa-solid fa-xmark p-2.5 rounded-lg cursor-pointer hover:bg-stone-100 hover:text-[#1c5a4a] dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-[#6bc4a6]'
               onClick={closeModal}></i>
           </div>
         </div>
@@ -271,7 +271,7 @@ export default function AlgoliaSearchModal({ cRef }) {
           onChange={e => handleInputChange(e)}
           onFocus={() => setIsInputFocused(true)} // 聚焦时
           onBlur={() => setIsInputFocused(false)} // 失去焦点时
-          className='text-black dark:text-gray-200 bg-gray-50 dark:bg-gray-600 outline-amber-500 focus:border-amber-500 w-full px-4 my-2 py-1 mb-4 border rounded-md'
+          className='text-stone-900 dark:text-stone-100 bg-stone-50 dark:bg-stone-800 outline-none focus:border-[#1c5a4a] dark:focus:border-[#6bc4a6] w-full px-4 my-2 py-2 mb-4 border border-stone-200 dark:border-stone-700 rounded-lg'
           ref={inputRef}
         />
 
@@ -296,7 +296,7 @@ export default function AlgoliaSearchModal({ cRef }) {
               onClick={() => onJumpSearchResult(index)}
               className={`cursor-pointer replace my-2 p-2 duration-100 
               rounded-lg
-             ${activeIndex === index ? 'bg-amber-600 dark:bg-amber-500' : ''}`}>
+             ${activeIndex === index ? 'bg-[#1c5a4a] dark:bg-[#1c5a4a]' : ''}`}>
               <a
                 className={`${activeIndex === index ? ' text-white' : ' text-black dark:text-gray-300 '}`}>
                 {result.title}
@@ -364,7 +364,7 @@ function TagGroups() {
             href={getTaxonomyHref(tag.name)}
             className={'cursor-pointer inline-block whitespace-nowrap'}>
             <div
-              className='flex items-center text-black dark:text-gray-300 hover:bg-amber-600 dark:hover:bg-amber-500 hover:scale-110 hover:text-white rounded-lg px-2 py-0.5 duration-150 transition-all'>
+              className='flex items-center text-stone-800 dark:text-stone-200 hover:bg-[#1c5a4a] dark:hover:bg-[#1c5a4a] hover:text-white rounded-lg px-2.5 py-1 duration-150 transition-all'>
               <div className='text-lg'>{tag.name} </div>
               {tag.count ? (
                 <sup className='relative ml-1'>{tag.count}</sup>
@@ -393,13 +393,13 @@ function Pagination(props) {
       {Array.from({ length: totalPage }, (_, i) => {
         const classNames =
           page === i
-            ? 'font-bold text-white bg-amber-600 dark:bg-amber-500 rounded'
-            : 'hover:text-amber-600 hover:font-bold dark:text-gray-300'
+            ? 'font-bold text-white bg-[#1c5a4a] dark:bg-[#1c5a4a] rounded-md'
+            : 'hover:text-[#1c5a4a] hover:font-bold dark:text-stone-300'
 
         return (
           <div
             onClick={() => switchPage(i)}
-            className={`text-center cursor-pointer w-6 h-6 ${classNames}`}
+            className={`flex items-center justify-center cursor-pointer min-w-[36px] min-h-[36px] text-sm ${classNames}`}
             key={i}>
             {i + 1}
           </div>

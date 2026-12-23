@@ -45,7 +45,7 @@ const SearchInput = (props) => {
         ref={searchInputRef}
         type='text'
         placeholder={locale.SEARCH.ARTICLES}
-        className='h-9 w-full rounded-lg border border-transparent bg-stone-100/70 pl-3.5 pr-9 text-[13px] outline-none transition-all placeholder:text-stone-400 focus:border-[color:var(--brand-primary)] focus:bg-white dark:bg-white/5 dark:text-stone-200 dark:focus:bg-stone-900'
+        className='h-10 w-full rounded-lg border border-stone-200/80 bg-stone-100/70 pl-3.5 pr-16 text-sm text-stone-900 outline-none transition-all placeholder:text-stone-500 focus:border-[#1c5a4a] focus:bg-white dark:border-stone-700/80 dark:bg-white/5 dark:text-stone-200 dark:placeholder:text-stone-400 dark:focus:border-[#6bc4a6] dark:focus:bg-stone-900'
         onKeyUp={handleKeyUp}
         onFocus={() => siteConfig('ALGOLIA_APP_ID') && searchModal?.current?.openSearch()}
         defaultValue={keyword || ''}
@@ -53,19 +53,19 @@ const SearchInput = (props) => {
       
       {/* 搜索图标：绝对定位在右侧 */}
       <div 
-        className='absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer flex items-center justify-center'
+        className='absolute right-1 top-1/2 -translate-y-1/2 cursor-pointer flex h-9 w-9 items-center justify-center rounded-md'
         onClick={handleSearch}
       >
-        <i className={`text-xs transition-colors duration-200 ${onLoading ? 'fa-spinner animate-spin text-[color:var(--brand-primary)]' : 'fa-search text-stone-400 group-hover:text-[color:var(--brand-primary)]'}`} />
+        <i className={`text-xs transition-colors duration-200 ${onLoading ? 'fa-spinner animate-spin text-[#1c5a4a] dark:text-[#6bc4a6]' : 'fa-search text-stone-500 group-hover:text-[#1c5a4a] dark:text-stone-400 dark:group-hover:text-[#6bc4a6]'}`} />
       </div>
 
       {/* 清除按钮：仅在有搜索词时显示 */}
       {keyword && (
         <div 
-          className='absolute right-7 top-1/2 -translate-y-1/2 cursor-pointer'
+          className='absolute right-9 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-md cursor-pointer'
           onClick={() => { searchInputRef.current.value = ''; handleSearch(); }}
         >
-          <i className='fas fa-times text-xs text-stone-300 hover:text-stone-500' />
+          <i className='fas fa-times text-xs text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200' />
         </div>
       )}
     </div>

@@ -12,7 +12,7 @@ const ArticleRelatedPosts = ({ posts = [] }) => {
     <section className='mt-12 print:hidden' aria-label='相关阅读'>
       <div className='mb-5 flex items-end justify-between gap-4'>
         <div>
-          <div className='mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-stone-500 dark:text-stone-400'>
+          <div className='mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-stone-600 dark:text-stone-400'>
             <i className='fas fa-layer-group' />
             <span>相关阅读</span>
           </div>

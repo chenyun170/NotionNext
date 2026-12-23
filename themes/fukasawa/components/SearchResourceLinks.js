@@ -152,8 +152,8 @@ const SearchResourceLinks = ({ keyword }) => {
       aria-label='搜索相关资源'
     >
       <div className='border-b border-stone-200/80 px-6 py-4 dark:border-stone-800'>
-        <div className='mb-1 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
-          <i className='fas fa-compass text-[10px]' />
+        <div className='mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+          <i className='fas fa-compass text-xs' />
           <span>相关专题入口</span>
         </div>
         <p className='text-sm text-stone-500 dark:text-stone-400'>
@@ -178,7 +178,7 @@ const SearchResourceLinks = ({ keyword }) => {
                 {resource.description}
               </p>
             </div>
-            <div className='mt-3 text-[11px] font-semibold text-stone-400 group-hover:text-[#1c5a4a] dark:group-hover:text-[#6bc4a6]'>
+            <div className='mt-3 text-xs font-semibold text-stone-600 group-hover:text-[#1c5a4a] dark:text-stone-400 dark:group-hover:text-[#6bc4a6]'>
               查看详情 →
             </div>
           </a>

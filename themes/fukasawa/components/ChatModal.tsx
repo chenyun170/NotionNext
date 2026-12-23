@@ -177,7 +177,7 @@ export default function ChatModal({ isOpen, onClose }: ChatModalProps) {
                 <p className="text-sm font-bold text-stone-900 dark:text-stone-100 leading-tight">AI 外贸参谋</p>
                 <span className="h-1.5 w-1.5 rounded-full bg-[#1c5a4a] dark:bg-[#6bc4a6]" />
               </div>
-              <p className="text-[11px] text-stone-500 dark:text-stone-400 leading-tight">开发信润色 · 海关数据 · 市场研判</p>
+              <p className="text-xs text-stone-600 dark:text-stone-400 leading-tight mt-0.5">开发信润色 · 海关数据 · 市场研判</p>
             </div>
           </div>
           <div className="flex items-center gap-1.5">
@@ -186,14 +186,14 @@ export default function ChatModal({ isOpen, onClose }: ChatModalProps) {
               <button
                 onClick={() => setHistory([])}
                 title="清空对话"
-                className="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition-colors p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800"
+                className="text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 transition-colors min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] flex items-center justify-center rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800"
               >
                 <i className="fas fa-trash-alt text-xs"></i>
               </button>
             )}
             <button
               onClick={onClose}
-              className="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition-colors p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800"
+              className="text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 transition-colors min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] flex items-center justify-center rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800"
               aria-label="关闭"
             >
               <i className="fas fa-times text-sm"></i>
@@ -258,7 +258,7 @@ export default function ChatModal({ isOpen, onClose }: ChatModalProps) {
                     ),
                     p: ({ node, ...p }) => <p className="mb-1 last:mb-0" {...p} />,
                     code: ({ node, ...p }) => (
-                      <code className={`text-[11px] px-1.5 py-0.5 rounded font-mono ${msg.role === 'user' ? 'bg-white/20 text-white' : 'bg-stone-200/80 dark:bg-stone-700 text-stone-800 dark:text-stone-100'}`} {...p} />
+                      <code className={`text-xs px-1.5 py-0.5 rounded font-mono ${msg.role === 'user' ? 'bg-white/20 text-white' : 'bg-stone-200/80 dark:bg-stone-700 text-stone-800 dark:text-stone-100'}`} {...p} />
                     ),
                     a: ({ node, ...p }) => (
                       <a className={`${msg.role === 'user' ? 'text-white' : 'text-[#1c5a4a] dark:text-[#6bc4a6]'} underline underline-offset-2`} target="_blank" rel="noopener noreferrer" {...p} />
@@ -333,7 +333,7 @@ export default function ChatModal({ isOpen, onClose }: ChatModalProps) {
               )}
             </button>
           </div>
-          <p className="text-[10px] text-stone-400 dark:text-stone-500 mt-1.5 text-center">
+          <p className="text-xs text-stone-500 dark:text-stone-400 mt-1.5 text-center">
             AI 辅助决策，重要商业条款请结合实际业务核验
           </p>
         </div>

@@ -14,7 +14,7 @@ const BlogArchiveItem = ({ posts = [], archiveTitle }) => {
         <h2 className='font-mono text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100 sm:text-xl'>
           {archiveTitle}
         </h2>
-        <span className='rounded-full bg-[#e8f0ec] px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-[#1c5a4a] dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'>
+        <span className='rounded-full bg-[#e8f0ec] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[#1c5a4a] dark:bg-[#1c5a4a]/25 dark:text-[#6bc4a6]'>
           {posts.length} 篇
         </span>
       </div>

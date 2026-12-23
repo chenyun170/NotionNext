@@ -15,14 +15,14 @@ const ArticleInsightPanel = ({ post }) => {
       aria-label='文章核心摘要'
     >
       <div className='mb-1.5 flex items-center justify-between gap-3'>
-        <span className='inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
-          <i className='fas fa-bolt text-[10px]' />
+        <span className='inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#1c5a4a] dark:text-[#6bc4a6]'>
+          <i className='fas fa-bolt text-xs' />
           核心摘要 · 直接答案
         </span>
         {post?.category && (
           <SmartLink
             href={`/category/${encodeURIComponent(post.category)}`}
-            className='text-[11px] font-semibold text-stone-500 no-underline hover:text-[#1c5a4a] dark:text-stone-400 dark:hover:text-[#6bc4a6]'
+            className='text-xs font-semibold text-stone-600 no-underline hover:text-[#1c5a4a] dark:text-stone-400 dark:hover:text-[#6bc4a6]'
           >
             {post.category} →
           </SmartLink>

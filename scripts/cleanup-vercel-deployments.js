@@ -24,16 +24,46 @@ const DRY_RUN = !args.includes("--yes")
 const keepIndex = args.indexOf("--keep")
 const KEEP = keepIndex >= 0 ? Number(args[keepIndex + 1]) || 20 : 20
 
+// api.vercel.com 在部分网络下直连不通，可用 VERCEL_PROXY 走 curl。
+const PROXY = process.env.VERCEL_PROXY || ''
 const headers = { Authorization: `Bearer ${TOKEN}` }
 
+const { execFile } = require('child_process')
+
+const curlRequest = (method, path) =>
+  new Promise((resolve, reject) => {
+    const args = [
+      '-s', '-m', '50', '--proxy', PROXY, '-X', method,
+      '-H', `Authorization: Bearer ${TOKEN}`,
+      '-w', '\n%{http_code}', API + path
+    ]
+    execFile('curl', args, { maxBuffer: 32 * 1024 * 1024 }, (err, stdout) => {
+      if (err) return reject(new Error(err.message))
+      const cut = stdout.lastIndexOf('\n')
+      const status = Number(stdout.slice(cut + 1).trim())
+      resolve({ status, body: stdout.slice(0, cut) })
+    })
+  })
+
+
 async function apiGet(path) {
+  if (PROXY) {
+    const res = await curlRequest('GET', path)
+    if (res.status >= 400) throw new Error(`${path} -> ${res.status} ${res.body.slice(0, 200)}`)
+    return JSON.parse(res.body)
+  }
   const res = await fetch(`${API}${path}`, { headers })
   if (!res.ok) throw new Error(`${path} -> ${res.status} ${await res.text()}`)
   return res.json()
 }
 
 async function apiDelete(path) {
-  const res = await fetch(`${API}${path}`, { method: "DELETE", headers })
+  if (PROXY) {
+    const res = await curlRequest('DELETE', path)
+    if (res.status >= 400) throw new Error(`${path} -> ${res.status} ${res.body.slice(0, 200)}`)
+    return true
+  }
+  const res = await fetch(`${API}${path}`, { method: 'DELETE', headers })
   if (!res.ok) {
     const body = await res.text()
     throw new Error(`${path} -> ${res.status} ${body.slice(0, 200)}`)

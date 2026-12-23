@@ -92,7 +92,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 - [HS 编码查进口商示例报告](https://www.123170.xyz/hs-code-importer-case-study.html) - 用匿名示例说明如何把 HS 编码、产品关键词和进口描述结合起来筛选采购商。 Keywords: HS 编码查进口商, 海关数据案例, 进口商筛选示例.
 - [COOPER LIGHTING SOLUTIONS LLC 真实提单拆解](https://www.123170.xyz/cooper-lighting-solutions-customs-data.html) - 基于 1462 条美国进口提单记录，拆解 Cooper Lighting Solutions LLC 的采购节奏、HS 编码结构、来源地分布与开发切入点。 Keywords: COOPER LIGHTING SOLUTIONS LLC, 美国LED照明进口商, 海关数据真实案例.
 - [美国 HS 7318 紧固件真实提单拆解](https://www.123170.xyz/us-fastener-importers-hs7318.html) - 基于 2026-06-14 至 2026-12-14 的 50,770 条美国 HS 7318 进口记录，拆解 6,071 家进口商、来源地结构、前六名分销商与中国供应关系样本。 Keywords: HS 7318, 紧固件进口商, 美国紧固件采购, 海关数据真实案例.
-- [美国 HS 9403 家具真实提单拆解](https://www.123170.xyz/us-furniture-importers-hs9403.html) - 基于 2026-06-14 至 2026-12-14 的美国 HS 9403 家具进口记录，拆解 362,909 条趋势记录、25,509 家进口商、三套统计口径差异与买家分层。 Keywords: HS 9403, 家具进口商, 美国家具采购, 海关数据真实案例.
+- [美国 HS 9403 家具真实提单拆解](https://www.123170.xyz/us-furniture-importers-hs9403.html) - 362,909 条美国 HS 9403 家具进口记录、25,509 家进口商，大陆加香港占 57.98%。拆开三套统计口径的差异与必须排除的报关记录。 Keywords: HS 9403, 家具进口商, 美国家具采购, 海关数据真实案例.
 - [非洲 HS 850710 汽车蓄电池买家地图](https://www.123170.xyz/africa-automotive-battery-importers-hs850710.html) - 肯尼亚 163 家买家、1,464 笔记录；埃塞俄比亚 42.53% 经肯尼亚转口；南非、坦桑、尼日利亚被第三国品牌占据。 Keywords: HS 850710, 汽车蓄电池进口商, 肯尼亚蓄电池, 非洲汽配买家.
 - [德国 HS 940360 木家具进口拆解](https://www.123170.xyz/germany-wood-furniture-importers-hs940360.html) - 513.6 万美元、115 家买家；越南占 80.70%，墨西哥 14.29%，中国没有成规模出口。 Keywords: HS 940360, 德国家具进口商, 木家具出口德国, 越南家具供应链.
 - [巴西 HS 9403 家具采购结构](https://www.123170.xyz/brazil-furniture-importers-hs9403.html) - 239 票记录、26 票未知收货人；美国 33.89%、巴拉圭 20.08%，中国未进前五。 Keywords: HS 9403, 巴西家具进口商, 巴西家具采购, DESCONOCIDO.
@@ -139,23 +139,23 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 - [同一只保温杯卖 4.42 还是 1.07：按均价报价，两端都会丢单](https://www.123170.xyz/article/vacuum-flask-price-band-by-market) — HS 9617 全球均价 3.35 美元/只，但美国 4.42、加拿大 4.55、泰国 1.07。克重几乎一样的韩国和巴西单价差 74%，差的是认证和渠道，不是用料。
 - [客户突然砍单，是不是在换供应商？提单数据里的三个信号](https://www.123170.xyz/article/supplier-switch-signals-in-bill-of-lading) — 老客户这个月只下了三成，说是市场不好。用提单数据判断他是在缩量还是换了供应商：新增供应商首票、份额迁移、订单结构变化，三个信号各自的查法和阈值，外加四个必查的误判。
 - [货值 42 万，保证金要补 54 万：反倾销税怎么查](https://www.123170.xyz/article/anti-dumping-duty-cash-deposit-trap) — 一票 42 万美元的货，反倾销保证金要交 53.97 万。拆开美国 Commerce、CBP、ITC 的分工，按出口商和工厂分别定的税率、追溯结算，以及报价前必须查的五件事，附报价…
-- [3 箱货破损只赔 620 美元：CIF 的保险到底保什么](https://www.123170.xyz/article/cif-insurance-icc-c-claim-gap) — 200 箱咖啡机到港破了 3 箱，客户索赔 1,850 美元，保险只赔 620。拆开 CIF 的最低投保要求、ICC(C) 的七类承保事故和四条常见除外责任，给出报价单保险栏写法和…
+- [3 箱货破损只赔 620 美元：CIF 的保险到底保什么](https://www.123170.xyz/article/cif-insurance-icc-c-claim-gap) — 200 箱咖啡机到港破了 3 箱，客户索赔 1,850 美元，保险只赔 620。拆开 CIF 的最低投保要求、ICC(C) 的承保范围和四条常见除外责任。
 - [客户说没有欧代就下架，这封邮件怎么回](https://www.123170.xyz/article/eu-gpsr-responsible-person-reply) — 客户要的不是 CE 证书，是一个能在欧盟被找到的责任人。拆开 GPSR 第 16 条和第 19 条要求：产品上写什么、listing 上写什么，三种回法各自后果，外加两封可直接改用…
 - [HS 编码填错一位，一票货多掏 6 万：补税、退税、滞港费怎么算](https://www.123170.xyz/article/hs-code-misclassification-cost) — 3 万只保温杯，按 7323 报关税 2%，按 9617 报 7.2%，一票差 6,552 美元。拆开进口补税、出口退税损失和滞港费，给出预裁定、书面归类意见和发货前核对表。
 - [500 封开发信只进了 265 个收件箱：SPF、DKIM、DMARC 三行记录怎么配](https://www.123170.xyz/article/cold-email-deliverability-spf-dkim-dmarc) — 同样 500 封开发信：87 封硬退信、148 封进垃圾箱，只有 265 封进主收件箱。拆开 SPF、DKIM、DMARC 三条记录的配错与 DNS 写法。
-- [CBAM 正式征收：出口欧盟的钢铁、铝、化肥，客户会向你要什么](https://www.123170.xyz/article/cbam-definitive-regime-exporter-checklist) — CBAM 2026 年 1 月 1 日起进入正式征收期。义务在欧盟进口商，但拿不到你的排放数据就要用更高的默认值，成本最终压回你的报价。讲清 50 吨门槛、六个行业范围、实际值与默…
+- [CBAM 正式征收：出口欧盟的钢铁、铝、化肥，客户会向你要什么](https://www.123170.xyz/article/cbam-definitive-regime-exporter-checklist) — CBAM 2026 年 1 月 1 日进入正式征收期。拿不到你的排放数据，进口商只能用更高默认值，成本会压回报价。讲清 50 吨门槛和出口商要准备的三样东西。
 - [60 万美元的订单，90 天后少收 9 万：出口企业锁汇怎么算、什么时候不该锁](https://www.123170.xyz/article/export-fx-hedging-forward-contract) — 一票 60 万美元、90 天收汇的单子，不锁、全额远期、期权、分批锁各能到手多少，用一张表算清。讲透远期贴水为什么让锁汇价低于即期、保证金和展期成本、实需原则的红线，以及四种不该锁…
-- [同一个业务员，提成能差 23 万：三种提成方案算给你看](https://www.123170.xyz/article/export-sales-commission-schemes) — 同一名业务员、同样 180 万美元业绩，按销售额、按毛利、按回款毛利三种算法，年收入分别是 18.6 万、35.8 万、42.2 万。拆开各自的分母、失真点，以及阶梯提成全额累进和…
-- [海关查验滞港 7 天，这票货多花近 3 万：费用清单和降低查验率的 4 个动作](https://www.123170.xyz/article/customs-inspection-port-delay-cost) — 报关后被布控查验，40HQ 滞港 7 天：直接费用 8,400 元，客户扣款 3,000 美元，合计近 3 万。拆开三种查验方式、费用清单、四个高频触发点、被查后 72 小时动作…
+- [同一个业务员，提成能差 23 万：三种提成方案算给你看](https://www.123170.xyz/article/export-sales-commission-schemes) — 同样 180 万美元业绩，按销售额、按毛利、按回款毛利三种算法，年收入分别是 18.6 万、35.8 万、42.2 万。拆开各自的分母和失真点。
+- [海关查验滞港 7 天，这票货多花近 3 万：费用清单和降低查验率的 4 个动作](https://www.123170.xyz/article/customs-inspection-port-delay-cost) — 报关后被布控查验，40HQ 滞港 7 天：直接费用 8,400 元，客户再扣 3,000 美元，合计近 3 万。附费用清单、四个高频触发点和合同里该怎么写。
 - [一年做了 320 万美元，净利只剩 41 万：年底该对五笔账](https://www.123170.xyz/article/year-end-profit-reconciliation) — 一年 320 万美元、净利只剩 41 万：把毛利、退税、物流、汇率、客户五笔账逐笔拆开，附一张合并损益表和年底三个可执行动作。核心不是多接单，是先把漏损堵住。
-- [运价综合涨 1%，美西线却跌 6%：12 月第一周怎么读](https://www.123170.xyz/article/shipping-rate-divergence-2026-12) — 12 月 4 日 SCFI 综合 3606.44（+1.03%），CCFI 1885.80（−1.1%），但美西 −6.1%、美东 −3.9%，地中海 +7.4%。同一周两个方向…
+- [运价综合涨 1%，美西线却跌 6%：12 月第一周怎么读](https://www.123170.xyz/article/shipping-rate-divergence-2026-12) — 12 月 4 日 SCFI 3606.44（+1.03%）、CCFI 1885.80（−1.1%），但美西 −6.1%、地中海 +7.4%，同一周走出两个方向。
 - [客户说他有 CE 证书，让我直接印上去](https://www.123170.xyz/article/borrowed-ce-certificate-risk) — 客户拿来一份别家工厂的 CE 符合性声明，让直接印编号出货。拆开三处判断错误、抽查时的核对点、重测与压仓的成本，以及英国仍认可 CE 的现行规则。
 - [海运费降了 380 美元，这单少赚了 400 美元](https://www.123170.xyz/article/ocean-freight-drop-fx-loss) — 海运费从 2,850 降到 2,470 美元，报价却不能让 3 个点：运费只占货值 4.2%，汇率波动吃掉 764 美元，起运港费用还在涨。逐项算账、两句报价条款和让价判断。
 - [客户让我把包装上的 MADE IN CHINA 去掉](https://www.123170.xyz/article/remove-made-in-china-packaging) — 客户要求把零售包装上的 MADE IN CHINA 去掉，说货代讲不需要。本文拆开美国原产地标记的法律义务、三种回法、贴标风险，并给出可直接发的英文回复和报价算法。
 - [德国包装新规 8 月生效，境外卖家的授权代表从自愿变强制](https://www.123170.xyz/article/germany-packaging-authorised-representative) — 2026 年 8 月 12 日起，欧盟 PPWR 与德国 VerpackDG 生效，境外卖家的授权代表从自愿变成强制，首次注册就要填报。附七项自查表。
-- [客户给个 logo 就让打样，我为什么先查商标](https://www.123170.xyz/article/oem-logo-trademark-check) — 接了 OEM 单，照客户给的设计打上品牌出货，半年后收到律师函：那个品牌在德国已被别人注册，货被扣、赔偿接近货值两倍。拆解三处判断错误、四层代价，给出下单前四步核查和一张七项清单…
+- [客户给个 logo 就让打样，我为什么先查商标](https://www.123170.xyz/article/oem-logo-trademark-check) — 照客户给的设计打上品牌出货，半年后收到律师函：那个品牌在德国已被别人注册，货被扣、赔偿接近货值两倍。附下单前的四步核查清单。
 - [客户要 DDP 报价，先把这四笔钱算清楚](https://www.123170.xyz/article/ddp-quotation-import-vat-cost) — DDP 多花的不是运费，是关税、进口 VAT、清关代理费和目的港杂费。用一票 5 万美元的货算：垫付 14,774 美元，占货值 29.5%。
-- [试单 500 件，为什么报价看着赚钱、结账是亏的](https://www.123170.xyz/article/trial-order-costing-trap) — 500 件试单按大货价打 94 折，看着每件还有 0.7 美元毛利，结账倒亏 3900 美元。原因是一次性费用和单票固定费用被当成按件摊了。逐项摊价表、两笔容易漏掉的账、四条改法…
+- [试单 500 件，为什么报价看着赚钱、结账是亏的](https://www.123170.xyz/article/trial-order-costing-trap) — 500 件试单打 94 折，看着每件还有 0.7 美元毛利，结账倒亏 3,900 美元。原因是一次性费用被当成按件摊了。附逐项摊价表和四条改法。
 - [客户说“发票金额写低点”，这话怎么回](https://www.123170.xyz/article/under-invoiced-value-request) — 客户要求 PI 3.2 万美元的货，发票只写 1.8 万。低报省的是他的进口税，赔的是你的退税、收汇和查验风险。三种回法的后果，一段可直接用的英文回复，以及四个不用低报也能降成本的…
 - [客户汇款少到 45 美元，这笔钱该谁出](https://www.123170.xyz/article/remittance-shortfall-who-pays) — 客户付了足额，你少收 45 美元，差在中转行。OUR/SHA/BEN 怎么分、一年累加多少、确认函怎么写。
 - [客户装柜前 5 天改唛头，这票多花 4000 元](https://www.123170.xyz/article/shipping-mark-change-cost) — 唛头改的是收货人、箱号还是原产国标识，处理方式差三倍价钱。这单 4036 元的账、两套报价和可以直接改的回复邮件。
@@ -176,7 +176,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 - [出货前对一遍：外贸单据最容易错的7个地方](https://www.123170.xyz/article/shipping-documents-checklist) — 发票、装箱单、提单、原产地证对不上，货到目的港就是一堆麻烦。这篇按品名、重量、收货人、HS编码、金额、提单七处逐项过，附一张出货前自查表，照着念一遍就能挡住大部分退单和查验。
 - [报价单上最容易漏掉的5项成本，FOB和CIF都躲不过](https://www.123170.xyz/article/fob-cif-quotation-cost-checklist) — 报价按出厂价加利润算，出货才发现港杂、拖车、报关、保险、银行费用把利润吃光。这篇把 FOB 和 CIF 各自该算的项目拆开列清楚，附一张报价前自查表，客户砍价时也能先分清是自己算错…
 - [140届广交会采购商名录：值不值得买，买完怎么用](https://www.123170.xyz/article/canton-fair-buyer-directory-140) — 140届广交会采购商名录按28个行业卖，单行业300元、3个行业600元起、全行业2000封顶。买之前先定市场和人力，买完按四步砍到能跟的名单。
-- [海关数据导出一堆公司，为什么大部分不值得开发？](https://www.123170.xyz/article/customs-data-qualified-importers) — 海关数据导出几千家公司，真正值得跟的可能不到五十家。这篇给出四个筛选维度：最近采购时间、合作供应商数量、采购量级是否匹配你的产能、采购频次，并附一张打分表，帮你在发第一封开发信前把…
+- [海关数据导出一堆公司，为什么大部分不值得开发？](https://www.123170.xyz/article/customs-data-qualified-importers) — 海关数据导出几千家公司，真正值得跟的可能不到五十家。给出四个筛选维度——最近采购时间、供应商数量、采购量级、采购频次，附一张打分表。
 - [外贸开发信标题如何写？](https://www.123170.xyz/article/foreign-trade-email-subject) — 开发信打开率基本由标题前 40 个字符决定。按照明品牌、节日灯、家装连锁几类买家给出可直接抄的英文标题，并拆掉三个最常见的坑。
 - [开发信"已读不回"？问题不在产品，是你把天聊死](https://www.123170.xyz/article/cold-email-read-but-no-reply) — 客户读了十几遍开发信却一个字不回，大概率不是产品不行，是你没给他"必须回你"的理由。这篇回答拆了三个真实原因，给了四步可落地的改法，读了很多次还不回复的客户，恰恰是你最值钱的线索。
 - [外贸找客户的那些事——一个老外贸的实战碎碎念](https://www.123170.xyz/article/find-foreign-trade-clients-real-talk) — 找客户没有万能渠道，只有适合当下阶段的组合。阿里流量贵、独立站前期坑多，海关数据真正值钱的是先知道谁在买，再决定卖给谁。
@@ -193,17 +193,17 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 - [年底外贸催单攻略：11 套高转化话术，新老客户都适用！](https://www.123170.xyz/article/year-end-urgency-scripts) — 年底催单不是催命。这篇按客户状态分三类给话术：已下单未付款、已报价未确认、长期沉默，每类说明什么时候发、发什么、被拒绝后怎么接，并标出几句在年底反而会把客户推远的说法。
 - [164 个免费获客网站，外贸人收藏！](https://www.123170.xyz/article/free-sites-164) — 个免费获客网站，外贸人收藏！ 164 个免费获客网站，外贸人收藏！ Published 今天给外贸朋友整理了一份164 个全球免费黄页网站合集，按区域。
 - [关税一变，报价就作废：外贸合同里必须写死的两条](https://www.123170.xyz/article/policy-2026) — 关税调整按商品编码生效，不是按行业。报价前确认 HS 编码、原产地和过渡期，合同里写清价格调整和税费承担，才不至于签完单才发现利润被税吃掉。
-- [外贸新人第一课：上来就亮底牌，这局游戏你就输了一半。](https://www.123170.xyz/article/foreign-trade-first-lesson) — 作为过来人，直接给你一句痛快话：绝对不行。千万别觉得“我把底价报给他，代表了我的真诚”，在商业谈判里，这种“真诚”往往会被解读为“这人好欺负”或者“这产品水份还很大”。为什么这么说…
-- [别人一天开发100个客户，我靠这款谷歌地图AI神器彻底翻身](https://www.123170.xyz/article/google-map-ai-customer-development) — 别人一天开发100个客户，我靠图灵搜（Turing Search）这款谷歌地图AI神器实现了批量获客。支持AI挖掘决策人私人邮箱、在线街景考察、海关数据筛选，帮助外贸人高效开发欧美…
+- [外贸新人第一课：上来就亮底牌，这局游戏你就输了一半。](https://www.123170.xyz/article/foreign-trade-first-lesson) — 客户第一封邮件就压价三成，该不该接？底价报出去换来的往往不是订单，是对方确认你还有水分。拆开几条最真实的谈判心理博弈。
+- [别人一天开发100个客户，我靠这款谷歌地图AI神器彻底翻身](https://www.123170.xyz/article/google-map-ai-customer-development) — 用谷歌地图批量筛海外买家：按行业和区域定位公司、看街景判断规模、导出联系方式。附完整操作步骤和实际效果复盘。
 - [客户WhatsApp“已读不回”？试着发这3类消息，提升50%回复](https://www.123170.xyz/article/whatsapp) — 兄弟姐妹们，做外贸的，谁还没经历过这种“至暗时刻”？ 你精心准备了报价单，满怀期待地通过WhatsApp发了过去。叮咚！手机响了，你激动地一看： 两个蓝色小对勾。✅✅ 好！客户看了…
-- [外贸客户开发：顶尖业务员如何跟进客户一年？（附邮件技巧）](https://www.123170.xyz/article/client-follow-up-year-strategy) — 你的外贸客户跟进，还在“催单”吗？ 做外贸客户开发的你，是否经常遇到这个令人沮丧的场景？ 一封满怀期待的开发信发出去，客户很快回复并索要了报价。你心中一喜，感觉订单近在咫尺。然而…
+- [外贸客户开发：顶尖业务员如何跟进客户一年？（附邮件技巧）](https://www.123170.xyz/article/client-follow-up-year-strategy) — 客户回复要了报价，然后就消失了。这篇按年度节奏拆解跟进：什么时候催、催什么、多久催一次，以及怎么判断这单已经死了。
 - [外贸收款实战经验：怎么收钱既不伤感情又不被客户耍](https://www.123170.xyz/article/foreign-trade-payment-practice) — 外贸最头疼的不是开发客户，是收钱。这篇按新客户首单、定金拖延、尾款、客户要求延期、大额订单五种情况，分别给出预付款怎么要、款怎么催、主动权怎么留住。
 - [客户下单不付款？别急，这样催既专业又不伤感情！](https://www.123170.xyz/article/order-payment-chase-professionally) — 客户确认 PI 后拖两三周不付款，不一定是赖账。按流程慢、比价、资金紧张、转单五种原因拆开，给出三步催款法、三封可直接用的英文模板。
 - [海关数据怎么玩？一篇讲清楚“怎么查、怎么看、怎么用”](https://www.123170.xyz/article/customs-data-usage-guide) — 很多人听说过海关数据，但真正能用得好、用出效果的，没几个。今天我们就从镜像数据的原理、三种客户情况的分析维度，再到如何精准搜索、常见误区和隐藏优势，一。
 - [WhatsApp越来越难用了？风控收紧下，外贸人该怎么“养号”？](https://www.123170.xyz/article/whatsapp-account-risk-control) — WhatsApp 封号越来越频繁，新号尤其危险。这篇讲封号的触发逻辑、养号该做和不该做的动作，以及团队多账号时怎么分散风险，避免一个号倒下带走全部客户。
 - [客户疯狂砍价怎么办？教你一招“假装放弃”反杀！](https://www.123170.xyz/article/price-negotiation-tactics) — 客户砍价砍得狠，多半不是差那点钱，而是不信你的报价、怕自己买贵了。这篇讲两招：用“假装放弃”的退一步让客户放下戒心，再先抛人情、后讲条件，把死磕价格变成谈态度和底气，并说清什么情况…
 - [为什么要看外国出口数据：印度、越南、墨西哥的数据能帮你做什么](https://www.123170.xyz/article/import-export-data-options) — 中国出口数据不公开，但印度、越南、墨西哥等国的出口记录是开放的。用它反查同行客户、验证海外供应商，再配合进口数据锁定买家。附选数据源的三条判断标准。
-- [美国拟对中国船只征收“航程费”，外贸航运成本或将上升](https://www.123170.xyz/article/foreign-trade) — 美国 2025 年 4 月公布对华船舶按航次收费方案：中国船东每净吨 50 美元起、三年内逐年上调，中国建造的船按每净吨 18 美元或每箱 120 美元计。这篇梳理收费口径、受影响…
+- [美国拟对中国船只征收“航程费”，外贸航运成本或将上升](https://www.123170.xyz/article/foreign-trade) — 美国 2025 年 4 月公布对华船舶按航次收费：中国船东每净吨 50 美元起，中国造的船每箱 120 美元。附受影响航线和报价要加的条款。
 - [海关数据，真的能帮你开发客户吗？](https://www.123170.xyz/article/customs-data) — 海关数据查完就能发开发信吗？这篇先泼一盆冷水：数据只说明这家公司买过什么，不说明他现在需要你。文章给出三个判断动作——看采购频次、数供应商数量、核对采购量级，再决定值不值得花时间找…
 - [33国进口数据怎么用：查得到什么，查不到什么](https://www.123170.xyz/article/customs-data-33) — 进口数据里有公司、HS 编码、数量和供应商，通常没有联系人。先按品类和采购频次筛出值得跟的公司，再去官网和 LinkedIn 找人，顺序反了就是白花钱。
 - [外贸谈判：如何在客户砍价时守住底线？](https://www.123170.xyz/article/negotiation-price-floor) — 客户一上来就砍 10%，直接答应只会让他觉得还能再砍。这篇讲守住价格的三个替代方案：改付款条件、减配置、拆数量阶梯，以及什么时候该让、让多少，最后给出一段可以直接套用的回信结构。
@@ -212,7 +212,7 @@ Source: https://www.123170.xyz/data-sources-limitations.html
 - [外贸成功的关键，先得找准“自己的位置”！](https://www.123170.xyz/article/foreign-trade-positioning) — 外贸做得久，不等于位置站得对。这篇让你先回答三个问题：卖什么、卖给谁、客户凭什么记住你。定位不清楚，开发信、投放和展会都只是在放大错误。文章给出一套小工厂和贸易商都能用的定位梳理方…
 - [外贸SOHO：注册公司和找代理，你必须知道的几个问题！](https://www.123170.xyz/article/soho-registration-and-agents) — 很多外贸人都想过做SOHO，自己在家做外贸，想做就做，想休息就休息。但是，做SOHO之前有一些问题需要搞清楚，特别是关于是否需要注册公司和找代理的问题。
 - [报价那些事：怎么用报价赢得客户的信任？](https://www.123170.xyz/article/quotation-trust) — 报价不只是给个价格。这篇讲怎么用报价单的结构、条款和回复节奏建立专业感，让客户在比价阶段就把你归到"可以谈"的那一档，而不是只记一个最便宜的号码。
-- [如何有效开发外贸客户：实用的技巧和建议](https://www.123170.xyz/article/client-development-tips) — 客户早就不只在展会上找供应商了。这篇讲怎么用 LinkedIn、Facebook、Instagram 和 TikTok 找到采购负责人，从主页判断公司规模，再用一条不尴尬的私信建立…
+- [如何有效开发外贸客户：实用的技巧和建议](https://www.123170.xyz/article/client-development-tips) — 客户早就不只在展会上找供应商。讲怎么用 LinkedIn、Instagram 找到采购负责人，从主页判断公司规模，再用一条不尴尬的私信开口。
 - [外贸谈判不再难，这些技巧真的有用](https://www.123170.xyz/article/negotiation-practical-tips) — 谈到外贸谈判，很多人脑袋里立马浮现的是各种“术语”与“技巧”，但真到了和客户交谈时，却发现事情没那么简单。其实，谈判这事儿没你想的那么高深，不用一上来。
 - [外贸客户跟进的创新策略：突破“冷场”期，提升转化率](https://www.123170.xyz/article/innovative-client-follow-up) — 51.9KB 640.jpg https://prod-files-secure.s3.us-west-2.amazonaws.com/f861539。
 - [如何高效跟进客户，提升外贸成交率](https://www.123170.xyz/article/efficient-client-follow-up) — 177.6KB image.jpg https://prod-files-secure.s3.us-west-2.amazonaws.com/f861。

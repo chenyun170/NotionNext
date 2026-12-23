@@ -57,3 +57,7 @@ package-lock.json
 
 # vercel env (contains secrets)
 .env.vercel
+
+# 本地临时脚本与生成图（不进仓库）
+tmp-*.js
+tmp-*.png

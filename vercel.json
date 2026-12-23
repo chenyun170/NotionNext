@@ -18,5 +18,11 @@
       "permanent": true
     }
   ],
-  "headers": []
+  "headers": [],
+  "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap-xml"
+    }
+  ]
 }

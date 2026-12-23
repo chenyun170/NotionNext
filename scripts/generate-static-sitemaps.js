@@ -35,7 +35,7 @@ async function main() {
   // 保护：Notion 抖动或返回 0 篇文章时，绝不能把已上线的 sitemap 覆盖成
   // 只有静态页的版本，否则 Google 会一次性丢掉全站文章。宁可保持旧文件。
   const articleCount = dynamicPages.filter(page => page.slug?.startsWith('article/')).length
-  const previousCount = countArticlesIn('sitemap.xml')
+  const previousCount = countArticlesIn('sitemap.txt')
   if (articleCount === 0 && previousCount > 0) {
     console.warn(
       `[sitemap] 本次抓到 0 篇文章（上次 ${previousCount} 篇，Notion 拉取${notionFailed ? '失败' : '为空'}），` +
@@ -70,7 +70,7 @@ async function main() {
   }, UPDATED_AT)
 
   assertStaticHtmlPagesExist(allPages)
-  writeFile('sitemap.xml', buildUrlset(allPages, siteUrl))
+  // sitemap.xml 改由 /api/sitemap-xml 动态输出，发文章不再需要重新构建并推送。
   writeFile('sitemap-core.xml', buildUrlset(corePages, siteUrl))
   // 索引只收录主表 sitemap.xml，避免 core 与 xml 内容重复导致 Google 判无法抓取
   writeFile('sitemap-index.xml', buildSitemapIndex(['sitemap.xml'], siteUrl, latestLastmod))

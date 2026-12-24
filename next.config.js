@@ -320,6 +320,36 @@ const nextConfig = {
             permanent: true
           },
           {
+            source: '/article/example-07',
+            destination: '/article/customs-data-33',
+            permanent: true
+          },
+          {
+            source: '/article/example-06',
+            destination: '/article/hs-code-smart-home-strategy',
+            permanent: true
+          },
+          {
+            source: '/article/example-6',
+            destination: '/article/hs-code-smart-home-strategy',
+            permanent: true
+          },
+          {
+            source: '/article/example-00',
+            destination: '/article/client-follow-up-cases',
+            permanent: true
+          },
+          {
+            source: '/article/example-0',
+            destination: '/article/client-follow-up-cases',
+            permanent: true
+          },
+          {
+            source: '/article/example-20',
+            destination: '/archive',
+            permanent: true
+          },
+          {
             source: '/article/dingyi-customs-data-crowdfunding',
             destination: '/article/customs-data-33',
             permanent: true
